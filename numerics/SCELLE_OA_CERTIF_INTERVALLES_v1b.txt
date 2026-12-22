@@ -1,0 +1,9 @@
+# Rescellé après correction déclarée : la v1 (53ca4210...) a planté à la mise en place des plages
+# (TypeError : comparaison mpf/str dans run_range), AVANT tout calcul de plage ; aucun verdict de plage produit.
+# Seul changement : conversion mp.mpf des bornes Om_min, Om_max (ligne __main__). Partie « globaux » inchangée (déjà exécutée à 20:03).
+# Prédiction inchangée.
+f9bb489fff296745786923469a1265f5adadbc52c42ed57b36d610ee9682bbdf *PREDICTION_OA_CERTIF_INTERVALLES_v1.md
+97e4e6951676211ce7ad5df745a63a2c2dce36ccf507eab2970189e9f4b84a1d *OA_certif_intervalles_M2.py
+53ca4210b784302d575c0e3f8cb1dcebf29cba8ddbf0bf29a38d63ba1d735011 *OA_certif_intervalles_M2_v1_plante.py
+50616aa720f67324acb3e576377a5726f6d3dc57efae47611172a04d1f9d1f79 *OA_verif_M2.py
+scellé le 2026-12-21 20:05:37, avant la relance des plages

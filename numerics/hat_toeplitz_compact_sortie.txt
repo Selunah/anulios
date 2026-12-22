@@ -1,0 +1,20 @@
+==============================================================================
+B1 — HSchur-2 : g_{h0,Omega}(0) > 0 sur [0, 50] par intervalles (M2, script v2)
+==============================================================================
+contrôle côté zéros : 1000 zéros (gamma_1000 = 1419.422)
+
+[beta1] m=2, h0=1/3, U=2/3, Lambda(0)=2/9 | B = -0.220500365673105 (rayon 5.57e-41) | L <= 0.094626028 | delta = 1/40
+  contrôle Omega= 0.000000 : intervalles = 0.0027528091604 (rayon 5.57e-41) | zéros = 0.002752797570 | écart = 1.16e-08
+  contrôle Omega=14.134725 : intervalles = 0.16557460667 (rayon 4.26e-38) | zéros = 0.165574595158 | écart = 1.15e-08
+  contrôle Omega=30.000000 : intervalles = 0.344195978709 (rayon 9.03e-38) | zéros = 0.344195967230 | écart = 1.15e-08
+  balayage : 2001 points exacts | min des bornes basses = 0.0027528091604 en Omega = 0.0000 | rayon max = 1.5e-37
+  borne inférieure certifiée sur [0, 50] : g >= 0.00156998381636  (min - L delta/2) | temps 263.1 s
+
+[beta3] m=4, h0=1/6, U=2/3, Lambda(0)=151/1890 | B = -0.0471297044915803 (rayon 2.0e-41) | L <= 0.020731845 | delta = 1/10
+  contrôle Omega= 0.000000 : intervalles = 0.00855459338688 (rayon 2.0e-41) | zéros = 0.008554593387 | écart = 7.11e-17
+  contrôle Omega=14.134725 : intervalles = 0.0574464146415 (rayon 1.53e-38) | zéros = 0.057446414641 | écart = 9.02e-17
+  contrôle Omega=30.000000 : intervalles = 0.122456739938 (rayon 3.25e-38) | zéros = 0.122456739938 | écart = 1.39e-16
+  balayage : 501 points exacts | min des bornes basses = 0.00855459338688 en Omega = 0.0000 | rayon max = 5.41e-38
+  borne inférieure certifiée sur [0, 50] : g >= 0.00751800113672  (min - L delta/2) | temps 140.7 s
+
+BILAN : PB1-1 = False | PB1-2 = True | PB1-3 = True (PB1-4 : voir les écarts de contrôle) | temps total 607.8 s

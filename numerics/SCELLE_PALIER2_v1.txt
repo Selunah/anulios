@@ -1,0 +1,4 @@
+# scelle 2026-12-21 20:40:32 avant execution
+0c179b47b89a4f5ea9510b25acb8d916232a82b88a76e5ff42718f1b2d806bee *PREDICTION_PALIER2_beta4_v1.md
+83f5321ef07e5b8d7ee98317534981737f68442baa03ea1a13e9340c4de5c0b9 *certif_palier_B.py
+0e42547e01d858103ac951c8727ba72bebc522d10df2fe37743cbd6f787182ab *explore_tore.py

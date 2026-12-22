@@ -1,0 +1,346 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs}
+\usepackage{_etat_rh_20261122}
+\usepackage{_certification}
+\newcommand{\marque}[1]{\textbf{[#1]}}
+\newcommand{\fic}[1]{{\small\ttfamily\def\_{\textunderscore\allowbreak}#1}}
+\newtheorem{theoreme}{Théorème}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+
+\begin{center}
+{\large\bfseries Verrou unilatéral d'Euler sans pôle}\\[3pt]
+{\normalsize Réduction unilatérale à jauge nulle $\Omega = 0$, loi d'équilibre premier sans pôle $\Psi_S^{\mathrm{Euler}}$, extrémalité diophantienne $\limsup \rho = 1$, séparation \texttt{(R)+(E)+(T)} et quasi-noyau binomial explicite sans zéro résolvant le facteur $1/\log t$ sur $m(t)$}\\[3pt]
+Auteur : Selunah --- Date : 21/12/2026 --- Version 1 (transcription de la version d'auteur)\\
+Piste : suite du verrou arithmétique, famille 14
+\end{center}
+
+\par{\small \etatRH}
+
+\par{\small \textbf{Version 5 de la transcription}, renvoi au § 4 exclu désigné sans nom de fichier (guide § 3) ; la version v4 de la transcription reste intacte ; le fond du corps n'est pas modifié.}
+
+\begin{center}
+\fcolorbox{khsgris!45}{khsgris!5}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\small
+\textbf{Vérification (21/12/2026)}\par\vspace{3pt}
+\textbf{Verdict :} « relecture adverse : Verrou-1, 2 A, 2 B et 3 CONFORMES ; 2 C et synthèse § 4 AVEC RÉSERVE ; sceaux 6/6. Vérification du registre de certification : non vérifié directement (dépendance contrôlée ici : le lemme bas de Verrou-3) » ; relecture adverse de B2 : « Verdict d'ensemble : CONFORME, sans réserve de fond. »\par\vspace{3pt}
+\textbf{Vérificateurs :} vérification du registre de certification (note de vérification, § 3.1) ; relecture adverse (relecture détaillée, « PRIORITÉ 2 ») ; relecture adverse de B2.\par\vspace{3pt}
+\textbf{Note source :} note de vérification, § 3.1, l. 342 ; relecture adverse, volet Verrou, « PRIORITÉ 2 », « Verdicts », l. 147--154, et P2-d, l. 180--188 ; la relecture adverse, v1, en-tête, l. 8 ; B2 : la version précédente, cité, non intégré au corps.\par\vspace{3pt}
+\textbf{Réserves :} « 2 C : portée du volet (E) (réel $\mathcal{D}(\sigma) \neq 0$ sur ]$\frac12$, 1[) » (note de vérification, l. 342) ; « Th. Verrou-2, volet C (l. 127-130) : CONFORME AVEC RÉSERVE (P2-d : portée du volet (E)) » (relecture adverse, l. 151) ; P2-d : « sous réserve que $\mathcal{D}(\sigma) \neq 0$ sur ]1/2, 1[ (à vérifier) ».\par\vspace{3pt}
+\textbf{Levée de réserve (B2) :} « la réserve de ma relecture P2 (21/12) est LEVÉE » (la version précédente, § « Conséquence pour Verrou-2 C », l. 43).
+\textbf{Réserves de la relecture, non corrigées dans le corps :} l. 174, $d(6) = -\kappa^2 \ne d(2)d(3) = +\kappa^2$ (la relecture donne $d(6) = 1 \ne d(2)d(3) = -\kappa^2$) ; l. 185, $M_0 \ge 1532$ (la relecture donne 1530 pour $t = 4$) ; l. 199, $\|\widetilde{\Psi}\|^2 \ge 9/8$ pour $M_0 \ge 2$ (la relecture : faux pour $M_0 = 2$, vrai dès $M_0 \ge 3$).\\
+\end{minipage}}
+\end{center}
+
+\textbf{En une phrase.} Réduction unilatérale à jauge nulle $\Omega = 0$ (Théorème Verrou-1, \marque{DÉMONTRÉ sans RH}) et loi d'équilibre premier sans pôle $\Psi_S^{\mathrm{Euler}}$ (Théorème Verrou-2 : volet A \marque{DÉMONTRÉ sans RH} ; volet B \marque{DÉMONTRÉ sous RH} ; volet C \marque{DÉMONTRÉ sans RH} \marque{MESURÉ}), et quasi-noyau binomial explicite sans zéro résolvant le facteur $1/\log t$ sur $m(t)$ (Théorème Verrou-3, \marque{DÉMONTRÉ sous RH}).
+
+\bandeauCertification{0}{0}{4}
+
+\section*{0.3 Tableau récapitulatif des verdicts scellés (sans retouche, \texttt{2 True / 2 False})}
+
+\noindent\textbf{PVU-1} --- Verrou unilatéral à $\Omega=0$ sur \texttt{626} fenêtres continues $x_j \in [1, 14]$ ($\Delta x = 1/24$), quasi-récurrence $>0{,}90$ sur $\beta_1$ et séparation unilatérale des deux quadrants.\par
+\emph{Sous-clauses :} \texttt{c1 = False} ; \texttt{c2 = True}. \emph{Verdict scellé :} \textbf{\texttt{False}}.\par
+\emph{Lecture factuelle directe} (une sortie de calcul, non publiée) : \textbf{\texttt{626 / 626} fenêtres passives} ($\rho < 1$) et \textbf{séparation exacte des deux quadrants} (\texttt{c2 = True} : $+10^{-3}\Lambda$ brise uniquement $g_0 + g^+ = -0{,}1214 < 0$ ; $-10^{-3}\Lambda$ brise uniquement $g_0 - g^- = -0{,}1179 < 0$). \textbf{\texttt{c1 = False}} car le sur-échantillonnage $8\times$ ($\Delta x = 1/24$) sur $[1, 14]$ laisse $\max \rho_{1/3} = \mathbf{0{,}885551} \le 0{,}90$ exactement sur le nœud entier $x^* = 14/3$ : dépasser $0{,}90$ sur $\beta_1$ ($\gamma^{-4}$) exige d'aller à $x \gg 14$ pour réaligner $\gamma_1, \dots, \gamma_4$, non de raffiner sous $h_0 = 1/3$.
+
+\noindent\textbf{PVU-2} --- Loi d'équilibre premier \textbf{sans pôle} $\Psi_S^{\mathrm{Euler}}$ ($S=\{2\}$ et $S=\{2,3\}$) contre le produit eulérien non tempéré $L_{0,28}(s)=\zeta(s+0{,}28)\zeta(s-0{,}28)$ (\texttt{Pilier (T)}).\par
+\emph{Sous-clauses :} \texttt{c1 = True} ; \texttt{c2 = True}. \emph{Verdict scellé :} \textbf{\texttt{True}}.\par
+\emph{Lecture factuelle directe :} \textbf{\texttt{434 / 434} coquilles sans pôle passives} ($\max \rho_{\{2\}} = 0{,}958958$, $\max \rho_{\{2,3\}} = 0{,}971075$), accord \texttt{sans\_pôle} vs \texttt{bilinéaire} de \textbf{\texttt{3,71e-31}} au sommet $x = 13{,}20$ (\texttt{107 023} atomes), et à $\Omega=14{,}0$ explosion de $L_{0,28}$ à \textbf{\texttt{max\_rho = 9,55772 > 2}} contre \texttt{0,889734 < 1} pour $\zeta$ tempérée.
+
+\noindent\textbf{PVU-3} --- Découverte aveugle du vrai zéro hors droite de Davenport--Heilbronn $\gamma_{\mathrm{DH},1} \approx 85{,}6993$ depuis ses seuls coefficients arithmétiques $c_{\mathrm{DH}}(n)$ (\texttt{0} zéro) contre $L(s, \chi_5)$ (\texttt{Pilier (E)}).\par
+\emph{Sous-clauses :} \texttt{c1 = True} ; \texttt{c2 = True}. \emph{Verdict scellé :} \textbf{\texttt{True}}.\par
+\emph{Lecture factuelle directe :} $L(s, \chi_5)$ \texttt{100\%} passive sur toutes les jauges et coquilles (\textbf{\texttt{max\_rho = 0,85710 < 1}}), tandis que $\mathcal{D}(s)$ crève la borne avec \textbf{\texttt{max\_rho = 2,01676 > 1,40}} au pic aveugle \textbf{$\Omega_{\mathrm{pic}} = 86{,}0 \in [81, 90]$} (\texttt{2,01571} à $\Omega=85{,}0$, localisant $\gamma_{\mathrm{DH},1} \approx 85{,}6993$ à $< 0{,}35\;\%$ sans calculer un seul zéro).
+
+\noindent\textbf{PVU-4} --- Quasi-noyau binomial explicite sans zéro $f_{M_0, k}$ (\texttt{Théorème Verrou-3}) évalué \texttt{100\%} côté premiers (\texttt{dps=95}, $n \le 32$) sur $M_0 \in \{4,8,16,24,32\}$ vs témoin non alterné $f_{32,5}^{(+)}$.\par
+\emph{Sous-clauses :} \texttt{c1 = False} ; \texttt{c2 = False}. \emph{Verdict scellé :} \textbf{\texttt{False}}.\par
+\emph{Lecture factuelle directe :} positivité \texttt{5/5} et accord premiers vs \texttt{200} zéros jusqu'à \textbf{\texttt{1,25e-18}} (\texttt{18} chiffres exacts en $M_0=32, 2k=10$ !), suivie d'une décroissance exponentielle régulière de $M_0=8$ à $M_0=32$ (\texttt{0,5119 -> 0,07690 -> 0,009651 -> 0,001153}, chute \texttt{444x}). \textbf{Double leçon des deux sous-clauses réfutées :} (1) \texttt{c1 = False} car en $(M_0=4, 2k=2)$, $\gamma_1 h / 2 = 2{,}356$ tombe près du zéro $\pi$ de $\widehat{\phi_{(2)}}$ (\texttt{W=0,0945 < 0,5119}), et le régime asymptotique du \texttt{Théorème Verrou-3} ($\gamma_{\mathrm{cut}} = \frac{\ln 2}{\pi}M_0 > \gamma_1 \approx 14{,}13$) démarre à \textbf{$M_0 \ge 65$} ; (2) \texttt{c2 = False} découvre qu'en $M_0 = 32 < \gamma_1^2 \approx 200$, l'ondelette \textbf{strictement positive sans alternance} $f_{32,5}^{(+)} \ge 0$ atteint \textbf{$W_\Lambda(f_{32,5}^{(+)}) = 1{,}275 \times 10^{-5}$} (\texttt{90x} plus bas que $f_{32,5}$ !) par amortissement gaussien $\exp(-\gamma_1^2/M_0)$ du résidu en $s = 1$.
+
+\section*{1. Théorème Verrou-1 (\marque{DÉMONTRÉ sans RH}) --- Réduction unilatérale à jauge nulle $\Omega = 0$ et identité exacte de courbure de la rampe de Riemann--Landau}
+
+Le \texttt{Théorème HSchur-1} réduisait encore \texttt{RH} à la borne \textbf{bilatérale} $|g_{h_0, \Omega}(r)| \le g_{h_0, \Omega}(0)$ balayée sur \textbf{toutes les jauges $\Omega \in \mathbb{R}$}. Le théorème suivant élimine simultanément \textbf{toutes les jauges $\Omega \ne 0$} et \textbf{l'un des deux côtés de l'inégalité}.
+
+\subsection*{1.1 Énoncé du Théorème Verrou-1 (\marque{DÉMONTRÉ sans RH})}
+
+\begin{theoreme}[Verrou-1]
+Soient un entier $m \ge 2$ et un pas fixe $h_0 > 0$ tels que $m h_0 \le \ln 2$ (par exemple $m = 2, h_0 = 1/3$, où $g_{1/3, 0}(0) \ge 0{,}0027454 > 0$ sans \texttt{RH} par le \texttt{Théorème HSchur-2}). Notons $\phi_0(u) := M_m(u / h_0)$, $\Lambda_{2m}(v) := (\phi_0 * \tilde{\phi}_0)(v) = h_0 M_{2m}(v / h_0) \in C_c^{2m-2}([-m h_0, m h_0])$, $x_0 := m h_0$, et pour tout $x \ge 0$ :
+\[ g_{h_0, 0}(x) := B(\phi_0, \tau_x \phi_0) \in \mathbb{R}, \]
+qui s'écrit explicitement, pour tout $x \ge x_0$, comme la quantité réelle purement arithmétique à jauge nulle (\texttt{0} phase complexe $n^{i\Omega}$, \texttt{0} zéro) :
+\[ g_{h_0, 0}(x) = e^{x/2}\left(h_0\,\frac{\sinh(h_0/4)}{h_0/4}\right)^{2m} - \mathcal{A}^{\mathrm{triv}}_{h_0, 0}(x) - \sum_{e^{x - m h_0} < n < e^{x + m h_0}} \frac{\Lambda(n)}{\sqrt{n}}\,\Lambda_{2m}(\ln n - x), \]
+où $\mathcal{A}^{\mathrm{triv}}_{h_0, 0}(x) := \int_{x - m h_0}^{x + m h_0} \Lambda_{2m}(u - x)\,\frac{e^{-5u/2}}{1 - e^{-2u}}\,du = O(e^{-5x/2}) > 0$.
+
+Alors les quatre assertions suivantes sont \textbf{inconditionnellement équivalentes} :
+\begin{itemize}
+\item \textbf{\texttt{(i)} \texttt{RiemannHypothesis} :} tout zéro non trivial $\rho \in \mathcal{Z}_\zeta$ vérifie $\operatorname{Re}\rho = \frac{1}{2}$ ;
+\item \textbf{\texttt{(ii)} \texttt{hSchur} dyadique complet :} pour tout $\Omega \in \mathbb{R}$ et tout raffinement dyadique $k \ge 0$, la forme sesquilinéaire de Weil $B$ est positive ou nulle sur $V_{h_0 / 2^k, \Omega}$ ;
+\item \textbf{\texttt{(iii-+)} Borne unilatérale supérieure à jauge nulle sur les translatées dyadiques :}
+\[ \forall \varepsilon > 0,\ \exists C_\varepsilon > 0,\ \forall x \in h_0\mathbb{Z}\!\left[\tfrac{1}{2}\right] \cap [x_0, +\infty),\qquad g_{h_0, 0}(x) \le C_\varepsilon\,e^{\varepsilon x} \]
+\emph{(en particulier, la borne constante d'un seul côté $g_{h_0, 0}(x) \le g_{h_0, 0}(0)$, c'est-à-dire le seul quadrant des différences $B(\phi_0 - \tau_x\phi_0, \phi_0 - \tau_x\phi_0) \ge 0$ de \texttt{14.p1-quadrant-differences}, suffit à elle seule !)} ;
+\item \textbf{\texttt{(iii--)} Borne unilatérale inférieure à jauge nulle sur les translatées dyadiques :}
+\[ \forall \varepsilon > 0,\ \exists C_\varepsilon > 0,\ \forall x \in h_0\mathbb{Z}\!\left[\tfrac{1}{2}\right] \cap [x_0, +\infty),\qquad -g_{h_0, 0}(x) \le C_\varepsilon\,e^{\varepsilon x} \]
+\emph{(en particulier, la borne constante de l'autre côté $g_{h_0, 0}(x) \ge -g_{h_0, 0}(0)$, c'est-à-dire le seul quadrant des sommes $B(\phi_0 + \tau_x\phi_0, \phi_0 + \tau_x\phi_0) \ge 0$ de \texttt{14.p1-cote-inferieur-foule}, suffit elle aussi à elle seule !)}.
+\end{itemize}
+\end{theoreme}
+
+\subsection*{1.2 Démonstration complète (\marque{DÉMONTRÉ sans RH})}
+
+\begin{enumerate}
+\item \textbf{\texttt{(i)} $\Rightarrow$ \texttt{(ii)} :} Sous \texttt{RH}, pour toute $f \in C_c^1(\mathbb{R})$, la formule explicite de Weil donne $B(f, f) = \sum_{\rho = \frac{1}{2}+i\gamma} m_\rho |\widehat{f}(\frac{1}{2}+i\gamma)|^2 \ge 0$.
+\item \textbf{\texttt{(ii)} $\Rightarrow$ \texttt{(iii-+)} et \texttt{(ii)} $\Rightarrow$ \texttt{(iii--)} :} Par la relation de raffinement à deux échelles des B-splines $M_m(v) = 2^{1-m}\sum_{j=0}^m \binom{m}{j} M_m(2v - j + \frac{m}{2})$ (centrée), pour tout $x = \frac{a}{2^k} h_0 \in h_0\mathbb{Z}[\frac{1}{2}]$, les deux fonctions $\phi_0$ et $\tau_x \phi_0$ appartiennent à $V_{h_0 / 2^{k+1}, 0}$. L'hypothèse \texttt{(ii)} en $\Omega = 0$ appliquée à $\phi_0 \mp \tau_x \phi_0 \in V_{h_0 / 2^{k+1}, 0}$ donne $0 \le B(\phi_0 \mp \tau_x \phi_0, \phi_0 \mp \tau_x \phi_0) = 2(g_{h_0, 0}(0) \mp g_{h_0, 0}(x))$, d'où $\pm g_{h_0, 0}(x) \le g_{h_0, 0}(0) \le g_{h_0, 0}(0) e^{\varepsilon x}$ pour tout $\varepsilon > 0$.
+\item \textbf{\texttt{(iii-$\pm$)} $\Rightarrow$ \texttt{(i)} (par prolongement méromorphe exact sur $\mathbb{C}$ et théorème de Landau 1905) :}
+\begin{itemize}
+\item \emph{Développement spectral inconditionnel :} Comme $m \ge 2$, $\Lambda_{2m} \in C_c^{2m-2}(\mathbb{R}) \subseteq C_c^2(\mathbb{R})$. Sa transformée de Mellin--Fourier centrée vaut :
+\[ \widehat{\Lambda_{2m}}(s) := \int_{-\infty}^{+\infty} \Lambda_{2m}(v)\,e^{(s - \frac{1}{2})v}\,dv = h_0^2 \left(\frac{\sinh\!\left(\frac{h_0}{2}(s - \frac{1}{2})\right)}{\frac{h_0}{2}(s - \frac{1}{2})}\right)^{2m}, \]
+et vérifie $|\widehat{\Lambda_{2m}}(\beta + i\gamma)| \ll_{h_0, m} (1 + |\gamma|)^{-2m} \le (1 + |\gamma|)^{-4}$ uniformément sur la bande $0 \le \beta \le 1$. Par la formule explicite de Weil (1952) et la convergence absolue $\sum_{\rho \in \mathcal{Z}_\zeta^*} m_\rho (1 + |\gamma_\rho|)^{-4} < +\infty$ (Hadamard 1893, où $\mathcal{Z}_\zeta^*$ désigne l'ensemble des zéros non triviaux \textbf{distincts} de $\zeta$ dans $0 < \operatorname{Re}\rho < 1$ et $m_\rho \in \mathbb{Z}_{>0}$ leur multiplicité, résidu simple de $\zeta'/\zeta$), on a inconditionnellement pour tout $x \ge 0$ :
+\[ g_{h_0, 0}(x) = \sum_{\rho \in \mathcal{Z}_\zeta^*} m_\rho\,\widehat{\Lambda_{2m}}(\rho)\,e^{(\rho - \frac{1}{2})x}, \]
+avec convergence absolue et normale sur tout compact de $[0, +\infty)$ et majoration globale $|g_{h_0, 0}(x)| \le C_0 e^{x/2}$.
+\item \emph{Prolongement méromorphe global de la transformée de Laplace :} Posons $p_\rho := \rho - \frac{1}{2}$ pour $\rho \in \mathcal{Z}_\zeta^*$. L'ensemble $\mathcal{P} := \{p_\rho : \rho \in \mathcal{Z}_\zeta^*\}$ est fermé et discret dans $\mathbb{C}$ (nombre fini de zéros de hauteur bornée), contenu dans $\{|\operatorname{Re} p| < \frac{1}{2}\}$, de sorte que $|e^{p_\rho x_0}| \le e^{x_0 / 2}$ uniformément sur $\mathcal{Z}_\zeta^*$. Par Fubini--Tonelli pour $\operatorname{Re} q > \frac{1}{2}$, la transformée de Laplace de $g_{h_0, 0}$ sur $[x_0, +\infty)$ vaut :
+\[ S(q) := \int_{x_0}^{+\infty} g_{h_0, 0}(x)\,e^{-q x}\,dx = e^{-q x_0} \sum_{\rho \in \mathcal{Z}_\zeta^*} \frac{m_\rho\,\widehat{\Lambda_{2m}}(\rho)\,e^{p_\rho x_0}}{q - p_\rho}. \]
+La série du membre de droite converge normalement sur tout compact de $\mathbb{C} \setminus \mathcal{P}$ et définit donc une \textbf{fonction méromorphe sur $\mathbb{C}$ tout entier}, dont les pôles sont inclus dans $\mathcal{P}$ (tous simples).
+\item \emph{Non-annulation inconditionnelle de tous les résidus hors droite :} L'application $\rho \mapsto p_\rho = \rho - \frac{1}{2}$ est injective sur $\mathcal{Z}_\zeta^*$ (aucune collision possible entre deux zéros distincts). En tout point $p_{\rho_0}$ avec $\operatorname{Re} p_{\rho_0} \ne 0$ ($\iff \operatorname{Re}\rho_0 \ne \frac{1}{2}$), l'argument $w_0 := \frac{h_0}{2}(\rho_0 - \frac{1}{2})$ a une partie réelle $\operatorname{Re} w_0 \ne 0$, donc $w_0 \notin i\pi\mathbb{Z}$ (tous les zéros de $\sinh w / w$ sont sur l'axe imaginaire pur !). Ainsi $\widehat{\Lambda_{2m}}(\rho_0) \ne 0$, et comme $m_{\rho_0} \ge 1$ :
+\[ \operatorname{Res}_{q = p_{\rho_0}} S(q) = m_{\rho_0}\,\widehat{\Lambda_{2m}}(\rho_0) \ne \mathbf{0}. \]
+\textbf{Tout zéro hors droite $\rho_0$ de partie réelle $\operatorname{Re}\rho_0 > \frac{1}{2}$ engendre donc un vrai pôle non compensé de $S(q)$ dans $\{\operatorname{Re} q > 0\}$.}
+\item \emph{Régularité sur le demi-axe réel $(0, +\infty)$ et théorème de Landau (1905) :} Pour tout $s \in (0, 1)$, $(1 - 2^{1-s})\zeta(s) = \sum_{k \ge 1}\bigl((2k-1)^{-s} - (2k)^{-s}\bigr) > 0$ (\texttt{00.R11}), et $\zeta$ a un pôle en $s = 1$ ; $\zeta$ n'a donc aucun zéro sur $(\frac{1}{2}, 1]$, ce qui implique $\mathcal{P} \cap (0, +\infty) = \emptyset$ : \textbf{$S(q)$ est holomorphe en tout point de $(0, +\infty)$.}
+Supposons maintenant \texttt{(iii-+)} (resp. \texttt{(iii--)}). Comme $h_0\mathbb{Z}[\frac{1}{2}] \cap [x_0, +\infty)$ est dense dans $[x_0, +\infty)$ et que $x \mapsto g_{h_0, 0}(x)$ est continue, la fonction $F_\pm(x) := C_\varepsilon e^{\varepsilon x} \mp g_{h_0, 0}(x)$ vérifie \textbf{$F_\pm(x) \ge 0$ pour tout réel $x \ge x_0$}. Pour $\operatorname{Re} q > \max(\varepsilon, \frac{1}{2})$, sa transformée de Laplace s'écrit :
+\[ L_\pm(q) := \int_{x_0}^{+\infty} F_\pm(x)\,e^{-q x}\,dx = \frac{C_\varepsilon e^{(\varepsilon - q)x_0}}{q - \varepsilon} \mp S(q), \]
+qui se prolonge holomorphiquement à tout le demi-axe réel $(\varepsilon, +\infty)$. Par le \textbf{théorème de Landau (1905)} sur les intégrales de Laplace à densité positive ou nulle (Widder 1941, chap. II, th. 5b : si l'abscisse de convergence $\sigma_c$ est finie, le point réel $q = \sigma_c$ est obligatoirement singulier), l'absence de singularité de $L_\pm$ sur $(\varepsilon, +\infty)$ entraîne $\sigma_c(L_\pm) \le \varepsilon$, donc $L_\pm(q)$ --- et par suite $S(q)$ --- est \textbf{holomorphe sur tout le demi-plan $\{\operatorname{Re} q > \varepsilon\}$}. Ceci valant pour tout $\varepsilon > 0$, $S(q)$ n'a aucun pôle dans $\{\operatorname{Re} q > 0\}$ : aucun zéro $\rho_0 \in \mathcal{Z}_\zeta^*$ ne vérifie $\operatorname{Re}\rho_0 > \frac{1}{2}$, et par symétrie fonctionnelle $\xi(s) = \xi(1-s)$, tous les zéros non triviaux vérifient $\operatorname{Re}\rho = \frac{1}{2}$. $\blacksquare$
+\end{itemize}
+\end{enumerate}
+\nonCertifie{DÉMONTRÉ sans RH}
+
+\subsection*{1.3 Identité exacte de courbure de la rampe de Riemann--Landau (\marque{DÉMONTRÉ sans RH}, vérifiée à \texttt{1,39e-76} dans \texttt{T1})}
+
+Relions directement $g_{h_0, 0}(x)$ à la rampe intégrée (résultat externe connu) :
+\[ G(y) := \sum_{n \le y} \Lambda(n)\!\left(\frac{y}{n} - 1\right) - y\,(\ln y - 1 - \gamma_{\mathrm{EM}}), \qquad \widetilde{G}(u) := e^{-u/2}\,G(e^u) \qquad (u > 0). \]
+Sur $(1, +\infty)$, $G$ est de classe $C^1$ par morceaux ($G'$ à variation bornée locale) et sa dérivée seconde au sens des distributions vaut $G''(dy) = \sum_{n \ge 2}\frac{\Lambda(n)}{n}\delta_n(dy) - \frac{dy}{y}$. Pour $x > m h_0$, posons $\phi_x(y) := \sqrt{y}\,\Lambda_{2m}(\ln y - x) \in C_c^2((1, +\infty))$ (pour $m \ge 2$ ; pour $m = 2$, $\Lambda_4 \in C_c^2(\mathbb{R})$ est $C^2$ partout sauf dérivée troisième à sauts finis aux 5 nœuds). Une double intégration par parties sans terme de bord donne :
+\[ \int_1^{+\infty} G(y)\,\phi_x''(y)\,dy = \sum_{n \ge 2} \frac{\Lambda(n)}{\sqrt{n}}\,\Lambda_{2m}(\ln n - x) - \int_{\mathbb{R}} e^{u/2}\,\Lambda_{2m}(u - x)\,du = -\bigl(g_{h_0, 0}(x) + \mathcal{A}^{\mathrm{triv}}_{h_0, 0}(x)\bigr). \]
+Or un calcul direct en $u = \ln y$ donne $y^{3/2}\frac{d^2}{dy^2}\bigl(\sqrt{y}\,f(\ln y)\bigr) = f''(u) - \frac{1}{4}f(u)$, d'où $G(y)\phi_x''(y)\,dy = \widetilde{G}(u)\bigl(\Lambda_{2m}''(u - x) - \frac{1}{4}\Lambda_{2m}(u - x)\bigr)\,du$. On obtient ainsi \textbf{l'identité exacte sans reste} (\marque{DÉMONTRÉ sans RH}, contrôlée à \textbf{\texttt{1,393e-76}} en \texttt{mpmath dps=75} dans une sortie de calcul, non publiée [T1]) :
+\[ g_{h_0, 0}(x) + \mathcal{A}^{\mathrm{triv}}_{h_0, 0}(x) = -\int_{-m h_0}^{m h_0} \widetilde{G}(x + v)\,\left(\Lambda_{2m}''(v) - \frac{1}{4}\Lambda_{2m}(v)\right) dv \qquad (\forall x > m h_0). \]
+En particulier, pour les chapeaux $m = 2$ ($\Lambda_4''(v) = \frac{1}{h_0}\bigl(M_2(\frac{v}{h_0}+1) - 2 M_2(\frac{v}{h_0}) + M_2(\frac{v}{h_0}-1)\bigr)$) :
+\begin{itemize}
+\item \textbf{Jonction structurelle entre les familles \texttt{14} et \texttt{26} (\marque{DÉMONTRÉ sans RH}) :} le noyau $\mathcal{K}_{h_0}(v) := -\Lambda_4''(v) + \frac{1}{4}\Lambda_4(v)$ est \textbf{positif au cœur} $|v| < h_0$ (où $-\Lambda_4'' > 0$) et \textbf{négatif sur les ailes} $h_0 < |v| < 2 h_0$ (où $-\Lambda_4'' < 0$ domine $+\frac{1}{4}\Lambda_4$ dès que $h_0 < 2$). C'est la raison analytique exacte pour laquelle une borne d'un seul signe sur la rampe $\widetilde{G}(u)$ seule ne contrôle pas $g_{h_0, 0}(x)$ point par point sans contrôler sa \textbf{courbure seconde discrète} $-\Delta_{h_0}^2 \widetilde{G}_{M_2}(x)$ !
+\end{itemize}
+
+\section*{2. Théorème Verrou-2 (\marque{DÉMONTRÉ sans RH} + \marque{DÉMONTRÉ sous RH}) --- Loi d'équilibre premier sans pôle $\Psi_S^{\mathrm{Euler}}$, extrémalité diophantienne $\limsup \rho = 1$ et séparation des piliers \texttt{(R)+(E)+(T)}}
+
+\subsection*{2.1 Volet A (\marque{DÉMONTRÉ sans RH}) --- Annulation eulérienne exacte des pôles et loi d'équilibre premier pur à plusieurs octaves}
+
+Dans $g_{h_0, 0}(x)$, le terme principal $e^{x/2} E_p^2 \asymp \sqrt{X}$ et la somme première locale croissent tous deux comme $\sqrt{X}$ avant de se retrancher jusqu'à $O(1)$. Le crible fini d'Euler élimine \textbf{identiquement} les deux pôles ($s = 1$ et $s = 0$) sans introduire un seul zéro parasites dans la bande critique :
+
+\begin{itemize}
+\item \textbf{Construction (\marque{DÉMONTRÉ sans RH}) :} Soit $S \neq \emptyset$ un ensemble fini non vide de nombres premiers, $Q_S := \prod_{p \in S} p$, $m \ge 2$, $h_0 > 0$, et :
+\[ \Psi_S^{\mathrm{Euler}}(u) := \sum_{d \mid Q_S} \frac{\mu(d)}{\sqrt{d}}\,\phi_0(u - \ln d), \qquad G_{S, 0}^{\mathrm{Euler}}(x) := B\!\left(\Psi_S^{\mathrm{Euler}},\,\tau_x \Psi_S^{\mathrm{Euler}}\right). \]
+\item \textbf{Propriétés exactes (\marque{DÉMONTRÉ sans RH}) :}
+\begin{enumerate}
+\item \textbf{Annulation identique des pôles $s = 1$ et $s = 0$ :} $\widehat{\Psi_S^{\mathrm{Euler}}}(s) = \widehat{\phi_0}(s)\prod_{p \in S}(1 - p^{s - 1})$ s'annule en $s = 1$, et $\widehat{\widetilde{\Psi_S^{\mathrm{Euler}}}}(1 - s) = \widehat{\phi_0}(1 - s)\prod_{p \in S}(1 - p^{-s})$ s'annule en $s = 0$. Pour tout $x \ge \ln Q_S + m h_0$, $G_{S, 0}^{\mathrm{Euler}}(x)$ s'écrit donc \textbf{sans aucun terme polaire en $e^{\pm x/2}$} :
+\[ G_{S, 0}^{\mathrm{Euler}}(x) = -\frac{1}{2}\int_0^{+\infty} w(u)\,\Phi_S(u - x)\,du - \sum_{n \ge 2} \frac{\Lambda(n)}{\sqrt{n}}\,\Phi_S(\ln n - x), \]
+où $\Phi_S(v) := \sum_{d_1, d_2 \mid Q_S} \frac{\mu(d_1)\mu(d_2)}{\sqrt{d_1 d_2}}\,\Lambda_{2m}\!\left(v - \ln\frac{d_1}{d_2}\right)$ vérifie $\int_{\mathbb{R}} e^{\pm v/2}\Phi_S(v)\,dv = 0$, et l'intégrale archimédienne triviale vaut $O(e^{-x/2})$. Pour le cas minimal à une seule octave \textbf{$S = \{2\}$} ($Q_S = 2$), $\Phi_{\{2\}}(v) = \frac{3}{2}\Lambda_{2m}(v) - \frac{1}{\sqrt{2}}\bigl(\Lambda_{2m}(v - \ln 2) + \Lambda_{2m}(v + \ln 2)\bigr)$, et pour $m = 2, h_0 = 1/5$ ($2 h_0 = 0{,}40 < \ln(3/2)$), la diagonale $G_{\{2\}, 0}^{\mathrm{Euler}}(0) = \mathbf{0{,}060383367} > 0$ ne dépend \textbf{que du seul nombre premier $p = 2$} (\texttt{T2}, accord \texttt{2,677e-76}).
+\item \textbf{Absence d'angle mort dans la bande critique :} Le multiplicateur eulérien $M_S(\rho) := \prod_{p \in S}(1 - p^{\rho - 1})(1 - p^{-\rho})$ a toutes ses racines sur les bords $\operatorname{Re}\rho \in \{0, 1\}$, donc \textbf{$M_S(\rho) \ne 0$ en tout zéro non trivial $\rho \in \mathcal{Z}_\zeta^*$} ($0 < \operatorname{Re}\rho < 1$).
+\item \textbf{Équivalence unilatérale sans pôle (\marque{DÉMONTRÉ sans RH}) :} Par le même argument méromorphe + théorème de Landau (1905) qu'au \texttt{Théorème Verrou-1}, \texttt{RiemannHypothesis} équivaut inconditionnellement à \textbf{l'une quelconque des deux lois unilatérales d'équilibre premier entre octaves} (pour $x \ge \ln Q_S + m h_0$) :
+\[ \forall \varepsilon > 0,\ \exists C_\varepsilon > 0,\qquad -\sum_{n \ge 2} \frac{\Lambda(n)}{\sqrt{n}}\,\Phi_S(\ln n - x) \le C_\varepsilon\,e^{\varepsilon x} \qquad \text{OU} \qquad +\sum_{n \ge 2} \frac{\Lambda(n)}{\sqrt{n}}\,\Phi_S(\ln n - x) \le C_\varepsilon\,e^{\varepsilon x} \]
+\emph{(pour $S = \{2\}$, la croissance en $\sqrt{X}$ s'annule directement entre la coquille centrale $X$ de poids $+\frac{3}{2}$ et ses deux octaves voisines $2X$ et $X/2$ de poids $-\frac{1}{\sqrt{2}}$, car $\frac{3}{2} - \frac{1}{\sqrt{2}}(\sqrt{2} + \frac{1}{\sqrt{2}}) = \frac{3}{2} - 1 - \frac{1}{2} = \mathbf{0}$ !)}.
+\end{enumerate}
+\end{itemize}
+
+\subsection*{2.2 Volet B (\marque{DÉMONTRÉ sous RH}) --- Inégalité stricte finie $\rho < 1$ et extrémalité diophantienne $\limsup_{r \to \infty} \rho_{h_0}(r, \Omega) = 1$}
+
+Sous RH, soient $m \ge 2$, $h_0 > 0$ et $\Omega \in \mathbb{R}$ tels que $g_{h_0, \Omega}(0) > 0$ (vrai pour tout $0 < h_0 \le 1/3$ sans \texttt{RH} par \texttt{HSchur-2}). Alors :
+\begin{enumerate}
+\item \textbf{Inégalité stricte à toute distance finie :} Pour tout réel $x > 0$, \textbf{$|g_{h_0, \Omega}(x)| < g_{h_0, \Omega}(0)$}. En effet, si $g_{h_0, \Omega}(x) = e^{i\theta} g_{h_0, \Omega}(0)$, alors $\sum_{\gamma} m_\gamma w_\gamma \bigl(1 - \cos(\gamma x - \theta)\bigr) = 0$ où $w_\gamma := |\widehat{\phi_0}(\gamma - \Omega)|^2 \ge 0$, donc toute ordonnée $\gamma$ d'un zéro de $\zeta$ appartient soit aux zéros de $\widehat{\phi_0}(\cdot - \Omega)$ ($\Omega + \frac{2\pi}{h_0}\mathbb{Z}$), soit à $\frac{\theta}{x} + \frac{2\pi}{x}\mathbb{Z}$. L'union de ces deux progressions arithmétiques contient au plus $O(T)$ ordonnées \textbf{distinctes} dans $[0, T]$, ce qui contredit le théorème de \textbf{Selberg (1942)}, qui garantit $\gg T \ln T$ ordonnées distinctes de multiplicité impaire sur la droite critique dans $[0, T]$.
+\item \textbf{Extrémalité diophantienne à l'infini (\texttt{Dirichlet 1842}) :} Malgré l'inégalité stricte à distance finie, on a pour tout $(h_0, \Omega)$ fixé :
+\[ \limsup_{r \to +\infty} \frac{\operatorname{Re} g_{h_0, \Omega}(r h_0)}{g_{h_0, \Omega}(0)} = \mathbf{1}, \qquad \text{et donc} \qquad \limsup_{r \to +\infty} \rho_{h_0}(r, \Omega) = \mathbf{1}. \]
+\emph{Preuve :} Pour tout $\varepsilon \in (0, 1)$, la convergence de $\sum_\gamma m_\gamma w_\gamma = g_{h_0, \Omega}(0)$ fournit un seuil $\Gamma_\varepsilon$ tel que $\sum_{|\gamma| > \Gamma_\varepsilon} m_\gamma w_\gamma < \frac{\varepsilon}{4} g_{h_0, \Omega}(0)$. Soient $\gamma^{(1)}, \dots, \gamma^{(J)}$ les ordonnées en nombre fini dans $[-\Gamma_\varepsilon, \Gamma_\varepsilon]$. Par le \textbf{théorème d'approximation diophantienne simultanée de Dirichlet (1842)} (qui ne suppose \textbf{aucune} indépendance linéaire des $\gamma^{(j)}$ sur $\mathbb{Q}$ !), pour tout entier $Q \ge 1$ tel que $1 - \cos(2\pi / Q) < \frac{\varepsilon}{2}$, il existe une infinité d'entiers $r \ge 1$ tels que $\bigl\| r \cdot \frac{h_0 \gamma^{(j)}}{2\pi} \bigr\|_{\mathbb{R}/\mathbb{Z}} < \frac{1}{Q}$ simultanément pour $1 \le j \le J$. En ces entiers $r$, $\cos(\gamma^{(j)} r h_0) > 1 - \frac{\varepsilon}{2}$, d'où $\operatorname{Re} g_{h_0, \Omega}(r h_0) > \bigl((1 - \frac{\varepsilon}{2})(1 - \frac{\varepsilon}{4}) - \frac{\varepsilon}{4}\bigr) g_{h_0, \Omega}(0) > (1 - \varepsilon) g_{h_0, \Omega}(0)$. $\blacksquare$
+\end{enumerate}
+
+\begin{quote}
+\textbf{Fermeture de piste :}
+\begin{itemize}
+\item \emph{Fermée sous cette forme exacte :} chercher un écart strict uniforme $\sup_{r \ge r_0} \rho_{h_0}(r, \Omega) \le 1 - \delta < 1$ ($\delta > 0$) à $(h_0, \Omega)$ fixés est \textbf{faux sous RH} par le théorème de Dirichlet (1842).
+\item \emph{Ce qui reste ouvert :} prouver la borne exacte sans marge $\rho_{h_0}(r, 0) \le 1$, ou mieux la borne unilatérale sous-exponentielle $g_{h_0, 0}(x) \le C_\varepsilon e^{\varepsilon x}$ du \texttt{Théorème Verrou-1} (ou sa version sans pôle du \texttt{Théorème Verrou-2 A}), qui tolère toute croissance lente $O(x^A)$ ou $O(e^{\varepsilon x})$ et n'est donc nullement gênée par les quasi-récurrences diophantiennes !
+\item \emph{Lien quantitatif avec les mesures (\texttt{HSCHUR EXP 3} \& \texttt{VERROU EXP 1}) :} le pic $\rho_{1/6}(44, 0) = \mathbf{0{,}989838}$ observé en $x^* = 44/6 = 22/3$ provient précisément de la récurrence diophantienne simultanée $\frac{x^*\gamma_1}{2\pi} = \mathbf{16{,}497} \approx 16{,}5$ et $\frac{x^*\gamma_2}{2\pi} = \mathbf{24{,}536} \approx 24{,}5$ ($\cos(\gamma_1 x^*) \approx \cos(\gamma_2 x^*) \approx -1$, soit $g_{1/6, 0}(44) \approx -0{,}9898\,g_{1/6, 0}(0)$ !).
+\end{itemize}
+\end{quote}
+
+\subsection*{2.3 Volet C (\marque{DÉMONTRÉ sans RH} + \marque{MESURÉ}) --- Indispensabilité conjointe de la tempérance locale \texttt{(T)} et du produit eulérien \texttt{(E)}}
+
+Toute tentative de prouver \texttt{Verrou-1} ou \texttt{Verrou-2 A} doit obligatoirement utiliser \textbf{conjointement} l'équation fonctionnelle \texttt{(R)}, le produit eulérien \texttt{(E)} et la tempérance locale \texttt{(T)} :
+\begin{enumerate}
+\item \textbf{Nécessité de \texttt{(T)} (\texttt{EXP 2}, \texttt{PVU-2 = True}) :} Pour $a \in (0, \frac{1}{2})$, le produit eulérien de degré $2$ $L_a(s) := \zeta(s+a)\zeta(s-a)$ possède l'équation fonctionnelle symétrique \texttt{(R)}, un produit eulérien sur tous les premiers \texttt{(E)}, et des poids premiers strictement positifs $\Lambda_{L_a}(n) = 2\cosh(a\ln n)\Lambda(n) \ge 0$, avec fonctionnelle de Weil exacte $W_{L_a}(\Phi) = W_\zeta\bigl(u \mapsto 2\cosh(a u)\Phi(u)\bigr)$, mais ses paramètres de Satake locaux $\{p^{+a}, p^{-a}\}$ violent $|\alpha| \le 1$ (\texttt{(T)}). Avec l'ondelette à double annulation polaire $F_{2, a, \Omega}(u) = \sum_{j=0}^2 \beta_j(a) f_0(u - j\ln 2)$ ($\beta_0 = 1, \beta_1 = -\sqrt{2}\cosh(a\ln 2), \beta_2 = \frac{1}{2}$, qui tue identiquement les quatre pôles $s \in \{1\pm a, \pm a\}$ : écart mesuré \textbf{\texttt{2,70e-31}} avec la fonctionnelle complète), $L_{0,28}$ explose à \textbf{\texttt{max\_rho = 9,55772 > 1}} à $\Omega = 14{,}0$ tandis que $\zeta$ ($a = 0$) reste à \textbf{\texttt{0,889734 < 1}}.
+\item \textbf{Nécessité de \texttt{(E)} et radar aveugle sur Davenport--Heilbronn (\texttt{EXP 3}, \texttt{PVU-3 = True}) :} La série de Davenport--Heilbronn (1936) $\mathcal{D}(s) = \frac{1 - i\kappa}{2}L(s, \chi_5) + \frac{1 + i\kappa}{2}L(s, \bar{\chi}_5)$ ($\kappa = \sqrt{\varphi + 2} - \varphi \approx 0{,}284079$, où $\varphi = \frac{1+\sqrt{5}}{2}$) vérifie l'équation fonctionnelle impaire exacte de conducteur $5$ (\texttt{(R)}), n'a aucun pôle, a des coefficients réels bornés $|d(n)| \le 1$, et possède \textbf{exactement la même diagonale $g(0)$ et le même noyau archimédien} que $L(s, \chi_5)$, mais viole la multiplicativité ($d(6) = -\kappa^2 \ne d(2)d(3) = +\kappa^2$). Calculée \textbf{uniquement par sa récurrence arithmétique de convolution de Dirichlet} $c_{\mathrm{DH}}(n) = d(n)\ln n - \sum_{m \mid n, 1<m<n} d(m)c_{\mathrm{DH}}(n/m)$ ($n \le 30\,000$, \textbf{\texttt{0} zéro calculé ni injecté !}), la coquille locale laisse $L(s, \chi_5)$ \texttt{100\%} passive (\textbf{\texttt{max\_rho = 0,85710 < 1}}) mais fait surgir pour $\mathcal{D}(s)$ un pic aveugle à \textbf{$\Omega_{\mathrm{pic}} = 86{,}0$ (\texttt{max\_rho = 2,01676}, et \texttt{2,01571} à $\Omega = 85{,}0$)} qui localise à $< 0{,}35\;\%$ le premier vrai zéro hors droite $\rho_{\mathrm{DH},1} \approx 0{,}808517 + \mathbf{85{,}699348}\,i$ !
+\end{enumerate}
+\nonCertifie{DÉMONTRÉ sans RH ; DÉMONTRÉ sous RH}
+
+\section*{3. Théorème Verrou-3 (\marque{DÉMONTRÉ sous RH}) --- Quasi-noyau binomial explicite sans zéro et suppression du facteur $1/\log t$ sur $m(t)$}
+
+Dans la proposition \texttt{p2bis-avec-rh}, la construction par produit de Hadamard tronqué et régularisation gaussienne donnait la majoration $\exp(-c\,T_0 / \log t)$ ($T_0 = 2\pi e^{2t}$), avec la perte d'un facteur $1/\log t$ dans l'exposant. Le théorème suivant construit, \textbf{sans utiliser un seul zéro de $\zeta$ en entrée}, une ondelette binomiale d'Euler--B-spline explicite qui élimine complètement le facteur $1/\log t$ sur le premier minimum $m(t) := \inf_{f \in \mathcal{A}(t), \int f = 1} W_\Lambda(f)$ (et sur $\lambda_{\min}^{L^2}(W_\Lambda; \mathcal{A}(t))$).
+
+\subsection*{3.1 Énoncé et démonstration complète du Théorème Verrou-3 (\marque{DÉMONTRÉ sous RH})}
+
+\begin{theoreme}[Verrou-3]
+Pour tout $t \ge 4$, posons $M_0 := \lfloor e^{2t - 2/3} \rfloor \ge 1532$, $k := \lfloor M_0 / 32 \rfloor \ge 47$, $\phi_{(2k)}(u) := 3k\,M_{2k}(3k u) \in C_c^{2k-2}([-\frac{1}{3}, \frac{1}{3}])$ ($\int \phi_{(2k)} = 1$), et définissons les poids binomiaux de queue d'Euler (1755) :
+\[ c_{n, M_0} := 2^{-M_0} \sum_{r = n}^{M_0} \binom{M_0}{r} \in (0, 1) \quad (1 \le n \le M_0), \qquad \eta_{M_0}^{\mathrm{Euler}}(s) := \sum_{n=1}^{M_0} (-1)^{n-1} c_{n, M_0}\,n^{-s}, \]
+ainsi que l'ondelette explicite \textbf{sans zéro} :
+\[ \Psi_{M_0, k}^{\eta}(u) := \sum_{n=1}^{M_0} (-1)^{n-1} \frac{c_{n, M_0}}{\sqrt{n}}\,\phi_{(2k)}(u - \ln n), \qquad \widetilde{\Psi}_{M_0, k}^{\eta}(u) := \Psi_{M_0, k}^{\eta}\!\left(u + t - \tfrac{1}{3}\right), \qquad f_{M_0, k} := \frac{\widetilde{\Psi}_{M_0, k}^{\eta}}{\int_{\mathbb{R}} \widetilde{\Psi}_{M_0, k}^{\eta}}. \]
+Alors $\operatorname{supp} f_{M_0, k} \subseteq [-t, +t]$, $\int_{\mathbb{R}} f_{M_0, k}(u)\,du = 1$, et sous RH il existe deux constantes absolues effectives $C > 0$ et $\kappa_* > 0$ (on peut prendre $\kappa_* = 10^{-3}$) telles que \textbf{pour tout $t \ge 1$} :
+\[ 0 < m(t) \le W_\Lambda(f_{M_0, k}) \le C\,\exp(-\kappa_*\,T_0) \qquad \text{et} \qquad 0 < \lambda_{\min}^{L^2}(W_\Lambda; \mathcal{A}(t)) \le C\,\exp(-\kappa_*\,T_0) \qquad (T_0 = 2\pi e^{2t}). \]
+\end{theoreme}
+
+\emph{Démonstration :}
+\begin{enumerate}
+\item \textbf{Identité intégrale exacte du reste binomial (\marque{DÉMONTRÉ sans RH}, vérifiée à \texttt{6,41e-64} dans \texttt{T4}) :} En utilisant $c_{1, M_0} = 1 - 2^{-M_0}$, $c_{n, M_0} - c_{n-1, M_0} = -2^{-M_0}\binom{M_0}{n-1}$ et $c_{M_0, M_0} = 2^{-M_0}$, le produit par $(1 + x)$ se télescope exactement pour tout $x \in \mathbb{R}$ :
+\[ (1 + x)\sum_{n=1}^{M_0} (-1)^{n-1} c_{n, M_0}\,x^n = x - 2^{-M_0} x \sum_{j=0}^{M_0}\binom{M_0}{j}(-x)^j = x\left[1 - \left(\frac{1 - x}{2}\right)^{M_0}\right]. \]
+En posant $x = e^{-v}$ ($v > 0$), en divisant par $1 + e^{-v}$ et en appliquant $\frac{1}{\Gamma(s)}\int_0^{+\infty} v^{s-1}(\cdots)\,dv$ ($\operatorname{Re} s > 0$), on obtient \textbf{sans aucune approximation} :
+\[ \eta(s) - \eta_{M_0}^{\mathrm{Euler}}(s) = \frac{1}{\Gamma(s)} \int_0^{+\infty} v^{s-1}\,\frac{e^{-v}}{1 + e^{-v}}\left(\frac{1 - e^{-v}}{2}\right)^{M_0} dv \qquad (\operatorname{Re} s > 0). \]
+\item \textbf{Minoration uniforme de la masse et de la norme $L^2$ (\marque{DÉMONTRÉ sans RH}) :} En $s = \frac{1}{2}$, l'intégrande du reste est $> 0$ et strictement décroissant en $M_0$, donc $\int_{\mathbb{R}} \widetilde{\Psi}_{M_0, k}^{\eta}(u)\,du = \eta_{M_0}^{\mathrm{Euler}}(\frac{1}{2}) \ge \eta_1^{\mathrm{Euler}}(\frac{1}{2}) = \frac{1}{2}$ pour tout $M_0 \ge 1$. De plus, comme $\ln 2 \approx 0{,}6931 > \frac{2}{3}$, le lobe $n = 1$ sur $[-\frac{1}{3}, \frac{1}{3}]$ est disjoint de tous les lobes $n \ge 2$ sur $[\ln 2 - \frac{1}{3}, +\infty)$, et Cauchy--Schwarz sur $[-\frac{1}{3}, \frac{1}{3}]$ donne $\|\phi_{(2k)}\|_{L^2}^2 \ge \frac{3}{2}$, d'où $\|\widetilde{\Psi}_{M_0, k}^{\eta}\|_{L^2}^2 \ge \frac{3}{2}(1 - 2^{-M_0})^2 \ge \frac{9}{8}$ pour tout $M_0 \ge 2$.
+\item \textbf{Amortissement exponentiel des zéros bas $|\gamma| \le \gamma_{\mathrm{cut}} := \frac{\ln 2}{\pi} M_0$ :} En tout zéro $\frac{1}{2} + i\gamma$ de $\zeta$, on a $\eta(\frac{1}{2} + i\gamma) = 0$. Comme $\frac{e^{-v}}{1+e^{-v}} < e^{-v}$, $\left(\frac{1 - e^{-v}}{2}\right)^{M_0} < 2^{-M_0}$, $\int_0^\infty v^{-1/2} e^{-v}\,dv = \sqrt{\pi}$ et $|\Gamma(\frac{1}{2} + i\gamma)|^2 = \frac{\pi}{\cosh(\pi\gamma)}$, l'identité intégrale donne :
+\[ \left|\eta_{M_0}^{\mathrm{Euler}}\!\left(\tfrac{1}{2} + i\gamma\right)\right|^2 \le \cosh(\pi\gamma)\,4^{-M_0} \le 2\,e^{\pi|\gamma| - 2 M_0 \ln 2} \le 2\cdot 2^{-M_0} \qquad \left(\forall |\gamma| \le \gamma_{\mathrm{cut}} = \frac{\ln 2}{\pi} M_0\right). \]
+Comme $|\widehat{\phi_{(2k)}}(\gamma)| \le 1$ et $N(\gamma_{\mathrm{cut}}) \ll M_0 \ln M_0$ (Riemann--von Mangoldt), la somme spectrale sur $|\gamma| \le \gamma_{\mathrm{cut}}$ est $\ll M_0 (\ln M_0)\,2^{-M_0}$.
+\item \textbf{Amortissement exponentiel des zéros hauts $|\gamma| > \gamma_{\mathrm{cut}}$ par la régularité B-spline $2k$ :} Pour tout $\gamma \in \mathbb{R}$, Cauchy--Schwarz donne $|\eta_{M_0}^{\mathrm{Euler}}(\frac{1}{2} + i\gamma)|^2 \le \bigl(\sum_{n=1}^{M_0} n^{-1/2}\bigr)^2 \le 4 M_0$. Par ailleurs, $6k \le \frac{3}{16} M_0$, donc pour tout $|\gamma| > \gamma_{\mathrm{cut}} = \frac{\ln 2}{\pi} M_0$ :
+\[ \frac{|\gamma|}{6k} \ge \alpha_* := \frac{16 \ln 2}{3\pi} \approx 1{,}176723 > 1, \qquad \left|\widehat{\phi_{(2k)}}(\gamma)\right|^2 = \left(\frac{|\sin(\gamma/(6k))|}{|\gamma|/(6k)}\right)^{4k} \le \alpha_*^{-4k}\,\frac{\gamma_{\mathrm{cut}}^2}{\gamma^2}. \]
+Or $4k \ge \frac{M_0}{8} - 4$, donc $\alpha_*^{-4k} \le \alpha_*^4 \exp(-c_1 M_0)$ avec $c_1 := \frac{\ln \alpha_*}{8} \approx 0{,}020344 > \frac{1}{50}$, et $\sum_{|\gamma| > \gamma_{\mathrm{cut}}} \frac{\gamma_{\mathrm{cut}}^2}{\gamma^2} \ll M_0 \ln M_0$ par sommation d'Abel. Au total, sous RH :
+\[ W_\Lambda(\widetilde{\Psi}_{M_0, k}^{\eta}) = \sum_{\rho = \frac{1}{2}+i\gamma} m_\rho \left|\widehat{\phi_{(2k)}}(\gamma)\right|^2 \left|\eta_{M_0}^{\mathrm{Euler}}\!\left(\tfrac{1}{2} + i\gamma\right)\right|^2 \ll M_0^2 (\ln M_0)\,\exp(-0{,}020344\,M_0). \]
+Comme $M_0 = \lfloor e^{2t - 2/3} \rfloor \ge \frac{e^{-2/3}}{2\pi} T_0 - 1 \approx 0{,}0817\,T_0 - 1$ et $\int \widetilde{\Psi}_{M_0, k}^{\eta} \ge \frac{1}{2}$, $\|\widetilde{\Psi}_{M_0, k}^{\eta}\|_{L^2}^2 \ge \frac{9}{8}$, on obtient $\exp(-\kappa_* T_0)$ avec $\kappa_* = 10^{-3} < 0{,}0817 \times 0{,}020344 \approx 0{,}00166$, et les $t \in [1, 4)$ sont absorbés dans la constante $C > 0$. $\blacksquare$
+\end{enumerate}
+\nonCertifie{DÉMONTRÉ sous RH}
+
+\begin{quote}
+\textbf{Garde-fou explicite sur la portée vis-à-vis des résultats externes connus :}
+\begin{itemize}
+\item \textbf{Ce que le \texttt{Théorème Verrou-3} clôt (\marque{DÉMONTRÉ sous RH}) :} la suppression du facteur $1/\log t$ sur le \textbf{premier minimum $m(t) = \lambda_1(W_\Lambda; \mathcal{A}(t))$} (et sur $\lambda_{\min}^{L^2}(W_\Lambda; \mathcal{A}(t))$) pour les \textbf{vrais poids premiers de von Mangoldt $\Lambda(n)$}, au moyen d'une fonction-test $f_{M_0, k}$ \texttt{100\%} explicite construite sans aucun zéro.
+\item \textbf{Ce que le \texttt{Théorème Verrou-3} ne revendique PAS et laisse ouvert :} (a) l'élimination du facteur $1/\log t$ sur la valeur propre supérieure $\lambda_{|N_t| + 1}$ dans \texttt{p2bis-avec-rh} (qui exige un sous-espace de dimension $|N_t| + 1$ et non un seul quasi-noyau), et (b) le supremum libre $\sigma^*(t)$ sur toutes les mesures positives $\alpha \ge 0$ (\texttt{dernier-kilometre}).
+\end{itemize}
+\end{quote}
+
+\subsection*{3.2 Ce que révèle \texttt{EXP 4} (\texttt{PVU-4 = False}, \texttt{95} chiffres, accord premiers/zéros à \texttt{1,25e-18})}
+
+L'évaluation purement arithmétique côté premiers (\texttt{0} zéro, $n \le 32$) comparée à \texttt{200} zéros donne :
+
+\begin{center}\footnotesize
+\begin{tabular}{p{2.0cm}p{1.5cm}p{1.5cm}p{2.3cm}p{2.7cm}p{2.7cm}p{2.0cm}}
+\toprule
+Palier $(M_0, 2k)$ & Demi-fenêtre $t$ & Ratios réduits & $\int \Psi_{M_0, k}^\eta$ & $W_\Lambda^{\mathrm{premiers}}(f_{M_0, k})$ & $W^{\text{200 zéros}}(f_{M_0, k})$ & Écart relatif \\
+\midrule
+$(4,\; 2)$ & $1{,}026$ & $6$ & $0{,}600536$ & \texttt{0,094521392} & \texttt{0,094509224} & \texttt{1,29e-4} \\
+$(8,\; 4)$ & $1{,}373$ & $22$ & $0{,}604758$ & \texttt{0,51188334} & \texttt{0,51188334} & \textbf{\texttt{1,17e-10}} \\
+$(16,\; 6)$ & $1{,}720$ & $80$ & $0{,}604898$ & \texttt{0,076904674} & \texttt{0,076904674} & \textbf{\texttt{5,91e-14}} \\
+$(24,\; 8)$ & $1{,}922$ & $180$ & $0{,}604899$ & \texttt{0,0096513987} & \texttt{0,0096513987} & \textbf{\texttt{2,06e-16}} \\
+$(32,\; 10)$ & $2{,}066$ & $324$ & $0{,}604899$ & \textbf{\texttt{0,0011529967}} & \textbf{\texttt{0,0011529967}} & \textbf{\texttt{1,25e-18}} \\
+Témoin positif $f_{32, 5}^{(+)} \ge 0$ & $2{,}066$ & $324$ & $\approx 6{,}80$ & \textbf{\texttt{1,275151e-5}} & --- & \texttt{90,4x} plus bas que $f_{32, 5}$ ! \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Les deux sous-clauses réfutées de \texttt{PVU-4} livrent deux informations structurelles précieuses :
+\begin{enumerate}
+\item \textbf{Seuil exact d'entrée en régime binomial ($M_0^* = \lceil \pi \gamma_1 / \ln 2 \rceil = 65$) :} En $(M_0 = 4, 2k = 2)$, $h = 1/3$ place fortuitement $\gamma_1 h / 2 = 2{,}356$ près du premier zéro $\pi$ du sinus cardinal (\texttt{(sin w / w)\textasciicircum{}4 = 0,00815}), abaissant $W(f_{4,1})$ à $0{,}0945$ avant la décroissance exponentielle régulière \texttt{0,5119 -> 0,07690 -> 0,009651 -> 0,001153} ($\div 8{,}3$ par palier de $\Delta M_0 = 8, \Delta k = 1$). Et le régime asymptotique où $\gamma_{\mathrm{cut}} = \frac{\ln 2}{\pi} M_0$ dépasse le premier zéro $\gamma_1 \approx 14{,}1347$ commence exactement à \textbf{$M_0 = 65$} ($t \approx 2{,}42$).
+\item \textbf{Découverte inattendue d'un quasi-noyau strictement positif $f_{M_0, k}^{(+)}(u) \ge 0$ en régime pré-asymptotique ($M_0 \ll \gamma_1^2 \approx 200$) :} Contrairement à notre intuition naïve pré-scellée (\texttt{c2} attendait $W(f_{32,5}^{(+)}) > 1$), l'ondelette \textbf{sans aucune alternance de signe} $\Psi_{32, 5}^{(+)}(u) = \sum_{m=1}^{32} \frac{c_{m, 32}}{\sqrt{m}}\phi_{(10)}(u - \ln m) \ge 0$ atteint \textbf{$W_\Lambda(f_{32, 5}^{(+)}) = 1{,}275 \times 10^{-5}$} ! \emph{Explication analytique} (\marque{LECTURE}) : la coupure binomiale lisse $c_{m, M_0} = \mathbb{P}(\mathrm{Bin}(M_0, \frac{1}{2}) \ge m)$ approxime $\zeta(\frac{1}{2} + i\gamma_1) = 0$ à un seul terme de bord polaire près, dont la transformée de Mellin gaussienne autour de $M_0 / 2$ vaut $\approx \frac{(M_0/2)^{1/2 - i\gamma_1}}{\frac{1}{2} - i\gamma_1}\exp(-\frac{\gamma_1^2}{2 M_0})$ ; pour $M_0 = 32 \ll \gamma_1^2 \approx 200$, le facteur gaussien $\exp(-\gamma_1^2 / M_0) \approx 1{,}94 \times 10^{-3}$ combiné à $(\int \Psi^{(+)})^2 \approx 46{,}2$ écrase le résidu du pôle ! (Pour $M_0 \gg \gamma_1^2 \approx 200$, $\exp(-\gamma_1^2 / M_0) \to 1$ fait remonter $f^{(+)}$ en $O(1/(M_0 \gamma_1^2))$, et c'est alors l'ondelette alternée sans pôle $f_{M_0, k}$ du \texttt{Théorème Verrou-3} qui assure la vraie décroissance exponentielle $\exp(-\kappa_* T_0)$ jusqu'à $t \to +\infty$.)
+\end{enumerate}
+
+\section*{Section jointe : B2, Verrou-2 C, version 1}
+
+\par\textbf{B2 --- Verrou-2 C : $\mathcal{D}(\sigma) \neq 0$ sur $]\tfrac12, 1[$ à $\Omega = 0$}\par
+
+\par\textbf{Versions (déclaration).}
+\begin{itemize}
+\item \textbf{v1 : prédiction 2.1 V, prédiction 2.2 F (200/202), prédiction 2.3 V.}
+\begin{itemize}
+\item Les deux points en échec sont $\sigma = 1$ (une par convention). La somme de Hurwitz $5^{-s}\sum\chi(a)\,\zeta(s, a/5)$ y évalue chaque $\zeta(1, a/5) = +\infty$ (pôle individuel), ce qui donne NaN. C'est un artefact de calcul, pas un contre-exemple.
+\item Diagnostic : \texttt{mpmath.zeta(1, 0.2) = +inf}, alors que \texttt{mpmath.dirichlet(1, }$\chi$\texttt{)} est fini.
+\end{itemize}
+\item \textbf{v2 :} seul changement, $L(s, \chi)$ est calculé par \texttt{mpmath.dirichlet}. \textbf{prédiction 2.1 V, prédiction 2.2 V (202/202), prédiction 2.3 V.} La prédiction est inchangée (v1).
+\end{itemize}
+
+\subsection*{Théorème B2 (\marque{DÉMONTRÉ sans RH}, au papier)}
+
+\begin{theoreme}[B2]
+Soit $\chi$ le caractère de module $5$ avec $\chi(2) = \varepsilon i$ ($\varepsilon = \pm 1$), $\kappa = \sqrt{\varphi + 2} - \varphi \approx 0{,}284079$, et
+\[ \mathcal{D}(s) = \tfrac12(1 - i\kappa)\,L(s, \chi) + \tfrac12(1 + i\kappa)\,L(s, \bar\chi). \]
+Pour tout $\sigma$ réel :
+\begin{itemize}
+\item si $\varepsilon = +1$, alors $\mathcal{D}(\sigma) > 1 - 4^{-\sigma} + \kappa(2^{-\sigma} - 3^{-\sigma}) > 0$ pour tout $\sigma > 0$ ;
+\item si $\varepsilon = -1$, alors $\mathcal{D}(\sigma) > 1 - 4^{-\sigma} - \kappa 2^{-\sigma} > 0$ pour tout $\sigma > \operatorname{asinh}(\kappa/2)/\ln 2 \approx 0{,}2042$.
+\end{itemize}
+Dans les deux conventions, \textbf{$\mathcal{D}$ n'a aucun zéro réel sur $]0{,}205 ; +\infty[ \supset ]\tfrac12, 1[$}. Sur $[\tfrac12, 1]$, on a $\mathcal{D}(\sigma) \ge 0{,}299$ (borne analytique) ; les valeurs mesurées sont $\ge 0{,}70$.
+\end{theoreme}
+
+\par\textbf{Preuve.}
+\begin{enumerate}
+\item \textbf{Convergence et regroupement.} Pour $\sigma > 0$, la série $\sum \chi(n)\,n^{-\sigma}$ converge : $\chi$ est non principal, ses sommes partielles sont bornées et $n^{-\sigma}$ décroît (critère de Dirichlet). Elle vaut $L(\sigma, \chi)$. On regroupe par blocs de $5$ :
+\[ L(\sigma, \chi) = A(\sigma) + \varepsilon i\,B(\sigma), \]
+avec
+\[ A = \sum_k \bigl[(5k+1)^{-\sigma} - (5k+4)^{-\sigma}\bigr] \quad\text{et}\quad B = \sum_k \bigl[(5k+2)^{-\sigma} - (5k+3)^{-\sigma}\bigr]. \]
+\item \textbf{Les deux fonctions $L$.} Comme $\sigma$ est réel, $L(\sigma, \bar\chi)$ est le conjugué de $L(\sigma, \chi)$. D'où :
+\[ \mathcal{D}(\sigma) = \operatorname{Re}\bigl[(1 - i\kappa)\,L(\sigma, \chi)\bigr] = A + \varepsilon\kappa B. \]
+\item \textbf{Encadrement par Leibniz.} $A$ est la série alternée de termes $1, 4^{-\sigma}, 6^{-\sigma}, 9^{-\sigma}, 11^{-\sigma}, \ldots$, strictement décroissants. Donc $1 - 4^{-\sigma} < A < 1$. De même, $2^{-\sigma} - 3^{-\sigma} < B < 2^{-\sigma}$.
+\item \textbf{Conclusion.}
+\begin{itemize}
+\item Si $\varepsilon = +1$, les deux termes sont positifs.
+\item Si $\varepsilon = -1$, on a $\mathcal{D} > 1 - 4^{-\sigma} - \kappa 2^{-\sigma} = 2^{-\sigma}\bigl(2\sinh(\sigma\ln 2) - \kappa\bigr)$, qui est $> 0$ dès que $\sigma > \operatorname{asinh}(\kappa/2)/\ln 2$. Sur $[\tfrac12,1]$ : si $\varepsilon=+1$, $\mathcal D(\sigma)>1-4^{-\sigma}\ge\tfrac12$ ; si $\varepsilon=-1$, la minorante $1-4^{-\sigma}-\kappa2^{-\sigma}$ est croissante en $\sigma$ et vaut $\tfrac12-\kappa/\sqrt2=0{,}29913\ldots$ en $\sigma=\tfrac12$, d'où $\mathcal D(\sigma)\ge0{,}299$. $\blacksquare$
+\end{itemize}
+\end{enumerate}
+\nonCertifie{DÉMONTRÉ sans RH, au papier}
+
+\par\textbf{Convention de la pièce (prédiction 2.1 = V).} C'est $\varepsilon = +1$ : $|\mathcal{D}(\rho_{\mathrm{DH}})| = 6{,}5 \cdot 10^{-7}$ au zéro $\rho_{\mathrm{DH}} \approx 0{,}808517 + 85{,}699348\,i$ du présent rapport, contre $0{,}38$ pour $\varepsilon = -1$.
+
+\par\textbf{Coquille dans le présent rapport, pour son v2.}
+\begin{itemize}
+\item Il faut lire \textbf{$d(6) = 1$} (car $6 \equiv 1 \bmod 5$) \textbf{$\neq d(2)d(3) = -\kappa^2$}, et non « $d(6) = -\kappa^2 \neq d(2)d(3) = +\kappa^2$ ».
+\item La non-multiplicativité tient ; seuls les nombres étaient faux (prédiction 2.3 = V).
+\end{itemize}
+
+\subsection*{Conséquence pour Verrou-2 C : la réserve de ma relecture précédente est LEVÉE}
+
+Le volet unilatéral de \texttt{(E)}, à $\Omega = 0$, demandait que la transformée de Laplace de $G_{\mathcal{D}}$ n'ait \textbf{aucune singularité réelle} sur $\operatorname{Re} q > 0$. La singularité candidate était $q = \sigma_0 - \tfrac12$, pour un zéro réel $\sigma_0 \in\, ]\tfrac12, 1[$ de $\mathcal{D}$. Le théorème B2 exclut ce cas.
+
+L'argument de Landau (celui de Verrou-1, validé en relecture) s'applique alors à $\mathcal{D}$ :
+\begin{itemize}
+\item $\mathcal{D}$ est entière et à coefficients réels ;
+\item le poids $\widehat{\Phi}(\rho)$ ne s'annule pas hors de la droite ;
+\item le zéro hors droite $\rho_{\mathrm{DH}}$ donne une singularité non réelle avec $\operatorname{Re} q = 0{,}3085 > 0$.
+\end{itemize}
+
+Donc \textbf{la borne d'un seul côté échoue pour $\mathcal{D}$}. La nécessité de \texttt{(E)} vaut aussi sous la forme unilatérale à $\Omega = 0$, et \textbf{§ 4 de la synthèse du Verrou (non posé dans cette pièce) devient exacte}.
+
+\begin{center}
+\begin{tabular}{p{0.58\linewidth}p{0.34\linewidth}}
+\toprule
+Énoncé & Statut \\
+\midrule
+$\mathcal{D}(\sigma) > 0$ sur $]0{,}205 ; \infty[$ (les deux conventions) ; $> 0$ sur $]0, \infty[$ (convention de la pièce) & \marque{DÉMONTRÉ sans RH} (au papier) ; témoin 202/202 (v2) \\
+Verrou-2 C, \texttt{(E)} unilatéral à $\Omega = 0$ & \marque{DÉMONTRÉ sans RH} (Verrou-1 et B2) \\
+Coquille $d(6)$, $d(2)d(3)$ (présent rapport) & à corriger dans le v2 de la pièce \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\par\textbf{Devis Lean} (rien de construit). Ce module est faisable aujourd'hui, en 250 à 400 lignes :
+\begin{itemize}
+\item le critère de Leibniz et les encadrements des séries alternées (Mathlib a des lemmes de séries alternées ; leurs noms exacts sont à vérifier au moment du devis ferme) ;
+\item les caractères de Dirichlet et \texttt{DirichletCharacter.LFunction} (Mathlib) ;
+\item \textbf{reste à écrire :} l'égalité « série de Dirichlet convergente = LFunction » pour $0 < \sigma < 1$.
+\end{itemize}
+
+\section*{Références}
+\begin{enumerate}\itemsep0pt
+\item Weil (1952), formule explicite de la théorie des nombres premiers (citée dans le corps).
+\item Hadamard (1893), fonctions entières et produit de Hadamard (cité dans le corps).
+\item Landau (1905), théorème sur les intégrales de Laplace à densité positive ou nulle (cité dans le corps).
+\item Widder (1941), \emph{The Laplace Transform}, Princeton University Press, chap. II, th. 5b.
+\item Selberg (1942), zéros de la fonction zêta sur la droite critique (cité dans le corps).
+\item Dirichlet (1842), approximation diophantienne simultanée (cité dans le corps).
+\item Davenport et Heilbronn (1936), série de Dirichlet de conducteur 5 (cité dans le corps).
+\item Euler (1755), poids binomiaux de queue (cité dans le corps).
+\item Riemann--von Mangoldt, formule de comptage des zéros (cité dans le corps).
+\end{enumerate}
+\par{\small Titres, éditeurs et revues ne sont pas donnés dans la source ; à compléter.}
+
+\section*{Provenance}
+{\footnotesize \textbf{Sources :} notes de travail et sorties de calcul, non publiées ; les scripts publiés sont dans \fic{numerics/}.}
+
+\end{document}

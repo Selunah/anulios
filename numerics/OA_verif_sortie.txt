@@ -1,0 +1,20 @@
+=== OA_verif : controles independants de l'option A (S = {2,3}) ===
+  decalages de L_S : [(-1.791759, 0.408248), (-1.098612, -0.866025), (-0.693147, -0.942809), (-0.405465, 0.408248), (0.0, 2.0), (0.405465, 0.408248), (0.693147, -0.942809), (1.098612, -0.866025), (1.791759, 0.408248)]
+  P1 U(beta=16.92, Om=0.0) : premiers = 1.795924850740e-01 | zeros = 1.795924850740e-01 | ecart rel = 3.91e-14
+  P1 U(beta=16.92, Om=5.0) : premiers = 5.238583527795e-01 | zeros = 5.238583527795e-01 | ecart rel = 1.38e-14
+  P1 U(beta=16.92, Om=14.1347) : premiers = 2.313198583978e+00 | zeros = 2.313198583978e+00 | ecart rel = 3.44e-14
+  P1 U(beta=2.2, Om=0.0) : premiers = 1.294961648147e-09 | zeros = 1.294940035740e-09 | ecart rel = 2.16e-14
+  P1 U(beta=2.2, Om=21.022) : premiers = 2.974482779216e+00 | zeros = 2.974482779213e+00 | ecart rel = 8.00e-13
+  P1 U(beta=1.8, Om=14.1347) : premiers = 5.189385553103e+00 | zeros = 5.189385553104e+00 | ecart rel = 1.54e-13
+  V1 (accord < 1e-10) = True
+  P2 beta=16.92 : Coprem_max = 0.752870 | Raideur_min = 1.931510 | W_min = 0.015324 | R_tail = 15.0 (minorant queue = 1.6045)
+     min grille (Arch+Raideur) = 1.041023 en Om = 0.000 | L_arch = 0.2624 | L_raid = 0.037217 | pas = 0.005
+     socle certifie = 1.040274 | MARGE = socle - Coprem_max = 0.287404
+  V2 (Coprem_max a 1e-4 de 0.75287 ; min grille a 1e-3 de 1.041) = True
+  V3 (marge > 0.2) = True
+     (info) min_Om U_(2,3)(16.92, Om) sur [0,40] pas 0.25 (cote premiers) = 0.179592
+  P3 melange-temoin (beta=1.35, Om=4.20), mp.diff a dps=120 : residu EDP Harnack = 3.631e-122 | residu chaleur = 0.0 | Q = 0.116557226059
+  P3 pas complexe h=1e-42 a dps=80 : |dQ/dbeta(pas complexe) - dQ/dbeta(mp.diff, dps 120)| = 2.314e-41
+  P3 pas complexe h=1e-42 a dps=160 : |dQ/dbeta(pas complexe) - dQ/dbeta(mp.diff, dps 120)| = 5.651e-86
+  V4 (residu mp.diff < 1e-80) = True
+=== fin (66.1 s) ===

@@ -1,0 +1,443 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs}
+\usepackage{_etat_rh_20261122}
+\usepackage{_certification}
+\newcommand{\marque}[1]{\textbf{[#1]}}
+\newcommand{\fic}[1]{{\small\ttfamily\def\_{\textunderscore\allowbreak}#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+
+\begin{center}
+{\large\bfseries option A (Widder--chaleur)}\\[3pt]
+Selunah, 21 décembre 2026 (version 1)\\
+Source : rapport de l'auteur (non publié)
+\end{center}
+
+\par{\small \etatRH}
+
+\noindent\fbox{\begin{minipage}{0.96\linewidth}\small
+\textbf{VÉRIFICATION}\\
+Verdict : « CONFORME »\\
+Vérificateur : relecture adverse interne\\
+Note source : note de relecture v2, ligne 5 (section « Verdict »).\\
+Réserves levées : « Mes quatre réserves sont levées » (ligne 41) ; RO-1 à RO-4 : « Levé » (lignes 32 à 35).\\
+Remarque de la relecture adverse (lignes 22 à 26), recopiée en entier : « Remarque mineure, sans effet sur la conclusion. Quelques grandeurs sont calculées en mpmath ordinaire (53 bits, arrondi non dirigé), et non en \texttt{iv} : les nœuds du maillage a et b, le pas $h = b - a$ et le milieu $m$ ; la borne \texttt{near} sur $[0 ; u_1]$. L'effet est d'environ 1e-16 en relatif, face à une marge de 0,26. Pour une certification Lean, il faudra les calculer en intervalles, ou prendre un maillage dyadique exact. »
+\end{minipage}}
+
+\bandeauCertification{0}{0}{24}
+
+\noindent\textbf{Changements déclarés par rapport à la version précédente.} Ils répondent à la demande sur les intervalles, ainsi qu'à la relecture adverse (note de relecture v1).
+
+\begin{enumerate}\itemsep0pt
+\item \textbf{Frontière, vérifié par arithmétique d'intervalles (calcul assisté par ordinateur, non formalisé) (nouveau § 1.d).} $U_{2,3}(16{,}92, \Omega) > 0$ pour tout $\Omega \in \mathbb{R}$ est désormais vérifié par arithmétique d'intervalles (calcul assisté par ordinateur, non formalisé), par un certificat \texttt{mpmath.iv} : $\sqrt{\pi}\,U \ge 0{,}2604$. Le statut de N-7 change en conséquence.
+\nonCertifie{vérifié par arithmétique d'intervalles (calcul assisté par ordinateur, non formalisé), sans RH}
+\item \textbf{RO-1 (A3).} Mon mécanisme (« arrondi au niveau de $|z|$ ») et ma phrase « seuil de 1e-75 inatteignable » sont \textbf{FAUX}, d'après le calcul cité par la relecture. La cause est l'écriture de la paire hors axe en deux exponentielles conjuguées. Réécrite en cos et sin d'argument complexe, la dérivée est juste à 3,95e-82 à 80 chiffres. Ma vérification V4 avait reproduit l'écriture de l'audit et ne pouvait pas les distinguer (§ 2.a).
+\item \textbf{RO-2.} « La marge réelle dépasse largement celle du certificat » mélangeait $U$ et $\sqrt{\pi}\,U$. En unités $\sqrt{\pi}\,U$, la vraie valeur minimale est 0,3183, en $\Omega = 0$. Le certificat est \textbf{serré} : 0,27 pour l'audit, 0,2604 par intervalles.
+\item \textbf{RO-3.} Ma marge de 0,287 (v1) n'était qu'un \textbf{recoupement}, avec une constante de Lipschitz estimée et non bornée. Le certificat de la v1 était celui de l'audit (0,27012, $L$ en forme fermée). Il est maintenant remplacé par le certificat par intervalles.
+\item \textbf{RO-4.} L'identité avec l'angle 5 est \textbf{exacte}, et non « formelle ». Elle donne, sans RH, $g_{2,3}(\tau) > 0$ pour $\tau \le 1/(4\cdot 16{,}92) = 0{,}01478$. Elle rappelle aussi que la direction $\Omega$ est indispensable au sens $\Leftarrow$ (§ 3).
+\item \textbf{Extension à $\beta \ge 16{,}92$.} Elle est aussi écrite directement côté premiers : $\int K_t(\Omega - \Omega')\,e^{-i\Omega' v}\,d\Omega' = e^{-i\Omega v - t v^2}$ (relecture).
+\item \textbf{Ma prédiction C1 est démentie en partie.} Les encadrements ponctuels contiennent bien les valeurs flottantes indépendantes, mais leur largeur vaut 0,025 à 0,11, et non $< 0{,}01$. La v1 du script témoin de certification a planté avant tout calcul des plages (TypeError) ; elle est corrigée, déclarée et rescellée (registre des scellés, v1b).
+\end{enumerate}
+
+\textbf{Auteur :} la vérification, 21/12/2026.
+
+\textbf{Dossier (lecture seule) :} le dossier de l'option A, sans écriture de notre part. Les empreintes sha256 ont été prises avant (le registre des empreintes avant, 12 fichiers) et après (le registre des empreintes après) ; voir le § 4.
+
+\textbf{Relecture adverse :} faite à part. Rien n'est posé.
+
+\textbf{Légende des statuts :}
+\begin{itemize}\itemsep0pt
+\item \marque{DÉMONTRÉ sans RH} / \marque{DÉMONTRÉ sous RH} : preuve refaite au papier, ligne à ligne.
+\item \textbf{CONFORME :} calcul relancé, mêmes chiffres.
+\item \marque{MESURÉ} : calcul seulement.
+\item \marque{CANDIDAT} : énoncé plausible, non démontré.
+\item \marque{LECTURE} : formulation interprétative, sans preuve.
+\item \textbf{FAUX :} contre-exemple ou calcul cité.
+\end{itemize}
+
+\section*{0. Relances et contrôles (chaque prédiction scellée avant exécution)}
+
+{\small
+\begin{tabular}{@{}p{0.31\linewidth}p{0.25\linewidth}p{0.40\linewidth}@{}}
+\toprule
+\textbf{Calcul} & \textbf{Prédiction / scellé} & \textbf{Résultat} \\
+\midrule
+Relance à l'identique du script témoin de l'audit (copie octet pour octet, dates préservées) & la prédiction scellée (R-A) & \textbf{Identique}, hors durées : A0 True, A1 True, A2 True, A3 False, A4 True ; \textbar{}résidu\textbar{} = 1,826e-41 \\
+Relance à l'identique du script témoin & idem (R-N) & \textbf{Identique}, hors durées : POA-1 False, POA-2 True, POA-3 False, POA-4 True ; mêmes chiffres \\
+Contrôles indépendants de la vérification (script témoin, aucune fonction de la note) & la prédiction scellée & \textbf{V1 à V4 vraies} (la sortie brute) \\
+\textbf{v2 : certificat par intervalles} (script témoin) & la prédiction scellée ; v1b, rescellée & \textbf{C2 vraie} ; C1 vraie, sauf la largeur des encadrements ponctuels ; $\sqrt{\pi}\,U \ge 0{,}2604$ pour tout $\Omega$ (§ 1.d) \\
+\bottomrule
+\end{tabular}
+}
+
+\nonCertifie{\texttt{POA-1} : aucune marque de l'auteur ; verdict False sans marque}
+\nonCertifie{\texttt{POA-2} : aucune marque de l'auteur ; verdict True sans marque}
+\nonCertifie{\texttt{POA-3} : aucune marque de l'auteur ; verdict False sans marque}
+\nonCertifie{\texttt{POA-4} : aucune marque de l'auteur ; verdict True sans marque}
+
+\textbf{Machine :} Python en \texttt{-I -X utf8 -B}, priorité basse, au plus 3 processus à un fil. Sonde VERTE (62 à 68\,$^\circ$C).
+
+\section*{1. Le rapport de l'original, énoncé par énoncé}
+
+\textbf{Notations.}
+\begin{itemize}\itemsep0pt
+\item $\Psi_{\beta,\Omega}(v) = e^{-i\Omega v - \beta v^2}$.
+\item $\Phi = \mathcal{L}_S\,\Psi$.
+\item $U_S(\beta, \Omega) = \pi^{-1/2}\langle D_\zeta, \Phi\rangle$.
+\item $W(\gamma) = \prod_{p \in S}|1 - p^{-1/2+i\gamma}|^2$, la valeur réelle de $\mathcal{W}_S(\tfrac12 + i\gamma)$.
+\end{itemize}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.05\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}@{}}
+\toprule
+\textbf{N°} & \textbf{Énoncé (original)} & \textbf{Source (note d'origine)} & \textbf{Brut} & \textbf{Statut de la vérification} & \textbf{Justification} \\
+\midrule
+N-1 & Symétrie hermitienne ; $U_S$ réel et pair en $\Omega$ & § 1.2 (1) & (POA-1 False) & \marque{DÉMONTRÉ sans RH} & $\Phi(-v) = \overline{\Phi(v)}$, et $D$ est réelle et paire. \\
+\midrule
+N-2 & Laplace de $\Phi$ ; les pôles $s = 0$ et $s = 1$ sont tués ; effondrement des tours ; $\sqrt{\pi}\,U = \mathrm{Arch} + \mathrm{Raideur} - \mathrm{Coprem}$ ; forme de Plancherel de $\mathrm{Arch}$ & § 1.2 (2) & — & \marque{DÉMONTRÉ sans RH} & $\int\Psi\,e^{zv} = \sqrt{\pi/\beta}\,e^{(z-i\Omega)^2/(4\beta)}$, et le multiplicateur $\prod(1 - p^{z-1/2})(1 - p^{-z-1/2})$ s'annule en $z = \pm\tfrac12$. L'effondrement est celui de l'angle 1 (la note de l'angle 1, v2, § 1) : identité de distributions, valable contre une décroissance gaussienne. $\mathrm{Arch} = (4\pi\beta)^{-1/2}\int a(r)W(r)e^{-(\Omega-r)^2/(4\beta)}\,dr$ se vérifie avec la normalisation du moteur spectral (script témoin). \textbf{Recoupé} : mes formules, côté premiers, rejoignent le côté zéros à 1e-13 (V1). \\
+\midrule
+N-3 & $(\partial_\beta - \partial_\Omega^2)U_S = 0$ & § 1.2 (3) & (c2 True) & \marque{DÉMONTRÉ sans RH} & $\partial_\beta\Psi = -v^2\Psi = \partial_\Omega^2\Psi$. La dérivation sous $\int$ et $\sum$ est légitime (domination gaussienne). Résidus mesurés : 1e-57 à 1e-64 (original) et 0,0 (vérification, \texttt{mp.diff}). \\
+\midrule
+N-4 & $U_S = \beta^{-1/2}\sum_\rho \mathcal{W}_S(\rho)$\allowbreak{}$\,e^{(\rho-\frac12-i\Omega)^2/(4\beta)}$ & § 1.2 (4) & (c3 True) & \marque{DÉMONTRÉ sans RH} ; \textbf{CONFORME} & C'est la formule de Weil pour une fonction-test à décroissance gaussienne. Sa transformée est en $e^{-(\operatorname{Im} z)^2/(4\beta)}$ dans la bande, ce qui écrase $N(T)$. Accord à 74--81 chiffres (original) et à 1e-13 (vérification, V1). \\
+\bottomrule
+\end{tabular}}
+
+\nonCertifie{\texttt{N-1} : DÉMONTRÉ sans RH}
+\nonCertifie{\texttt{N-2} : DÉMONTRÉ sans RH}
+\nonCertifie{\texttt{N-3} : DÉMONTRÉ sans RH}
+\nonCertifie{\texttt{N-4} : DÉMONTRÉ sans RH}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.05\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}@{}}
+\toprule
+\textbf{N°} & \textbf{Énoncé (original)} & \textbf{Source (note d'origine)} & \textbf{Brut} & \textbf{Statut de la vérification} & \textbf{Justification} \\
+\midrule
+N-5 & \textbf{RH $\Leftrightarrow$ $U_S \ge 0$ sur $(0, \infty) \times \mathbb{R}$ $\Leftrightarrow$ $U_S > 0$} & § 1.2 (5) & — & \marque{DÉMONTRÉ dans les deux sens} (preuve complète : \fic{heat\_criterion\_both\_directions.md}) & Voir § 1.a. \\
+\midrule
+N-6 & Lemme de monotonie gaussienne ; minorants de $\mathrm{Arch}$ et de $\mathrm{Raideur}$ ; majorant de $\mathrm{Coprem}$ et sa queue & § 2.1 & (POA-2 True) & \marque{DÉMONTRÉ sans RH} & Voir § 1.b. \\
+\midrule
+N-7 & \textbf{Frontière inconditionnelle :} $\beta_0^{\text{socle-cert}}(S_2) = 16{,}9161$, uniforme en $\Omega$ ; certificat de marge 0,27 à $\beta = 16{,}92$ & § 2.1-2.2 ; audit A2 & \textbf{POA-2 True} & vérifié par arithmétique d'intervalles (calcul assisté par ordinateur, non formalisé) (v2, § 1.d), étendu à tout $\beta \ge 16{,}92$ par le semi-groupe de la chaleur (§ 1.b). \textbf{CONFORME} & Certificat de la vérification par intervalles : $\sqrt{\pi}\,U \ge$ \textbf{0,2604}. Audit A2 relancé : marge 0,27012 (L en forme fermée). Vraie valeur minimale de $\sqrt{\pi}\,U$ : \textbf{0,3183} en $\Omega = 0$, soit $U = 0{,}1796$, recoupé par 1\,000 zéros à 4e-14 : le certificat est serré. \\
+\midrule
+N-8 & Profil en $U$ de $\beta_0$ (S1 à S4) ; roues amorties & § 2.2 & (POA-2 c2, c3 True) & \marque{MESURÉ}, \textbf{CONFORME} & Relance identique (§ 0). Pour les zéros de $1 - \eta p^{-s}$ : $\operatorname{Re} s = \ln\eta/\ln p < 0$, ce qui est juste (\marque{DÉMONTRÉ}). \\
+\bottomrule
+\end{tabular}}
+
+\nonCertifie{\texttt{N-5} (Widder-Chaleur-1) : DÉMONTRÉ dans les deux sens}
+\nonCertifie{\texttt{N-6} : DÉMONTRÉ sans RH}
+\nonCertifie{\texttt{N-7} : vérifié par arithmétique d'intervalles (calcul assisté par ordinateur, non formalisé), sans RH (v2, § 1.d)}
+\nonCertifie{\texttt{N-8} : MESURÉ ; DÉMONTRÉ}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.05\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}@{}}
+\toprule
+\textbf{N°} & \textbf{Énoncé (original)} & \textbf{Source (note d'origine)} & \textbf{Brut} & \textbf{Statut de la vérification} & \textbf{Justification} \\
+\midrule
+N-9 & Harnack (1) : $Q := \partial_\Omega^2 \ln U + \frac{1}{2\beta} = \frac{\mathrm{Var}_{\beta,\Omega}(\gamma)}{4\beta^2} \ge 0$ pour une mesure positive & § 3.1 (1) & (c1) & \marque{DÉMONTRÉ} & C'est l'inégalité classique de Li--Yau, en dimension 1. La preuve, refaite, est juste. Conséquence : $\mathrm{RH} \Rightarrow Q > 0$. \\
+\midrule
+N-10 & Harnack (2) : $(\partial_\beta - \partial_\Omega^2)Q = 2(\partial_\Omega \ln U)\,\partial_\Omega Q + 2Q^2 - \frac{2}{\beta}Q$, là où $U > 0$ & § 3.1 (2) & (c1 False) & \marque{DÉMONTRÉ sans RH} & Refait : $L_\beta = L_{\Omega\Omega} + L_\Omega^2$, on dérive deux fois en $\Omega$, puis on pose $Q = L_{\Omega\Omega} + \frac{1}{2\beta}$. \textbf{Mesuré \marque{MESURÉ} à 3,6e-122} (vérification, \texttt{mp.diff} à 120 chiffres, V4). \\
+\midrule
+N-11 & Harnack (3) : pour une paire hors ligne, $Q = -\frac{a^2}{4\beta^2}\sec^2(\dots) < 0$ & § 3.1 (3) & — & \marque{DÉMONTRÉ} (asymptotique de la paire dominante) & Dérivation directe de $\ln u^*$. C'est juste. \\
+\midrule
+N-12 & Descente $\beta \downarrow 0^+$ : positivité \textbf{vérifiée} à $\beta = 2$ et $\beta = 1$ (dps 45) ; balayage ; pincement $\gamma_1$ à $\gamma_4$ à 8,97e-6 & § 3.2 & \textbf{POA-3 False} & \marque{MESURÉ} ; certifications à dps 45 \textbf{CONFORMES} (relance) & \textbf{À $\beta = 0{,}10$, le côté premiers ne résout aucun point (0/321)} : la descente sous $\beta \approx 0{,}25$ n'y est pas mesurée. Les causes de POA-3 = False sont au § 2.b. \\
+\bottomrule
+\end{tabular}}
+
+\nonCertifie{\texttt{N-9} : DÉMONTRÉ}
+\nonCertifie{\texttt{N-10} : DÉMONTRÉ sans RH ; Mesuré}
+\nonCertifie{\texttt{N-11} : DÉMONTRÉ}
+\nonCertifie{\texttt{N-12} : MESURÉ}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.05\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}@{}}
+\toprule
+\textbf{N°} & \textbf{Énoncé (original)} & \textbf{Source (note d'origine)} & \textbf{Brut} & \textbf{Statut de la vérification} & \textbf{Justification} \\
+\midrule
+N-13 & « $U > 0$ et \textbf{$Q > 0$} déjà démontrés \marque{DÉMONTRÉ} \textsl{[requalifié : NON DÉMONTRÉ pour $Q$ (rapport de l'auteur, 21/12)]} sans RH sur le demi-plan $\beta \ge 16{,}9161$ » & § 5.3 (1) & — & $U$ : \marque{DÉMONTRÉ} (N-7) ; $Q$ : \marque{NON DÉMONTRÉ} & La positivité de $U$ pour $\beta \ge \beta_0$ ne donne, par Widder et Li--Yau, que $\partial_\Omega^2 \ln U \ge -1/(2(\beta-\beta_0))$. C'est plus faible que $Q \ge 0$, qui exige une mesure positive dès $\beta = 0$. \\
+\midrule
+N-14 & Tamis des 4 mondes ; alerte précoce de Harnack 5,5 à 7 $\times$ plus tôt & § 4 ; audit A4 & \textbf{POA-4 True} & \marque{MESURÉ}, \textbf{CONFORME} (audit A4 relancé : spectral exact pour $L_{0,28}$, $N = 900\,000$ pour DH) & « Réduit d'un facteur exponentiel le nombre d'atomes nécessaires » : \marque{LECTURE}. \\
+\midrule
+N-15 & § 5.1, loi d'échelle en $U$ & § 5.1 & — & Profil \marque{MESURÉ} (4 roues) ; $\sum|w| = \prod(1+p^{-1/2})^2 \sim \exp(4\sqrt{P}/\ln P)$ \marque{DÉMONTRÉ} (PNT) ; « $\beta \gtrsim \Delta_{\min}^{-2}$ » \marque{LECTURE} (heuristique) & — \\
+\midrule
+N-16 & § 5.2, trois obstructions & § 5.2 & — & Voir § 1.c & — \\
+\midrule
+N-17 & « Les 4 premiers zéros émergent \dots{} sans aucun zéro en entrée » & § 3.2 & — & Chiffres \textbf{CONFORMES} ; formule \marque{LECTURE} & Même lecture qu'à l'angle 5 : c'est la formule explicite lue à rebours. \\
+\bottomrule
+\end{tabular}}
+
+\nonCertifie{\texttt{N-13} : démontrés ; DÉMONTRÉ ; NON DÉMONTRÉ}
+\nonCertifie{\texttt{N-14} : MESURÉ ; LECTURE}
+\nonCertifie{\texttt{N-15} : MESURÉ ; DÉMONTRÉ ; LECTURE}
+\nonCertifie{\texttt{N-17} : LECTURE}
+
+\subsection*{1.a Widder-Chaleur-1 (5) : ce que dit le critère, et la preuve des deux sens}
+
+\textbf{Ce que dit le critère.} $U_S(\beta, \Omega) \ge 0$ est le critère de positivité de Weil, $\langle D, f * \tilde f\rangle \ge 0$, restreint à une famille à deux paramètres de fonctions-test : les atomes de Gabor $e^{-\beta v^2 - i\Omega v}$, passés par $\mathcal{L}_S$. Sous RH, $U_S(\beta, \cdot)$ est la transformée de Gauss--Weierstrass de la mesure positive $\mu = \sum_\gamma W(\gamma)\,\delta_\gamma$, au temps $\beta$.
+
+\textbf{Comment il touche RH.}
+\begin{itemize}\itemsep0pt
+\item Un zéro hors ligne $\rho = \tfrac12 + a + i\gamma$ contribue par $e^{(a^2 - (\gamma-\Omega)^2)/(4\beta)}$. Ce terme n'émerge que quand $\beta \downarrow 0^+$ et $|\Omega - \gamma| < a$.
+\item La positivité de $U_S$ sur un demi-plan $\beta \ge \beta_0 > 0$ n'implique donc pas RH (N-7 est inconditionnel).
+\item Le critère ne touche RH que \textbf{par la descente} $\beta \downarrow 0^+$.
+\end{itemize}
+
+\textbf{Sens $\Rightarrow$ (sous RH).} $U_S = \beta^{-1/2}\sum_\gamma W(\gamma)\,e^{-(\Omega-\gamma)^2/(4\beta)}$, avec $W(\gamma) \ge \prod(1 - p^{-1/2})^2 > 0$. Donc $U_S > 0$.
+
+\textbf{Sens $\Leftarrow$ (sans RH ; preuve de l'original, refaite et juste).}
+\begin{itemize}\itemsep0pt
+\item On suppose un zéro hors ligne $\rho_0 = \tfrac12 + a_0 + i\gamma_0$. Les zéros d'exposant positif, $a_\rho^2 - (\gamma_\rho - \Omega)^2 > 0$, vérifient $|\gamma_\rho - \Omega| < a_\rho < \tfrac12$ : il n'y en a qu'un nombre fini près de $\gamma_0$.
+\item On choisit $\Omega^* \ne \gamma^*$ hors des intersections de paraboles. Le maximum $E^* > 0$ de l'exposant est alors atteint par une seule paire, $\rho^*$ et $1 - \bar\rho^*$.
+\item Sa contribution vaut $(2R^*/\sqrt{\beta})\,e^{E^*/(4\beta)}\cos\bigl(a^*(\gamma^* - \Omega^*)/(2\beta) + \theta^*\bigr)$, avec $R^* > 0$, car $\mathcal{W}_S(\rho^*) \ne 0$ pour $0 < \operatorname{Re}\rho^* < 1$.
+\item Le reste est $o(\beta^{-1/2} e^{E^*/(4\beta)})$ : la queue en $|\gamma - \Omega^*| \ge 1$ est sommable et en $e^{-c/\beta}$.
+\item Le cosinus change de signe une infinité de fois quand $\beta \downarrow 0^+$, donc $U_S$ prend des valeurs négatives. $\blacksquare$
+\item \textbf{Remarque :} le théorème de représentation de Widder (1944), que l'original cite, n'est pas nécessaire. L'oscillation contredit directement $U_S \ge 0$.
+\end{itemize}
+
+\subsection*{1.b La frontière inconditionnelle $\beta_0(S)$ (§ 2.1) et son certificat}
+
+\textbf{Preuve des bornes (refaite).}
+\begin{itemize}\itemsep0pt
+\item \textbf{Lemme.} Si $f$ est paire et croissante sur $[0, \infty)$, alors $(f * g_\beta)$ est paire et croissante sur $[0, \infty)$. En effet, $\partial_\Omega(f * g)(\Omega) = \int_0^\infty (g(\Omega - t) - g(\Omega + t))\,df(t) \ge 0$, car $|\Omega - t| < \Omega + t$.
+\item \textbf{Minorant de Arch.} On écrit $\mathrm{Arch} = (a_+W) * g - (a_-W) * g \ge W_{\min}(a_+ * g)(\Omega) - (a_-W) * g(\Omega)$.
+  \begin{itemize}\itemsep0pt
+  \item $a_+$ est paire et croissante, d'où $(a_+ * g)(\Omega) \ge (a_+ * g)(0)$.
+  \item $a_-$ est paire et décroissante, d'où $(a_- * g)(\Omega) \le (a_- * g)(0)$. On a aussi $(a_-W) * g \le (4\pi\beta)^{-1/2}\int a_-W$.
+  \item La borne de l'original est donc juste, uniformément en $\Omega$.
+  \end{itemize}
+\item \textbf{Minorant de Raideur.} On garde la diagonale $(2\ln p/p)\,w_0$ et on retire les termes hors diagonale en valeur absolue. C'est juste.
+\item \textbf{Majorant de Coprem.} Il borne $|\cos|$ par 1 et ajoute une queue analytique, qui vaut 1e-448 à $\beta = 16{,}92$.
+\end{itemize}
+
+\textbf{Certificat à $\beta = 16{,}92$ ($S = \{2,3\}$).} On calcule $\inf_\Omega(\mathrm{Arch} + \mathrm{Raideur})$ sur $[0, R]$ par grille et Lipschitz, et on prend le minorant gaussien monotone sur $|\Omega| \ge R$.
+
+{\small
+\begin{tabular}{@{}p{0.24\linewidth}p{0.12\linewidth}p{0.20\linewidth}p{0.26\linewidth}p{0.09\linewidth}@{}}
+\toprule
+\textbf{Source} & \textbf{$\mathrm{Coprem}_{\max}$} & \textbf{min grille ($\mathrm{Arch} + \mathrm{Raideur}$)} & \textbf{Lipschitz} & \textbf{Marge} \\
+\midrule
+Audit (A2), relancé & 0,75287 & 1,041023 en $\Omega = 0$ & $L_{\mathrm{arch}} = 7{,}18$ (forme fermée), $L_{\mathrm{raid}} = 0{,}0372$ & \textbf{0,27012} \\
+\midrule
+La vérification (V2, V3), code indépendant --- \textbf{recoupement seulement} (RO-3) & 0,752870 & 1,041023 en $\Omega = 0$ & $L_{\mathrm{arch}} = 0{,}262$, estimé (maximum de grille $\times$ 1,05) et non borné ; $L_{\mathrm{raid}} = 0{,}037217$ & 0,287 (non vérifiant) \\
+\midrule
+\textbf{Vérification v2 : certificat par INTERVALLES (§ 1.d)} & $\le 0{,}7528699779$ & minorant 1,01329 sur $\Omega \in [0{,}8 ; 1{,}0]$ & aucun : intervalles en $\Omega$ & \textbf{0,2604} \\
+\bottomrule
+\end{tabular}
+}
+
+\textbf{Extension à tout $\beta \ge 16{,}92$ (vérification).}
+\begin{itemize}\itemsep0pt
+\item Pour $t > 0$, on a $U_S(\beta_0 + t, \cdot) = U_S(\beta_0, \cdot) * K_t$, où $K_t$ est le noyau de la chaleur. C'est vrai terme à terme, pour des gaussiennes à centre complexe.
+\item Le noyau $K_t$ est positif, et $U_S(\beta_0, \cdot)$ croît au plus comme $\ln|\Omega|$.
+\item La positivité en $\beta_0$, pour tout $\Omega$, se propage donc à tout $\beta \ge \beta_0$. C'est \marque{DÉMONTRÉ sans RH}.
+\end{itemize}
+
+\textbf{Statut.}
+\begin{itemize}\itemsep0pt
+\item Énoncé : pour $S = \{2, 3\}$, $U_S(\beta, \Omega) > 0$ pour tout $\Omega \in \mathbb{R}$ et tout $\beta \ge 16{,}92$, sans RH.
+\item \textbf{v2 : il est} vérifié par arithmétique d'intervalles (calcul assisté par ordinateur, non formalisé), sans RH (§ 1.d). Le certificat de l'audit (mpmath, $L$ en forme fermée) en est un recoupement indépendant.
+\item La vraie valeur minimale de $\sqrt{\pi}\,U_{2,3}(16{,}92, \cdot)$ vaut 0,3183, en $\Omega = 0$. C'est là que toutes les phases de $\mathrm{Coprem}$ s'alignent : $\mathrm{Coprem}(0) = 0{,}7227$, contre une borne de 0,7529. Le certificat (0,2604 à 0,27, contre 0,3183) est \textbf{serré}, à 15 à 18\,\% près (RO-2).
+\item La prochaine marche est la certification en Lean.
+\end{itemize}
+
+\subsection*{1.d Certificat par intervalles (v2) : $U_{2,3}(16{,}92, \Omega) > 0$ pour tout $\Omega \in \mathbb{R}$}
+
+\textbf{Fichiers.} Script témoin (\texttt{mpmath.iv}, 64 bits, aucune fonction de la note). Prédiction scellée, puis rescellée en v1b à la suite d'une correction déclarée d'un plantage survenu avant tout calcul. Sorties brutes : la sortie globale et les sorties des plages 1, 2 et 3.
+
+\textbf{Méthode (unités $\sqrt{\pi}\,U$).} On écrit $\sqrt{\pi}\,U = \mathrm{Arch} + \mathrm{Raideur} - \mathrm{Coprem}$, puis on encadre chaque terme :
+\begin{itemize}\itemsep0pt
+\item \textbf{$|\mathrm{Coprem}| \le C_{\max}$.} C'est une somme encadrée sur les $n \le 10\,000$ premiers à 6, plus une queue analytique de 1,2e-404. Elle se justifie par $\Lambda(n) \le \ln n$, par la comparaison somme/intégrale (fonction décroissante) et par $(u - s)^2 \ge d^2 + 2d(u - L)$.
+\item \textbf{Raideur.} Elle est explicite, évaluée sur des intervalles $J$ de $\Omega$.
+\item \textbf{Arch, forme en $u$.} $\mathrm{Arch} = c_0\,\Phi(0) + \int_0^\infty w(u)\bigl(\Phi(0) - \operatorname{Re}\Phi(u)\bigr)\,du$, avec $c_0 = \psi(1/4) - \ln\pi = -\gamma - \pi/2 - 3\ln 2 - \ln\pi$ (classique). L'intégrale est encadrée en trois morceaux :
+  \begin{itemize}\itemsep0pt
+  \item sur $[0 ; 0{,}002]$, par Taylor, puisque $g(0) = g'(0) = 0$ et $w \le e^{u/2}/u$ ;
+  \item sur $[0{,}002 ; 3{,}6]$, par 870 morceaux évalués au milieu, avec l'erreur $\pm \tfrac{h^2}{4}\sup|f'|$ et $f'$ encadrée sur la boîte $(u, J)$ ;
+  \item sur $[3{,}6 ; \infty)$, par $\int w = 2\operatorname{atanh}(t) + 2\operatorname{atan}(t)$ (série encadrée), plus un terme gaussien de Mills.
+  \end{itemize}
+\item \textbf{Queue $|\Omega| \ge 22$.} $\mathrm{Arch} \ge -W_{\max}(a_- * g)(22)$ par le lemme de monotonie gaussienne. On y utilise $a_- \le |a(0)|$ sur $|r| < 6{,}3$. Le fait que $a(6{,}3) \ge 0{,}00162 > 0$ est \textbf{vérifié} par la série de $\operatorname{Re}\psi$ (termes croissants en $|r|$) avec une queue intégrale.
+\end{itemize}
+
+\textbf{Résultats, tous en arithmétique d'intervalles :}
+
+{\small
+\begin{tabular}{@{}p{0.30\linewidth}p{0.62\linewidth}@{}}
+\toprule
+\textbf{Quantité} & \textbf{Valeur vérifiée} \\
+\midrule
+$C_{\max}$ & $\le 0{,}7528699779$ \\
+$\mathrm{Raideur}_{\min}$ (uniforme en $\Omega$) & $\ge 1{,}9315101566$ \\
+Plage $\Omega \in [0, 7]$ & 35 intervalles de largeur 0,2, tous vérifiés ; marge minimale \textbf{0,26042}, sur $[0{,}8 ; 1{,}0]$ \\
+Plage $\Omega \in [7 ; 14{,}5]$ & 38 intervalles vérifiés ; marge minimale 1,0005 \\
+Plage $\Omega \in [14{,}5 ; 22]$ & 38 intervalles vérifiés ; marge minimale 2,7827 \\
+Queue $|\Omega| \ge 22$ & $\mathrm{Raideur}_{\min} - 0{,}88185 - C_{\max} \ge$ \textbf{0,29679} \\
+\midrule
+Contrôle & Les encadrements ponctuels ($\Omega = 0, 5, 14{,}1347$) contiennent les valeurs flottantes indépendantes, en forme r \\
+\bottomrule
+\end{tabular}
+}
+
+\textbf{Conclusion : $\sqrt{\pi}\,U_{2,3}(16{,}92, \Omega) \ge 0{,}2604$ pour tout $\Omega \in \mathbb{R}$, vérifié par arithmétique d'intervalles (calcul assisté par ordinateur, non formalisé).} Le semi-groupe de la chaleur (§ 1.b) étend la positivité à tout $\beta \ge 16{,}92$.
+
+\textbf{Prédictions.} C2 est vraie : les trois plages sont vérifiées, avec une marge $> 0{,}2$ près de $\Omega = 0$. C1 est vraie pour $C_{\max}$, $\mathrm{Raideur}_{\min}$ et la queue. Elle est \textbf{démentie} pour la largeur des encadrements ponctuels (0,025 à 0,11, et non $< 0{,}01$), mais les valeurs flottantes y sont bien contenues.
+
+\textbf{Limites déclarées.}
+\begin{itemize}\itemsep0pt
+\item $\beta_0$ est l'intervalle \texttt{iv.mpf('16.92')}, qui contient 16,92.
+\item La formule de Weil et l'effondrement des tours sont démontrés \marque{DÉMONTRÉ} au papier (§ 1, N-2 et N-4).
+\item $\psi(1/4) = -\gamma - \pi/2 - 3\ln 2$ (Gauss) est un fait classique.
+\item L'intervalle mpmath est rigoureux (arrondi dirigé), mais il n'est pas vérifié formellement : la certification au sens KHS reste à faire en Lean.
+\end{itemize}
+
+\subsection*{1.c Le § 5 de l'original (loi d'échelle et obstructions), sous la règle anti-biais}
+
+\begin{enumerate}\itemsep0pt
+\item \textbf{Descente de $\beta_0$ par élargissement de la roue et inégalité triangulaire ($|\cos| \le 1$ sur $\mathrm{Coprem}$).} Le profil $19{,}50 \to 16{,}92 \to 33{,}79 \to 106{,}53$ est \marque{MESURÉ} sur S1 à S4.
+  \begin{itemize}\itemsep0pt
+  \item Fermée sous cette forme \textbf{pour ces quatre roues (calcul cité)}.
+  \item Reste ouvert : les roues quelconques, les roues amorties, et surtout \textbf{l'usage des phases} $\cos(\Omega(\ln n - s))$ dans $\mathrm{Coprem}$.
+  \item Lien : Théorème D (non retrouvé sous ce nom), $\Delta_{\min}$ de l'angle 4.
+  \item La phrase « aucune domination insensible aux phases ne peut franchir $\beta \downarrow 0^+$ » n'est pas démontrée pour toute roue : \marque{CANDIDAT}.
+  \end{itemize}
+\nonCertifie{MESURÉ ; CANDIDAT}
+\item \textbf{Torsion cosh (Théorème A).} $L_{0,28}$ a un produit d'Euler, la même EDP, et $U > 0$, $Q > 0$ pour $\beta > 2{,}0431$. Son signe change en $\beta = 0{,}2924$. C'est \marque{MESURÉ}, et le spectral exact de l'audit A4 le confirme.
+  \begin{itemize}\itemsep0pt
+  \item Fermée sous cette forme : tout argument invariant par la torsion cosh ne peut pas descendre sous $\beta \approx 2{,}04$ (Harnack) ni sous $\beta \approx 0{,}29$ (signe). \textbf{Le contre-exemple est cité.}
+  \item Reste ouvert : les arguments qui utilisent le degré 1 et la multiplicativité exacte.
+  \item Lien : Théorème A (non retrouvé sous ce nom).
+  \end{itemize}
+\nonCertifie{MESURÉ}
+\item \textbf{Problème rétrograde de la chaleur, de Bruijn--Newman.}
+  \begin{itemize}\itemsep0pt
+  \item La préservation de $U \ge 0$ vers le futur est \marque{DÉMONTRÉE} (semi-groupe, § 1.b).
+  \item Le caractère mal posé du sens rétrograde est classique.
+  \item L'analogie avec de Bruijn--Newman est une \marque{LECTURE}.
+  \end{itemize}
+\nonCertifie{DÉMONTRÉE ; LECTURE}
+\end{enumerate}
+
+\section*{2. L'audit}
+
+\textbf{Relance à l'identique : sortie identique} (§ 0).
+
+{\small
+\begin{tabular}{@{}p{0.36\linewidth}p{0.12\linewidth}p{0.48\linewidth}@{}}
+\toprule
+\textbf{Volet} & \textbf{Verdict (audit)} & \textbf{Statut de la vérification} \\
+\midrule
+A0 : empreintes, chronologie, affichage & True & \textbf{CONFORME} \\
+A1 : Plancherel raffiné à 7,8e-80 ; EDP de Arch ; accord premiers/zéros & True & \textbf{CONFORME}. Le défaut c1 de POA-1 est bien un défaut de grille. \\
+A2 : $\beta_0^{\mathrm{ana}}(S_2) = 19{,}937358$ ; certificat 16,92, marge 0,27 & True & \textbf{CONFORME} ; certificat de la vérification par intervalles : 0,2604 (§ 1.d) \\
+A3 : EDP de Harnack et diagnostic de POA-3 & \textbf{False} & Voir § 2.a : \textbf{défaut de seuil de l'audit lui-même} \\
+A4 : mondes 3 et 4, spectral exact et $N = 900\,000$ & True & \textbf{CONFORME} \\
+\bottomrule
+\end{tabular}
+}
+
+\subsection*{2.a Pourquoi A3 = False}
+
+\textbf{Le verdict A3 n'est pas l'underflow.}
+\begin{itemize}\itemsep0pt
+\item La ligne qui décide est \texttt{a3\_ok = (res\_harnack\_exact\_cs < 1e-75) and (err\_Q\_vs\_var < 1e-72)} (le script témoin de l'audit, l. 902).
+\item On a \texttt{err\_Q\_vs\_var} = 4,144e-73, qui passe, mais \textbf{\texttt{res\_harnack\_exact\_cs} = 1,826e-41 $>$ 1e-75}, qui échoue.
+\item Le diagnostic de l'underflow ($\beta = 0{,}10$, $\Omega$ entre 3,2 et 3,7) est seulement \textbf{imprimé}. Il n'entre pas dans le verdict A3, et il concerne POA-3 de l'original (§ 2.b).
+\end{itemize}
+
+\textbf{Cause de res = 1,8e-41.}
+\begin{itemize}\itemsep0pt
+\item C'est la dérivée en $\beta$ par « pas complexe » : $h = $1e-42, à 80 chiffres.
+\item \textbf{v2, RO-1 (relecture, calcul cité).} Dans l'audit, la paire hors axe est écrite comme deux exponentielles $e^{\pm i\theta\dots}$ conjuguées.
+  \begin{itemize}\itemsep0pt
+  \item À $h \ne 0$, ces deux termes ne sont plus conjugués. Leurs parties imaginaires, d'ordre 1, s'annulent à 1e-80 près, ce qui laisse un bruit d'environ 1e-80 dans un canal où le signal vaut $h\cdot\partial_\beta Q \approx$ 1e-42. L'erreur sur la dérivée est donc d'environ 1e-80/$h$.
+  \item Réécrite en cos et sin d'argument complexe, la même dérivée est juste à \textbf{3,95e-82 à 80 chiffres}.
+  \end{itemize}
+\item \textbf{Mon mécanisme de la v1 (« arrondi de toute l'arithmétique complexe au niveau de $|z|$ ») et ma phrase « le seuil de 1e-75 était inatteignable à 80 chiffres » sont donc FAUX.} Le seuil était atteignable ; c'est l'écriture de la paire qui le ruinait.
+\end{itemize}
+
+\textbf{Preuve par le calcul (la vérification, V4, prédiction scellée).} Sur le même mélange-témoin ($\beta = 1{,}35$, $\Omega = 4{,}20$) :
+\begin{itemize}\itemsep0pt
+\item avec \texttt{mp.diff} à 120 chiffres, le résidu de l'EDP de Harnack vaut \textbf{3,6e-122} ;
+\item avec le pas complexe $h = $1e-42, l'erreur sur $\partial_\beta Q$ vaut \textbf{2,3e-41 à 80 chiffres}, ce qui reproduit l'audit, puis \textbf{5,7e-86 à 160 chiffres}.
+\item Mon script V4 reprenait l'écriture de l'audit en deux exponentielles. Il ne pouvait donc pas distinguer les deux mécanismes.
+\item Le 5,7e-86 à 160 chiffres est la troncature $h^2 f'''/6$ du pas complexe, et non un résidu d'arrondi (relecture).
+\end{itemize}
+
+\textbf{Conclusion.} L'identité est vraie : elle est \marque{DÉMONTRÉE} au papier (N-10), mesurée \marque{MESURÉ} à 3,6e-122 par \texttt{mp.diff}, et à 3,95e-82 par pas complexe bien écrit. A3 = False est un \textbf{défaut d'implémentation de l'audit} (écriture de la paire), pas des mathématiques de l'original.
+
+\subsection*{2.b Faut-il corriger POA-3 ? \textbf{Non.} Raisons :}
+
+\textbf{c1 = False.} L'écart $|Q_{\mathrm{ana}} - Q_{\mathrm{parab}}|$ vaut 5,22e-50, pour un seuil de 1e-50. C'est la différence finie d'ordre 4, au pas d$\beta$ = 1e-12. C'est un défaut de précision, et l'identité est \marque{DÉMONTRÉE} (N-9, N-10 ; 4,1e-73 par une autre voie ; 3,6e-122 chez la vérification).
+
+\textbf{c2 = False.} Deux causes :
+\begin{itemize}\itemsep0pt
+\item un balayage en \textbf{float64} du côté premiers dans les vallées où $U \approx$ 1e-11. Un float64 ne résout pas $U(2{,}2 ; 0) = $1,29e-9 : la vérification trouve 1,29496e-9 au lieu de 1,29494e-9, soit un écart relatif de 1,7e-5 ;
+\item le contrôle spectral en float64 à $\beta = 0{,}10$, qui calcule $Q = 0{,}0$ par annulation. En mpmath, $Q > 0$.
+\end{itemize}
+Les certifications à dps 45 ($\beta = 2$ et $\beta = 1$) passent. C'est un défaut de précision.
+
+\textbf{c3 = False, pour une cause réelle et non numérique.}
+\begin{itemize}\itemsep0pt
+\item À $\beta = 0{,}50$, le rapport des creux aux pics de $Q$ n'est que de 15 à 22 $\times$, contre $10^3$ prédit.
+\item La raison : $2\sqrt{\beta} = 1{,}41$ n'est pas petit devant $\gamma_5 - \gamma_4 = 2{,}51$. Le seuil scellé était \textbf{mal fixé}.
+\item Le changer après coup reviendrait à réécrire la prédiction : ce n'est pas permis.
+\end{itemize}
+
+\textbf{Conclusion.}
+\begin{itemize}\itemsep0pt
+\item Une copie corrigée rendrait c1 et c2 vrais, mais \textbf{c3 resterait False} : le verdict de POA-3 ne changerait pas.
+\item \textbf{Aucun énoncé posable ne dépend de POA-3.} Harnack (N-9 à N-11) est démontré \marque{DÉMONTRÉ} au papier.
+\item Je ne fais donc pas de copie corrigée. Le verdict brut \textbf{POA-3 = False} reste affiché.
+\item Si on la veut malgré tout : remplacer la différence finie d'ordre 4 par des jets exacts, et passer le balayage en mpmath. Le coût est élevé pour un verdict inchangé.
+\end{itemize}
+
+\section*{3. Verdict et lien avec l'angle 5}
+
+\textbf{Verdict (a).} Deux pièces sont assez solides pour la pose :
+\begin{itemize}\itemsep0pt
+\item \textbf{l'équivalence Widder-Chaleur-1, RH $\Leftrightarrow U_S \ge 0$ sur $(0, \infty) \times \mathbb{R}$}, \marque{DÉMONTRÉE dans les deux sens} ;
+\item \textbf{la frontière inconditionnelle : $U_{2,3}(\beta, \Omega) > 0$ pour tout $\Omega$ et tout $\beta \ge 16{,}92$}. Elle est vérifiée par arithmétique d'intervalles (calcul assisté par ordinateur, non formalisé) (v2, § 1.d : $\sqrt{\pi}\,U \ge 0{,}2604$, pour une vraie valeur de 0,3183), puis étendue par le semi-groupe de la chaleur. Il reste à la certifier en Lean ;
+\item conséquence (RO-4) : \textbf{$g_{2,3}(\tau) > 0$ pour $\tau \le 0{,}01478$, sans RH}. C'est la positivité seule, pas la complète monotonie.
+\end{itemize}
+
+Le reste est classique ou \marque{MESURÉ} : l'identité de Harnack, qui est celle de Li--Yau, la descente, et les 4 mondes.
+
+\textbf{Prochaine marche (b), pour qui voudrait poursuivre :}
+\begin{enumerate}\itemsep0pt
+\item certifier la frontière en Lean, puisque la v2 l'a vérifiée par arithmétique d'intervalles ;
+\item pour descendre sous 16,92, exploiter les phases de $\mathrm{Coprem}$ et non plus $|\cos| \le 1$. C'est la même question que le régime collectif de l'angle 4.
+\end{enumerate}
+
+\textbf{Lien avec l'angle 5.}
+\begin{itemize}\itemsep0pt
+\item \textbf{Exactement (v2, RO-4)} : $U_S(\beta, \Omega) = \beta^{-1/2} e^{-\Omega^2/(4\beta)} G_{S,\tau}\bigl(-i\Omega/(2\beta)\bigr)$, avec $\tau = 1/(4\beta)$. En effet, $e^{-i\Omega v - \beta v^2} = e^{-\Omega^2/(4\beta)}\sqrt{\pi/\beta}\,K_\tau(v - x)$, avec $x = -i\Omega/(2\beta)$, et $G_{S,\tau}$ est entière en $x$. \textbf{L'option A est le prolongement de la fonction de l'angle 5 aux translations imaginaires}, c'est-à-dire aux décalages en fréquence.
+\item En particulier $U_S(\beta, 0) = \beta^{-1/2} g(1/(4\beta))$ : la « vallée $\Omega = 0$ » de l'original est le $g(\tau)$ de l'angle 5.
+\item \textbf{Les deux formes, chacune équivalente à RH dans les deux sens :}
+  \begin{itemize}\itemsep0pt
+  \item l'angle 5 : RH $\Leftrightarrow$ (CM) $\Leftrightarrow$ (H$\infty$). Une variable $\tau$, toutes les dérivées ;
+  \item l'option A : RH $\Leftrightarrow$ $U \ge 0$. Deux variables, les valeurs seules.
+  \end{itemize}
+\item \textbf{Ce que l'option A ajoute à l'angle 5 :}
+  \begin{itemize}\itemsep0pt
+  \item la région inconditionnelle $\beta \ge 16{,}92$, que l'angle 5 n'a pas. Elle donne, sans RH, $g_{2,3}(\tau) > 0$ pour $\tau \le 0{,}01478$ ;
+  \item \textbf{la direction $\Omega$ est indispensable au sens $\Leftarrow$.} Sur la seule droite $\Omega = 0$, $U(\beta, 0) > 0$ n'entraîne pas RH : l'exposant $a^2 - \gamma_0^2$ est $< 0$ dès que $\gamma_0 > a$. L'angle 5, lui, compense par toutes les dérivées en $\tau$, ce qui est la condition (CM) ;
+  \item le diagnostic de Li--Yau en $\Omega$, dont l'analogue en $\tau$ est, à l'angle 5, $d\Omega_{\mathrm{eff}}^2/d\tau = -\mathrm{Var}_\tau(\lambda)$.
+  \end{itemize}
+\end{itemize}
+
+\section*{4. Intégrité}
+
+Empreintes « après » : le registre des empreintes après, prises après la fin de tous les calculs. Résultat : \textbf{identiques} aux empreintes « avant » sur les 12 fichiers, y compris les deux caches Python du dossier.
+
+Rien n'a été créé dans le dossier.
+
+\section*{Provenance}
+
+{\small\sloppy
+\textbf{Sources :} notes de travail et sorties de calcul, non publiées ; les scripts publiés sont dans \fic{numerics/}.
+}
+
+\end{document}

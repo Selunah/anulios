@@ -1,0 +1,552 @@
+{
+  "format": "claims/1",
+  "expected_axioms_note": "Every LEAN-CERTIFIED declaration must print exactly these axioms with #print axioms (order irrelevant), and no sorryAx.",
+  "statuses": {
+    "LEAN-CERTIFIED": "checked by Lean 4; the declaration is named",
+    "PROVEN-ON-PAPER": "complete proof on paper, not formalized",
+    "PROVEN-COMPUTER-ASSISTED": "proof whose numerical part is done by interval arithmetic; certificate script provided",
+    "MEASURED": "numerical value; not a proof",
+    "CONJECTURE": "open statement",
+    "IN-PROGRESS": "work started, not finished"
+  },
+  "hypotheses": [
+    {
+      "id": "hRH",
+      "name": "RiemannHypothesis",
+      "file": "Mathlib/NumberTheory/LSeries/RiemannZeta.lean",
+      "meaning": "The Riemann hypothesis, a theorem since 20 November 2026 (cited in the paper: [Alp], [LFRO]). It is not yet in Mathlib, so the Lean theorems that use it take it as the explicit argument `hRH : RiemannHypothesis`.",
+      "lean_definition": "def RiemannHypothesis : Prop :=\n  ∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2",
+      "full_name": "RiemannHypothesis",
+      "extra_definitions": []
+    },
+    {
+      "id": "hLittlewood",
+      "name": "KhsHpHypLittlewood",
+      "file": "KHS/Reel/PinceauQ1Positivite.lean",
+      "meaning": "Riemann-von Mangoldt with Littlewood's error term: |N(T) - (T/2pi)log(T/2pi) + T/2pi| <= C log T / log log T for T >= 16, N(T) counted with multiplicity. A classical consequence of RH (Titchmarsh, Thm 14.13); not in Mathlib. Explicit hypothesis, never an axiom.",
+      "lean_definition": "def KhsHpHypLittlewood : Prop :=\n  ∃ C : ℝ, ∀ T : ℝ, 16 ≤ T →\n    |khsHpNZeros T - (T / (2 * π)) * Real.log (T / (2 * π)) + T / (2 * π)| ≤\n      C * Real.log T / Real.log (Real.log T)",
+      "full_name": "KHS.Reel.PinceauHP.KhsHpHypLittlewood",
+      "extra_definitions": [
+        "def khsHpNZeros (T : ℝ) : ℝ :=\n  ∑ ρ ∈ (khs_c1d_zeta_fin T).toFinset.filter (fun ρ : ↥khsQZeros => 0 < (ρ : ℂ).im), khsPbMult ρ"
+      ],
+      "sha256": "8875c799f0822c13c227f3b9f5a96010b8a38ce6bf4c67bb14bfd6f335421696"
+    },
+    {
+      "id": "hB",
+      "name": "KhsHpHypB",
+      "file": "KHS/Reel/PinceauQ2SousEspace.lean",
+      "meaning": "Qualitative form of Lemma 3.3 of the paper (derivative-side density): for f in C^2 supported strictly inside [-a, a], the Weil form of the derivatives of the nodal interpolants tends to W(f'). Proved on paper by the authors (proof: proofs/pencil_bounds_convergence_obstruction.md); NOT a classical result. Explicit hypothesis, never an axiom.",
+      "lean_definition": "def KhsHpHypB (a : ℝ) : Prop :=\n  ∀ f : ℝ → ℝ, KhsHpTestC2 a f →\n    Tendsto (fun j : ℕ => khsPdcW (khsHpEscaliers a j (khsCoeffNoeuds a j f))) atTop\n      (𝓝 (khsPdcW (deriv f)))",
+      "full_name": "KHS.Reel.PinceauHP.KhsHpHypB",
+      "extra_definitions": [
+        "def KhsHpTestC2 (a : ℝ) (f : ℝ → ℝ) : Prop :=\n  ContDiff ℝ 2 f ∧ ∃ b : ℝ, b < a ∧ ∀ x : ℝ, b < |x| → f x = 0"
+      ],
+      "sha256": "2190ec1828ded621ba4249d7df7f8b7882cbedf86fa8f5c33549d0d4d7d7dcff"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "article_ref": "Thm 2.1 (existence)",
+      "statement": "For every window a > 0 and dyadic level k (step h = a 2^-k), the pencil exists (M = L L^T with L invertible) if and only if the hat Gram matrix M_{h,a} is positive definite.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_hp_pinceau_existe_iff",
+          "file": "KHS/Reel/PinceauP1CourantFischer.lean",
+          "lean_statement": "theorem khs_hp_pinceau_existe_iff {a : ℝ} {k : ℕ} :\n    Nonempty (KhsHpPinceau a k) ↔ (khsHpMatM a k).PosDef",
+          "full_name": "KHS.Reel.PinceauHP.khs_hp_pinceau_existe_iff",
+          "sha256": "8197197106d46a78c8b3b92242f31d542d73de808bd3c50fe7b9e1b3d7927fab"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C02",
+      "article_ref": "Thm 2.1 (Courant-Fischer)",
+      "statement": "Courant-Fischer min-max characterization of the ordered eigenvalues of a symmetric operator on a finite-dimensional real inner-product space.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_hp_courant_fischer",
+          "file": "KHS/Reel/PinceauP1CourantFischer.lean",
+          "lean_statement": "theorem khs_hp_courant_fischer (hT : T.IsSymmetric) (hn : finrank ℝ E = n) (k : Fin n) :\n    (∀ S : Submodule ℝ E, (k : ℕ) + 1 ≤ finrank ℝ S →\n        ∃ v ∈ S, v ≠ 0 ∧ khsHpVp hT hn k * ‖v‖ ^ 2 ≤ inner ℝ (T v) v) ∧\n      (∃ S : Submodule ℝ E, finrank ℝ S = (k : ℕ) + 1 ∧\n        ∀ v ∈ S, inner ℝ (T v) v ≤ khsHpVp hT hn k * ‖v‖ ^ 2)",
+          "full_name": "KHS.Reel.PinceauHP.khs_hp_courant_fischer",
+          "sha256": "8197197106d46a78c8b3b92242f31d542d73de808bd3c50fe7b9e1b3d7927fab"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C03",
+      "article_ref": "Thm 2.1 (monotonicity in the step)",
+      "statement": "omega_k(h/2, a) <= omega_k(h, a).",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_hp_ritz_monotone_pas",
+          "file": "KHS/Reel/PinceauP1CourantFischer.lean",
+          "lean_statement": "theorem khs_hp_ritz_monotone_pas {a : ℝ} (ha : 0 < a) {k : ℕ} (P : KhsHpPinceau a k)\n    (P' : KhsHpPinceau a (k + 1)) (j : ℕ) (hj : j < khsDimDyadique k) (hj' : j < khsDimDyadique (k + 1)) :\n    P'.omega ⟨j, hj'⟩ ≤ P.omega ⟨j, hj⟩",
+          "full_name": "KHS.Reel.PinceauHP.khs_hp_ritz_monotone_pas",
+          "sha256": "8197197106d46a78c8b3b92242f31d542d73de808bd3c50fe7b9e1b3d7927fab"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C04",
+      "article_ref": "Thm 2.1 (monotonicity in the window)",
+      "statement": "omega_k(h, 2a) <= omega_k(h, a).",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_hp_ritz_monotone_fenetre",
+          "file": "KHS/Reel/PinceauP1CourantFischer.lean",
+          "lean_statement": "theorem khs_hp_ritz_monotone_fenetre {a : ℝ} (ha : 0 < a) {k : ℕ} (P : KhsHpPinceau a k)\n    (P' : KhsHpPinceau (2 * a) (k + 1)) (j : ℕ) (hj : j < khsDimDyadique k)\n    (hj' : j < khsDimDyadique (k + 1)) :\n    P'.omega ⟨j, hj'⟩ ≤ P.omega ⟨j, hj⟩",
+          "full_name": "KHS.Reel.PinceauHP.khs_hp_ritz_monotone_fenetre",
+          "sha256": "8197197106d46a78c8b3b92242f31d542d73de808bd3c50fe7b9e1b3d7927fab"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C05",
+      "article_ref": "Thm 2.2 (Toeplitz form)",
+      "statement": "W(Pi_h f) is a Toeplitz quadratic form in the nodal values of f.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_hp_weil_pi_toeplitz",
+          "file": "KHS/Reel/PinceauP0DensiteNoeuds.lean",
+          "lean_statement": "theorem khs_hp_weil_pi_toeplitz {a : ℝ} (ha : 0 < a) (k : ℕ) (f : ℝ → ℝ) :\n    khsPdcW (khsPiDyadique a k f) =\n      dotProduct (khsCoeffNoeuds a k f)\n        ((khsScToep (khsGramChapeaux (khsPasDyadique a k)) (khsDimDyadique k)) *ᵥ khsCoeffNoeuds a k f)",
+          "full_name": "KHS.Reel.PinceauHP.khs_hp_weil_pi_toeplitz",
+          "sha256": "dc3acea89c4e23ebe23adeb9274b48c028a2d382d5b5162f85f23801eff35740"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C06",
+      "article_ref": "Thm 2.2 (density)",
+      "statement": "W(Pi_h f) -> W(f) along the dyadic steps, for f in the test class of the window.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_hp_densite_noeuds",
+          "file": "KHS/Reel/PinceauP0DensiteNoeuds.lean",
+          "lean_statement": "theorem khs_hp_densite_noeuds {a : ℝ} (ha : 0 < a) (f : ℝ → ℝ) (hf : KhsPdcClasseA a f) :\n    Tendsto (fun k => dotProduct (khsCoeffNoeuds a k f)\n        ((khsScToep (khsGramChapeaux (khsPasDyadique a k)) (khsDimDyadique k)) *ᵥ khsCoeffNoeuds a k f))\n      atTop (𝓝 (khsPdcW f))",
+          "full_name": "KHS.Reel.PinceauHP.khs_hp_densite_noeuds",
+          "sha256": "dc3acea89c4e23ebe23adeb9274b48c028a2d382d5b5162f85f23801eff35740"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C07",
+      "article_ref": "Thm 3.1 (lower bound)",
+      "statement": "Under hRH: if a finite set F contains |gamma| for every zero ordinate with |gamma| < g, then g <= omega_j(h, a) for every index j >= 2|F| (indices from 0). In particular omega_{2k-1} >= gamma_k.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_hp_borne_gamma",
+          "file": "KHS/Reel/PinceauP2BorneGamma.lean",
+          "lean_statement": "theorem khs_hp_borne_gamma (hRH : RiemannHypothesis) {a : ℝ} (ha : 0 < a) {k : ℕ} (P : KhsHpPinceau a k)\n    (γ : ℝ) (hγ : 0 ≤ γ) (F : Finset ℝ) (hF : ∀ ρ ∈ khsQZeros, |ρ.im| < γ → |ρ.im| ∈ F)\n    (j : Fin (khsDimDyadique k)) (hj : 2 * F.card ≤ (j : ℕ)) : γ ≤ P.omega j",
+          "full_name": "KHS.Reel.PinceauHP.khs_hp_borne_gamma",
+          "sha256": "83dc9810e2dd37cd700ece8723811e9a5449ce04febccfa55734c7266e9aa872"
+        }
+      ],
+      "hypotheses": [
+        "hRH"
+      ],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C08",
+      "article_ref": "Thm 3.2 (Anulios theorem)",
+      "statement": "Under hRH, hLittlewood and hB: let gamma_1 < ... < gamma_k be distinct positive zero ordinates, g* the largest, and delta > 0 such that every ordinate with |gamma| < g* + delta is one of them. For m = 2k-2 or 2k-1 (indices from 0) and every eps > 0 there is a_0 such that for every window a >= a_0 the pencils exist and g* <= omega_m(h_j, a) <= g* + eps for all sufficiently fine dyadic steps h_j.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_hp_convergence",
+          "file": "KHS/Reel/PinceauQ1Positivite.lean",
+          "lean_statement": "theorem khs_hp_convergence (hRH : RiemannHypothesis) (hL : KhsHpHypLittlewood)\n    (hB : ∀ a : ℝ, 0 < a → KhsHpHypB a)\n    {k : ℕ} (γs : Fin k → ℝ) (hinj : Function.Injective γs)\n    (hpos0 : ∀ j, 0 < γs j) (hz : ∀ j, ∃ ρ ∈ khsQZeros, ρ.im = γs j)\n    (γst δ : ℝ) (hst : ∀ j, γs j ≤ γst) (hstmem : ∃ j, γs j = γst) (hδ : 0 < δ)\n    (hgap : ∀ ρ ∈ khsQZeros, |ρ.im| < γst + δ → ∃ j, |ρ.im| = γs j)\n    (m : ℕ) (hm1 : 2 * k - 2 ≤ m) (hm2 : m < k + k) (ε : ℝ) (hε : 0 < ε) :\n    ∃ a₀ : ℝ, 0 < a₀ ∧ ∀ a : ℝ, a₀ ≤ a → ∃ P : ∀ j : ℕ, KhsHpPinceau a j, ∃ J : ℕ, ∀ j : ℕ, J ≤ j →\n      ∀ hmj : m < khsDimDyadique j, γst ≤ (P j).omega ⟨m, hmj⟩ ∧ (P j).omega ⟨m, hmj⟩ ≤ γst + ε",
+          "full_name": "KHS.Reel.PinceauHP.khs_hp_convergence",
+          "sha256": "8875c799f0822c13c227f3b9f5a96010b8a38ce6bf4c67bb14bfd6f335421696"
+        }
+      ],
+      "hypotheses": [
+        "hRH",
+        "hLittlewood",
+        "hB"
+      ],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C09",
+      "article_ref": "Sec. 5.1 (Anulios positivity, direction RH => strict)",
+      "statement": "Under hRH and hLittlewood: for every a > 0 and every k, M_{h,a} is positive definite and the pencil exists.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_hp_q1",
+          "file": "KHS/Reel/PinceauQ1Positivite.lean",
+          "lean_statement": "theorem khs_hp_q1 (hRH : RiemannHypothesis) (hL : KhsHpHypLittlewood) {a : ℝ} (ha : 0 < a) (k : ℕ) :\n    (khsHpMatM a k).PosDef ∧ Nonempty (KhsHpPinceau a k)",
+          "full_name": "KHS.Reel.PinceauHP.khs_hp_q1",
+          "sha256": "8875c799f0822c13c227f3b9f5a96010b8a38ce6bf4c67bb14bfd6f335421696"
+        }
+      ],
+      "hypotheses": [
+        "hRH",
+        "hLittlewood"
+      ],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C10",
+      "article_ref": "Thm 4.1",
+      "statement": "RH holds if and only if, for every a > 0 and every k, the Toeplitz matrix of the hats of step a 2^-k is positive SEMI-definite.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_hsl_iff_RH",
+          "file": "KHS/Reel/HSchurLarge.lean",
+          "lean_statement": "theorem khs_hsl_iff_RH : KhsHSchurLarge ↔ RiemannHypothesis",
+          "full_name": "KHS.Reel.HSchurLarge.khs_hsl_iff_RH",
+          "sha256": "1eadbe1af84631dfcda4a2d246b7cacd80ac10a04ec22aa710dde5850708892c"
+        },
+        {
+          "name": "khs_hsl_de_RH",
+          "file": "KHS/Reel/HSchurLarge.lean",
+          "lean_statement": "theorem khs_hsl_de_RH (hRH : RiemannHypothesis) : KhsHSchurLarge",
+          "full_name": "KHS.Reel.HSchurLarge.khs_hsl_de_RH",
+          "sha256": "1eadbe1af84631dfcda4a2d246b7cacd80ac10a04ec22aa710dde5850708892c"
+        },
+        {
+          "name": "khs_hsl_vers_RH",
+          "file": "KHS/Reel/HSchurLarge.lean",
+          "lean_statement": "theorem khs_hsl_vers_RH (hL : KhsHSchurLarge) : KhsPdcB ∧ RiemannHypothesis",
+          "full_name": "KHS.Reel.HSchurLarge.khs_hsl_vers_RH",
+          "sha256": "1eadbe1af84631dfcda4a2d246b7cacd80ac10a04ec22aa710dde5850708892c"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C11",
+      "article_ref": "D2, E1 (core)",
+      "statement": "A spectral realization (Gamma, xi) of the Weil form, W(f) = sum_i xi_i^2 |f^(Gamma_i)|^2, exists if and only if RH holds.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_sp_realisation_iff_RH",
+          "file": "KHS/Reel/Spectral.lean",
+          "lean_statement": "theorem khs_sp_realisation_iff_RH : (∃ ι : Type, Nonempty (KhsSpRealisation ι)) ↔ RiemannHypothesis",
+          "full_name": "KHS.Reel.Spectral.khs_sp_realisation_iff_RH",
+          "sha256": "c0d10462c134c8aad0c36e3c687795f02511d21a4a8c8bf4d885c4d471d8ba7b"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C12",
+      "article_ref": "Sec. 1, objects of the route (the Stone => RH)",
+      "statement": "The Stone (KhsPdcPierre: for every window, a Hodge-index condition and two scalar conditions on the Weil form over the test class of the window) implies RH.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_pierre_implique_RH",
+          "file": "KHS/Weil/BriquePdcPierreRH.lean",
+          "lean_statement": "theorem khs_pierre_implique_RH : KhsPdcPierre → RiemannHypothesis",
+          "full_name": "KHS.Weil.khs_pierre_implique_RH",
+          "sha256": "cf489be7deb4fa4a9fbe558b79dcb572a18a1abd36dfcdc082ce982cbf73b690"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "note": "the article's Stone, \"W >= 0 on each window\", implies RH through Thm 4.1 (C10), by restriction to hats; the Lean declaration above certifies the Hodge form of the Stone."
+    },
+    {
+      "id": "C13",
+      "article_ref": "Lemma 3.3",
+      "statement": "For f in C^2 with compact support in ]-a, a[: W((Pi_h f)' - f') = O(h^2 log(1/h)).",
+      "status": "PROVEN-ON-PAPER",
+      "lean": [],
+      "hypotheses": [],
+      "note": "hB is its qualitative form.",
+      "proof": [
+        "proofs/pencil_bounds_convergence_obstruction.md"
+      ]
+    },
+    {
+      "id": "C14",
+      "article_ref": "Thm 3.4 (fixed-window obstruction)",
+      "statement": "For every a > 0 and k >= 1 there is c_k(a) > 0 with liminf_{h->0} omega_{2k-1}(h, a)^2 >= gamma_k^2 + c_k(a). Uses RH and the cited results [Lit], [Beu], [Lan].",
+      "status": "PROVEN-ON-PAPER",
+      "lean": [],
+      "hypotheses": [],
+      "proof": [
+        "proofs/pencil_bounds_convergence_obstruction.md"
+      ]
+    },
+    {
+      "id": "C15",
+      "article_ref": "Prop 4.3 (Davenport-Heilbronn)",
+      "statement": "The Davenport-Heilbronn function has no real zero in ]0.205, inf[, and is >= 0.299 on [1/2, 1].",
+      "status": "PROVEN-ON-PAPER",
+      "lean": [],
+      "hypotheses": [],
+      "note": "Theorem B2 of the proof file.",
+      "proof": [
+        "proofs/one_sided_lock_pole_free.tex"
+      ]
+    },
+    {
+      "id": "C16",
+      "article_ref": "Thm 4.4 (heat-equation criterion)",
+      "statement": "U_S solves the heat equation, has the stated zero expansion, and RH holds iff U_S >= 0 on ]0, inf[ x R.",
+      "status": "PROVEN-ON-PAPER",
+      "lean": [],
+      "hypotheses": [],
+      "proof": [
+        "proofs/heat_criterion_widder.tex",
+        "proofs/heat_criterion_both_directions.md"
+      ]
+    },
+    {
+      "id": "C17",
+      "article_ref": "Thm 4.6 (heat flow at one point)",
+      "statement": "RH <=> tau -> G_{S,tau}(0) is completely monotone on ]0, inf[ <=> for every tau > 0 and every K, the Hankel matrix (m_{i+j}(tau))_{0<=i,j<=K}, m_k(tau) = (-1)^k g^(k)(tau), g(tau) = G_{S,tau}(0), is positive definite.",
+      "status": "PROVEN-ON-PAPER",
+      "lean": [],
+      "hypotheses": [],
+      "note": "At a fixed tau, the implication <= is open.",
+      "proof": [
+        "proofs/heat_flow_one_point.md"
+      ]
+    },
+    {
+      "id": "C18",
+      "article_ref": "Sec. 5.1 (Anulios positivity, direction strict => RH)",
+      "statement": "If M_{h,a} is positive definite for every window a > 0 and every dyadic level k, then RH holds. The pencil matrix is by definition the hat Toeplitz matrix of Thm 4.1.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_hp_stricte_implique_RH",
+          "file": "KHS/Reel/PinceauStricteRH.lean",
+          "lean_statement": "theorem khs_hp_stricte_implique_RH (h : ∀ a : ℝ, 0 < a → ∀ k : ℕ, (khsHpMatM a k).PosDef) :\n    RiemannHypothesis",
+          "full_name": "KHS.Reel.PinceauHP.khs_hp_stricte_implique_RH",
+          "sha256": "d1db59c6022b4a437e5a45eef40d122573fb08f9e63fae437f2766600eca5b13"
+        },
+        {
+          "name": "khs_hp_matM_eq_hsl",
+          "file": "KHS/Reel/PinceauStricteRH.lean",
+          "lean_statement": "theorem khs_hp_matM_eq_hsl (a : ℝ) (k : ℕ) :\n    khsHpMatM a k = khsScToep (khsGramChapeaux (khsPasDyadique a k)) (khsDimDyadique k)",
+          "full_name": "KHS.Reel.PinceauHP.khs_hp_matM_eq_hsl",
+          "sha256": "d1db59c6022b4a437e5a45eef40d122573fb08f9e63fae437f2766600eca5b13"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C19",
+      "article_ref": "Sec. 5.2, E1 (triplet)",
+      "statement": "A triplet (Hilbert space, self-adjoint H, J) compressing onto the pencils, that is B(f,g) = <Jf,Jg>, B(f',g') = <HJf,HJg>, and HJf = -i J(f') for every C^2 compactly supported f, with J cyclic (dense range), exists iff RH holds.",
+      "status": "PROVEN-ON-PAPER",
+      "lean": [],
+      "hypotheses": [],
+      "note": "Its core is C11 (LEAN-CERTIFIED); the passage to the triplet is on paper. The witness satisfies the intertwining.",
+      "proof": [
+        "ARTICLE_EN.pdf",
+        "ARTICLE_FR.pdf"
+      ]
+    },
+    {
+      "id": "C20",
+      "article_ref": "Sec. 5.2, E2 (spectrum)",
+      "statement": "For a triplet as in C19, the spectrum of H is the closure of the set of zero ordinates gamma (both signs); its eigenvalues are the ordinates, the weight of gamma being its multiplicity m_gamma.",
+      "status": "PROVEN-ON-PAPER",
+      "lean": [],
+      "hypotheses": [],
+      "note": "Uses RH. The intertwining HJf = -i J(f') is needed: without it only H^2 is determined (|H| and -H compress onto the same pencils).",
+      "proof": [
+        "ARTICLE_EN.pdf",
+        "ARTICLE_FR.pdf"
+      ]
+    },
+    {
+      "id": "C21",
+      "article_ref": "Sec. 5.2, E3 (uniqueness up to unitary equivalence)",
+      "statement": "Two triplets as in C19 are unitarily equivalent: there is a unitary U with UH = H'U and UJ = J'.",
+      "status": "PROVEN-ON-PAPER",
+      "lean": [],
+      "hypotheses": [],
+      "note": "Uses RH (through C20).",
+      "proof": [
+        "ARTICLE_EN.pdf",
+        "ARTICLE_FR.pdf"
+      ]
+    },
+    {
+      "id": "C22",
+      "article_ref": "Sec. 5.4 (Proposition, summable case; proof in Sec. 5.5)",
+      "statement": "If sum |Lambda(n)/sqrt(n) - c_n| < inf and D_c is of positive type, then c_n = Lambda(n)/sqrt(n) for all n.",
+      "status": "PROVEN-ON-PAPER",
+      "lean": [],
+      "hypotheses": [],
+      "proof": [
+        "ARTICLE_EN.pdf",
+        "ARTICLE_FR.pdf"
+      ]
+    },
+    {
+      "id": "C23",
+      "article_ref": "Thm 4.2 (modulated atoms)",
+      "statement": "g_{1/3,Omega}(0) >= 0.0015699 (m = 2) and g_{1/6,Omega}(0) >= 0.0075180 (m = 4) for every Omega.",
+      "status": "PROVEN-COMPUTER-ASSISTED",
+      "lean": [],
+      "hypotheses": [],
+      "note": "Interval arithmetic on |Omega| <= 50, analytic bound on the tail.",
+      "proof": [
+        "proofs/hat_toeplitz_positivity.tex",
+        "numerics/controle_hschur2_v2.py"
+      ]
+    },
+    {
+      "id": "C24",
+      "article_ref": "Thm 4.5 (unconditional region, S = {2,3})",
+      "statement": "sqrt(pi) U_{2,3}(beta_0, Omega) >= m(beta_0) for every Omega, for (beta_0; m) = (16.92; 0.2604), (8; 0.01685), (4; 2.51e-5) and (2; 2.4805e-10), hence U_{2,3} > 0 for beta >= 2 (heat semigroup). Without RH.",
+      "status": "PROVEN-COMPUTER-ASSISTED",
+      "lean": [],
+      "hypotheses": [],
+      "note": "Interval arithmetic. At beta_0 = 2 the tail |Omega| >= 37 is certified through the phases on the torus (margin 0.0126).",
+      "proof": [
+        "proofs/heat_criterion_widder.tex",
+        "proofs/beta_frontier_descent.tex",
+        "numerics/OA_certif_intervalles.py",
+        "numerics/certif_palier.py",
+        "numerics/certif_palier_B.py",
+        "numerics/certif_palier_B2.py"
+      ]
+    },
+    {
+      "id": "C25",
+      "article_ref": "Sec. 5.4 (Anulios conjecture, strong form)",
+      "statement": "If |c_n| <= C n^A and D_c is of positive type, then c_n = Lambda(n)/sqrt(n) for all n.",
+      "status": "CONJECTURE",
+      "lean": [],
+      "hypotheses": [],
+      "proof": [
+        "ARTICLE_EN.pdf",
+        "ARTICLE_FR.pdf"
+      ]
+    },
+    {
+      "id": "C26",
+      "article_ref": "Sec. 5.2, Sec. 8",
+      "statement": "Lean formalization of E2 and E3, including the identification of Gamma with the zero ordinates.",
+      "status": "IN-PROGRESS",
+      "lean": [],
+      "hypotheses": []
+    },
+    {
+      "id": "C27",
+      "article_ref": "Sec. 6, front 2",
+      "statement": "Positivity of U_{2,3} on the strip 0 < beta < 2.",
+      "status": "IN-PROGRESS",
+      "lean": [],
+      "hypotheses": []
+    },
+    {
+      "id": "C28",
+      "article_ref": "Table 1",
+      "statement": "Pencil frequencies omega_k(h, a) computed from the primes only, along the nested chain (1,1/16) -> (1,1/32) -> (2,1/32) -> (2,1/64).",
+      "status": "MEASURED",
+      "lean": [],
+      "hypotheses": [],
+      "note": "Not certified (neither intervals nor Lean). numerics/.",
+      "proof": [
+        "numerics/table1_pinceau.py"
+      ]
+    },
+    {
+      "id": "C29",
+      "article_ref": "Sec. 6, front 2 (table)",
+      "statement": "Measured minima of sqrt(pi) U at Omega = 0 for beta = 16.92, 8, 4, 2, 1.",
+      "status": "MEASURED",
+      "lean": [],
+      "hypotheses": []
+    }
+  ],
+  "files_sha256": {
+    "KHS/Reel/HSchurLarge.lean": "1eadbe1af84631dfcda4a2d246b7cacd80ac10a04ec22aa710dde5850708892c",
+    "KHS/Reel/PinceauP0DensiteNoeuds.lean": "dc3acea89c4e23ebe23adeb9274b48c028a2d382d5b5162f85f23801eff35740",
+    "KHS/Reel/PinceauP1CourantFischer.lean": "8197197106d46a78c8b3b92242f31d542d73de808bd3c50fe7b9e1b3d7927fab",
+    "KHS/Reel/PinceauP2BorneGamma.lean": "83dc9810e2dd37cd700ece8723811e9a5449ce04febccfa55734c7266e9aa872",
+    "KHS/Reel/PinceauQ1Positivite.lean": "8875c799f0822c13c227f3b9f5a96010b8a38ce6bf4c67bb14bfd6f335421696",
+    "KHS/Reel/PinceauQ2SousEspace.lean": "2190ec1828ded621ba4249d7df7f8b7882cbedf86fa8f5c33549d0d4d7d7dcff",
+    "KHS/Reel/PinceauStricteRH.lean": "d1db59c6022b4a437e5a45eef40d122573fb08f9e63fae437f2766600eca5b13",
+    "KHS/Reel/Spectral.lean": "c0d10462c134c8aad0c36e3c687795f02511d21a4a8c8bf4d885c4d471d8ba7b",
+    "KHS/Weil/BriquePdcPierreRH.lean": "cf489be7deb4fa4a9fbe558b79dcb572a18a1abd36dfcdc082ce982cbf73b690"
+  }
+}

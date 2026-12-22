@@ -1,0 +1,7 @@
+2026-12-21 15:10:33
+# v2 : v1 arrêtée (AttributeError iv.sinh) avant toute valeur de g ; changements déclarés dans l'en-tête de b1_compact_v2.py ; prédiction inchangée
+5b40cd6fe63aed895575f63e44fafe79504fa131c5405fc8db6e47fed9e7ee41 *PREDICTION_v1.md
+0a09bdd742fea2d0551baa0ba58fc69716297b6a39a373a7f61004524019708e *b1_compact_v1.py
+acf7e9bcceb0fc83a0498ebe82e1604a41bc63f8de85faa99975031a7ba9a3fe *console_b1_v1.txt
+002374212476d544ea56e7e79a12993815c1e97038deef139ecee11a06e767cb *SCELLE_v1.txt
+58d9693df599914b65013b097cd53a61af44572ad31091d2ca17cc2e8f203f56 *b1_compact_v2.py

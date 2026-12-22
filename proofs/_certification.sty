@@ -1,0 +1,105 @@
+% _certification.sty : marques de certification visibles au rendu.
+\ProvidesPackage{_certification}[2026/10/03 marques de certification KHS, style unique]
+
+\RequirePackage{xcolor}
+\RequirePackage{amssymb}
+\RequirePackage{iftex}
+
+\ifPDFTeX
+\input glyphtounicode.tex
+\pdfgentounicode=1
+\RequirePackage{accsupp}
+\newcommand{\khsUnicodeR}{%
+  \BeginAccSupp{method=hex,unicode,ActualText=211D}%
+  \ensuremath{\mathbb{R}}%
+  \EndAccSupp{}%
+}
+\DeclareUnicodeCharacter{211D}{\khsUnicodeR}
+\DeclareUnicodeCharacter{26A0}{\textbf{[!]}}
+\newcommand{\khsUnicodeFlat}{%
+  \BeginAccSupp{method=hex,unicode,ActualText=266D}%
+  \ensuremath{\flat}%
+  \EndAccSupp{}%
+}
+\newcommand{\khsUnicodeSharp}{%
+  \BeginAccSupp{method=hex,unicode,ActualText=266F}%
+  \ensuremath{\sharp}%
+  \EndAccSupp{}%
+}
+\DeclareUnicodeCharacter{266D}{\khsUnicodeFlat}
+\DeclareUnicodeCharacter{266F}{\khsUnicodeSharp}
+\newcommand{\khsUnicodeSubZero}{%
+  \BeginAccSupp{method=hex,unicode,ActualText=2080}%
+  \textsubscript{0}%
+  \EndAccSupp{}%
+}
+\DeclareUnicodeCharacter{2080}{\khsUnicodeSubZero}
+\fi
+
+\definecolor{khsvert}{RGB}{0,110,60}
+\definecolor{khsambre}{RGB}{176,110,0}
+\definecolor{khsgris}{RGB}{110,110,110}
+
+\newcommand{\certifie}[2]{%
+  \par\vspace{2pt}%
+  \noindent{\color{khsvert}\small$\checkmark$\ \textbf{Verifie par machine}%
+    \ \textemdash\ Lean 4, au noyau.\quad
+    \texttt{\footnotesize #1}%
+    \ifx\relax#2\relax\else\\[1pt]\hspace*{1.6em}%
+      {\color{khsgris}\footnotesize axiomes : #2}\fi}%
+  \par\vspace{3pt}%
+}
+
+\newcommand{\certifiePartiel}[2]{%
+  \par\vspace{2pt}%
+  \noindent{\color{khsambre}\small$\triangleright$\ \textbf{Verifie en partie}%
+    \ \textemdash\ Lean 4, au noyau.\quad
+    \texttt{\footnotesize #1}}\\[1pt]%
+  \hspace*{1.6em}{\color{khsambre}\footnotesize\textbf{Non couvert :} #2}%
+  \par\vspace{3pt}%
+}
+
+\newcommand{\nonCertifie}[1]{%
+  \par\vspace{2pt}%
+  \noindent{\color{khsgris}\small$\square$\ \textbf{Non verifie par machine}%
+    \ \textemdash\ #1}%
+  \par\vspace{3pt}%
+}
+
+\newcommand{\aucunEnoncePorteur}[1]{%
+  \par\vspace{4pt}%
+  \noindent\fcolorbox{khsgris!45}{khsgris!5}{%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+    \small\textbf{Ce document ne porte aucun énoncé à certifier}\par\vspace{3pt}
+    Il ne contient ni théorème, ni proposition, ni lemme, ni corollaire — seulement
+    #1 entrée(s) de nature déclarative : boîtes d'audit, définitions, conventions.
+    \par\vspace{3pt}
+    {\footnotesize\color{khsgris}%
+    La certification par machine porte sur ce qui \emph{affirme}. Un document qui
+    pose des conventions n'est pas « non vérifié » : il n'y a rien à y vérifier.
+    Le compter parmi les documents en attente fausserait la mesure.\par}
+    \end{minipage}}%
+  \par\vspace{6pt}%
+}
+
+\newcommand{\bandeauCertification}[3]{%
+  \par\vspace{4pt}%
+  \noindent\fcolorbox{khsvert!55}{khsvert!4}{%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+    \small\textbf{État de certification de ce document}\par\vspace{3pt}
+    Chaque énoncé porteur — théorème, proposition, lemme, corollaire — porte
+    sous lui l'une des trois marques ci-dessous.\par\vspace{3pt}
+    {\color{khsvert}$\checkmark$ vérifié en entier : \textbf{#1}}\quad
+    {\color{khsambre}$\triangleright$ vérifié en partie : \textbf{#2}}\quad
+    {\color{khsgris}$\square$ non vérifié : \textbf{#3}}\par\vspace{4pt}
+    {\footnotesize\color{khsgris}%
+    Lean certifie que la \emph{preuve} correspond à l'\emph{énoncé Lean}.
+    \textbf{Un théorème vrai mais vide passerait tout contrôle automatique~; les deux
+    formes que cela peut prendre ont été écartées mécaniquement sur la totalité du corpus
+    Lean~:} aucun jeu d'hypothèses n'est contradictoire, et aucune conclusion ne tient
+    sans les siennes. \emph{Ce qui demeure faillible est la lecture~: qu'un énoncé Lean
+    correct dise bien ce que la prose française annonce. Aucun contrôle automatique ne
+    le décide.}\par}
+    \end{minipage}}%
+  \par\vspace{6pt}%
+}

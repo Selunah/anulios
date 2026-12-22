@@ -1,0 +1,3 @@
+=== OA_certif_intervalles_M2 [plage2] : Omega in [7.0, 14.5], beta0 = 16.92, C_max <= 0.75287 ===
+  intervalles certifies = 38 ; evaluations = 38 ; marge minimale = [1.000473485260197268297, 1.000473485260197268297] sur [7.0, 7.2] (minorant Arch+Raideur = [1.7533434852601973074834, 1.7533434852601973074834])
+RESULTAT_PLAGE [7.0,14.5] ok=True marge_min=[1.000473485260197268297, 1.000473485260197268297] (85.8 s)

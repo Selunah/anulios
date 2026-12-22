@@ -1,0 +1,17 @@
+name = "KHS"
+version = "0.1.0"
+defaultTargets = ["KHS"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.0"
+
+[[lean_lib]]
+name = "KHS"
+# All modules under KHS/ (the directory contains exactly the import closure of the certified files).
+globs = ["KHS.+"]

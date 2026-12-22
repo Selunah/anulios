@@ -1,0 +1,377 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs}
+\usepackage{_etat_rh_20261122}
+\usepackage{_certification}
+\newcommand{\marque}[1]{\textbf{[#1]}}
+\newcommand{\fic}[1]{{\small\ttfamily\def\_{\textunderscore\allowbreak}#1}}
+\newcommand{\nm}[1]{\texttt{\detokenize{#1}}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\sloppy
+
+\begin{center}
+{\large\bfseries Le pinceau d'Anulios en Lean (P0 à Q4 et Q1)}\\[3pt]
+source : blocs d'inscription au registre de certification (non publiés)
+\end{center}
+
+\par{\small \etatRH}
+
+\noindent\fbox{\begin{minipage}{0.96\linewidth}\small
+\textbf{VÉRIFICATION}\\
+Verdict : « CONFORME » (registre, version \texttt{4fc7de504425}, P0 à Q4 et Q1, total 630, verdict de la vérification du registre de certification).\\
+Vérificateur : un contrôle indépendant, pour le recontrôle des empreintes \texttt{sha256}, des journaux et des audits \texttt{\#print axioms} ; la vérification du registre, pour l'inscription ; la vérification du registre de certification, pour le jugement.\\
+Registre : registre de certification, non publié.\\
+Statuts : sans hypothèse ; sous hRH (RH en hypothèse, résultat externe connu) ; sous hB (lemme B, démontré \marque{DÉMONTRÉ} au papier, non vérifié en Lean) ; sous hL (Riemann-von Mangoldt avec le reste de Littlewood ; fait classique vrai sous RH, Titchmarsh Th. 14.13 ; absent de Mathlib ; hypothèse explicite, non vérifiée en Lean) ; l'existence des pinceaux est fournie par \nm{khs_hp_q1} (sous hRH et hL).\\
+Note : « certifiée » (NT-5, \nm{khs_nt_summable_mult_inv_norm_sq}) : non inscrit au registre de certification ; démontré en Lean (le registre de travail), sans hypothèse (sa signature ne porte que le paramètre $a$ ; portée de Q3 au registre de certification).\\
+Registre de certification : $h_{\gamma\mathrm{st}}$ figure aussi dans la signature de \nm{khs_q3_queue_sommable} ; \nm{khs_q2_gramA_tendsto} prend hB.\\
+« certifié » est permis pour les noms inscrits (R4).
+\end{minipage}}
+
+\bandeauCertification{0}{0}{49}
+
+Espace de noms commun : \nm{KHS.Reel.PinceauHP}.
+
+\section*{1. Palier P0 (\texttt{KHS.Reel.PinceauP0DensiteNoeuds})}
+
+Auteur : Selunah. La preuve de \nm{khs_hp_weil_pi_tendsto} est celle du lemme \nm{lemme_L_densite_H01} de L-4, recopiée mot pour mot ; seuls changent les appels aux lemmes privés et la fin de la preuve.
+
+Compilation : 0 erreur, 0 avertissement, 0 \nm{sorry}.
+
+Déclarations : 1 définition et 4 théorèmes. Les 4 théorèmes sont sur \texttt{[propext, Classical.choice, Quot.sound]}, sans hypothèse.
+
+\begin{itemize}
+\item Définition \nm{khsCoeffNoeuds} : $c_k(m) = f(-a + (m+1)\,h_k)$, avec $h_k = a\cdot 2^{-k}$.
+\item \nm{khs_hp_weil_pi_toeplitz} : $W(\Pi_k f) = c_k^{\top} T_k\, c_k$.
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_hp_weil_pi_tendsto} : $W(\Pi_k f) \to W(f)$.
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_hp_densite_noeuds} : $c_k^{\top} T_k\, c_k \to W(f)$, pour toute la suite et pas seulement pour un $k$ existentiel.
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_hp_densite_noeuds_eps} : la même chose en $\varepsilon$, pour tout $k \ge k_0$.
+
+\nonCertifie{aucune marque de l'auteur}
+\end{itemize}
+
+\textbf{Portée :} la densité de L-4, avec le vecteur $c$ construit aux nœuds. Rien sur RH.
+
+\section*{2. Palier P1 (\texttt{KHS.Reel.PinceauP1CourantFischer})}
+
+Auteur : Selunah. Les preuves de bilinéarité sur la classe E sont recopiées de \nm{KHS.Weil.BriquePdcFormeQ}, de \nm{FormeQ2} et de L-4, en passant de la classe A à la classe E.
+
+Compilation : 0 erreur, 0 avertissement, 0 \nm{sorry}.
+
+Déclarations auditées : 16, toutes sur \texttt{[propext, Classical.choice, Quot.sound]}, sans hypothèse.
+
+\begin{itemize}
+\item \nm{khs_hp_courant_fischer} : Courant-Fischer en dimension finie (absent de Mathlib). Il se décompose en \nm{khs_hp_cf_bas} et \nm{khs_hp_cf_haut}.
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_hp_pinceau_bas} : la même chose pour le pinceau $(A, M)$, avec $M = L L^{\top}$ (structure \nm{KhsHpPinceauMat}, valeurs \nm{khsHpRitz2} et \nm{khsHpOmega}).
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_hp_pinceau_haut} : la même chose pour le pinceau $(A, M)$, avec $M = L L^{\top}$ (structure \nm{KhsHpPinceauMat}, valeurs \nm{khsHpRitz2} et \nm{khsHpOmega}).
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_hp_ritz_monotone_emboitement} : la monotonie sous un plongement injectif qui conserve les deux formes.
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_hp_omega_monotone_emboitement} : la monotonie sous un plongement injectif qui conserve les deux formes.
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_hp_E_escalier} : la classe E (escaliers).
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_hp_bilin_polar} : la forme bilinéaire.
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_hp_weil_escaliers_toeplitz} : l'identité $W\bigl(\sum x\,\varphi'\bigr) = x^{\top} A\,x$, avec $A$ de Toeplitz.
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_hp_forme_M_chapeaux} : $x^{\top} M\,x = W\bigl(\sum x\,\varphi\bigr)$.
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_hp_forme_A_escaliers} : $x^{\top} A\,x = W\bigl(\sum x\,\varphi'\bigr)$.
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_hp_toep_persym} : les deux Toeplitz sont persymétriques (scission par parité).
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_hp_chapeau_raffinement} : les relations à deux échelles.
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_hp_escalier_raffinement} : les relations à deux échelles.
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_hp_ritz_monotone_pas} : $\omega_j(h/2, a) \le \omega_j(h, a)$.
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_hp_ritz_monotone_fenetre} : $\omega_j(h, 2a) \le \omega_j(h, a)$.
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_hp_pinceau_existe_iff} : \texttt{Nonempty (KhsHpPinceau a k)} $\leftrightarrow$ \texttt{(khsHpMatM a k).PosDef}. Par \nm{khs_sc_posDef_iff}, cela équivaut à $G(0) > 0$ et $|\kappa_m| < 1$.
+
+\nonCertifie{aucune marque de l'auteur}
+\end{itemize}
+
+\textbf{Signature gelée :} la structure \nm{KhsHpPinceau} prend $(a, k)$ au lieu de $(h, a)$, avec $h = a\cdot 2^{-k}$. Le contenu est le même ; ce changement de forme est déclaré.
+
+\textbf{Portée :}
+\begin{itemize}
+\item Ce sont des énoncés de dimension finie ; rien sur RH.
+\item Les valeurs de Ritz par secteur (pair ou impair) ne sont pas définies : seule la persymétrie est certifiée.
+\end{itemize}
+
+\section*{3. Palier P2, avec P2-bis (a) (\texttt{KHS.Reel.PinceauP2BorneGamma})}
+
+Auteur : Selunah.
+
+Compilation : 0 erreur, 0 avertissement, 0 \nm{sorry}.
+
+Déclarations auditées : 6, toutes sur \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\textbf{Sans hypothèse :}
+\begin{itemize}
+\item \nm{khs_hp_ftc} : $f(z) - f(y) = \int_y^z f'$ pour les fonctions du pinceau.
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_hp_quot_Ec} : les quotients $D_\delta f$, pour $\delta \in (0, 1]$, sont dans la classe E avec des constantes uniformes (par Fubini).
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_hp_weil_quot_tendsto} : $W(D_\delta f) \to W(f')$ quand $\delta \to 0^{+}$ (convergence dominée).
+
+\nonCertifie{aucune marque de l'auteur}
+\end{itemize}
+
+\textbf{Sous} \texttt{hRH : RiemannHypothesis}, hypothèse \textbf{explicite}, et non un axiome. La réalisation des zéros vient de \nm{khs_pb_RH_donnee}.
+\begin{itemize}
+\item \nm{khs_hp_spectral_minor} : $\sum_{\rho \in T} m_\rho\,\gamma_\rho^2\,|\hat{c}_f(\gamma_\rho)|^2 \le W(f')$, pour tout ensemble fini $T$ de zéros.
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_hp_borne_gamma} (signature gelée) :
+\begin{itemize}
+\item Énoncé : si $\gamma \ge 0$, et si $F$ est un ensemble fini qui contient toutes les ordonnées $|\gamma_\rho| < \gamma$, alors $\gamma \le \omega_j(h, a)$ pour tout $j \ge 2|F|$.
+\item Cas particulier : avec $F = \{\gamma_1, \dots, \gamma_{k-1}\}$, on obtient \textbf{$\gamma_k \le \omega_{2(k-1)}(h, a)$, pour tout pas dyadique $h$ et toute fenêtre $a$}.
+\end{itemize}
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_hp_borne_gamma_premier} : $\gamma_1 \le \omega_j(h, a)$ pour tout $j$.
+
+\nonCertifie{aucune marque de l'auteur}
+\end{itemize}
+
+\textbf{Changement de voie déclaré.} Le passage aux escaliers (P2-bis (a)) se fait par les quotients différentiels $D_\delta f$, et non par le lemme A du plan de départ. Le résultat (la minoration spectrale de $W(f')$) est le même.
+
+\textbf{Portée :}
+\begin{itemize}
+\item La borne vaut sur l'espace entier. Chaque ordonnée y coûte deux conditions réelles (Re et Im de $\hat{c}$), d'où l'indice $2|F|$. La version par secteur (indice $|F|$) n'est pas faite.
+\item Aucun zéro n'entre dans la construction de $\omega$, qui n'utilise que le Gram de Weil, donc les seuls premiers. Les zéros n'apparaissent que dans l'hypothèse sur $F$ et dans la conclusion.
+\item La convergence (P3 et P4 ; Q1 à Q4 du raccourci) n'est pas couverte.
+\end{itemize}
+
+\section*{L'énoncé publiable (P1 et P2 réunis)}
+
+\textbf{Sous hRH,} chaque valeur de Ritz $\omega_j(h, a)$ du pinceau des chapeaux dyadiques est calculée à partir des seuls premiers (Gram de Weil, sans zéro).
+\begin{itemize}
+\item \textbf{Borne :} elle majore les zéros, $\gamma_k \le \omega_{2(k-1)}(h, a)$ (\nm{khs_hp_borne_gamma}).
+\item \textbf{Monotonie :} la suite décroît quand on raffine le pas ou qu'on élargit la fenêtre (\nm{khs_hp_ritz_monotone_pas}, \nm{khs_hp_ritz_monotone_fenetre}). La monotonie est certifiée sans hypothèse.
+\item \textbf{Conditions :} ces valeurs sont définies dès que $M_{h,a} \succ 0$ (\nm{khs_hp_pinceau_existe_iff}).
+\end{itemize}
+
+\section*{4. Palier Q2 : $h \to 0$ à sous-espace-test fixé, sous hB (\texttt{KHS.Reel.PinceauQ2SousEspace})}
+
+
+Compilation : 0 erreur, 0 avertissement, 0 \nm{sorry}.
+
+Déclarations auditées : 9, toutes sur \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{itemize}
+\item \nm{khs_q2_polar_quad}
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_q2_quad_transfer}
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_q2_quad_conv}
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_q2_pos_unif}
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_q2_testC2_classeA}
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_q2_testC2_comb}
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_q2_gramM_tendsto}
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_q2_gramA_tendsto}
+
+\nonCertifie{aucune marque de l'auteur}
+\end{itemize}
+
+\textbf{Énoncé de \nm{khs_hp_q2}.} Soit $S = \operatorname{vect}(\varphi_1, \dots, \varphi_d)$, avec chaque $\varphi_i$ de classe $C^2$ et à support dans $]-a, a[$ (\nm{KhsHpTestC2}). Supposons que $W \succ 0$ sur $S$ et que $W(f') \le \Lambda\cdot W(f)$ sur $S$, sous forme de Gram (\nm{khsHpGram}). Alors, sous \texttt{hB}, pour tout $m < d$ et tout $\varepsilon > 0$, $\omega_m(h_j, a)^2 \le \Lambda + \varepsilon$ pour tout $j$ assez grand. Ceci vaut pour toute famille de pinceaux \texttt{P j : KhsHpPinceau a j}.
+
+\nonCertifie{aucune marque de l'auteur}
+
+\textbf{Hypothèse.} \texttt{hB}, c'est-à-dire \nm{KhsHpHypB a} (énoncé gelé), est un argument explicite, jamais un axiome. Sa docstring précise qu'il s'agit du lemme B, démontré \marque{DÉMONTRÉ} au papier (§ 3, étape 4 du document d'énoncé), et non d'un fait classique.
+
+\nonCertifie{DÉMONTRÉ}
+
+\textbf{Portée :}
+\begin{itemize}
+\item La valeur de $\Lambda$ n'est pas fournie ici : c'est le palier Q3.
+\item L'existence des pinceaux est une donnée : c'est le palier Q1, en attente d'un choix sur l'hypothèse de multiplicité.
+\end{itemize}
+
+\section*{5. Palier Q3 : les bosses, fenêtre $a \to \infty$, sous hRH seul (\texttt{KHS.Reel.PinceauQ3Bosses})}
+
+
+Compilation : 0 erreur, 0 avertissement, 0 \nm{sorry}.
+
+Déclarations auditées : 10, toutes sur \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{itemize}
+\item \nm{khs_q3_bosse_testC2}
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_q3_fourier_deriv}
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_q3_bump_decay}
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_q3_fourier_cos}
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_q3_fourier_sin}
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_q3_gram_repr}
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_q3_V_queue}
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_q3_V_principal}
+
+\nonCertifie{aucune marque de l'auteur}
+\item \nm{khs_q3_queue_sommable}
+
+\nonCertifie{aucune marque de l'auteur}
+\end{itemize}
+
+\textbf{Énoncé de \nm{khs_hp_q3}, sous hRH.} Soient $\gamma_1, \dots, \gamma_k$ des ordonnées positives distinctes, et $\delta > 0$ tel qu'aucune autre ordonnée ne tombe dans $]\gamma^*, \gamma^* + \delta[$. Alors, pour tout $\varepsilon > 0$ et toute fenêtre $a$ assez grande, les $2k$ bosses $\cos(\gamma_j x)\,B(x/a)$ et $\sin(\gamma_j x)\,B(x/a)$ vérifient $W \succ 0$ et $W(f') \le (\gamma^{*2} + \varepsilon)\,W(f)$ sur leur espace.
+
+\textbf{Hypothèses.}
+\begin{itemize}
+\item hRH seule.
+\item \texttt{hRvM} n'est pas utilisée : la queue passe par la sommabilité NT-5 du corpus (\nm{khs_nt_summable_mult_inv_norm_sq}), certifiée sans hypothèse.
+\item Écart déclaré : l'hypothèse $\gamma^* \ge 0$ a été ajoutée.
+\end{itemize}
+
+\nonCertifie{aucune marque de l'auteur}
+
+\section*{6. Palier Q4 : la convergence du pinceau (\texttt{KHS.Reel.PinceauQ4Assemblage})}
+
+Auteur : Selunah.
+
+Compilation : 0 erreur, 0 avertissement, 0 \nm{sorry}.
+
+Déclaration auditée : \nm{khs_hp_q4}, sur \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\textbf{Énoncé de \nm{khs_hp_q4}.} Sous \texttt{hRH} et \texttt{hB}, pour une famille de pinceaux $P$, avec $\gamma^* = \gamma_k$ la $k$-ième ordonnée positive distincte : pour $m = 2k - 2$ ou $m = 2k - 1$ et tout $\varepsilon > 0$, il existe $a_0$ tel que, pour toute fenêtre $a \ge a_0$,
+\[
+\gamma^* \le \omega_m(h_j, a) \le \gamma^* + \varepsilon
+\]
+pour tout pas dyadique $h_j$ assez fin. Avec la monotonie de P1, c'est la convergence de la double suite emboîtée vers $\gamma_k$.
+
+\textbf{Hypothèses}, toutes en arguments explicites :
+\begin{itemize}
+\item \texttt{hRH} ;
+\item \texttt{hB}, le lemme B, démontré \marque{DÉMONTRÉ} au papier et non classique ;
+\item $P$, l'existence des pinceaux. C'est le palier Q1 : il attend une décision. À défaut, ce sera \nm{hMpos}, déclaré.
+\end{itemize}
+
+\nonCertifie{aucune marque de l'auteur}
+
+\section*{7. Palier Q1 : $M \succ 0$ partout ; Théorème 1 assemblé (\texttt{KHS.Reel.PinceauQ1Positivite})}
+
+
+Compilation : 0 erreur, 0 avertissement, 0 \nm{sorry}.
+
+Déclarations auditées : 2, toutes deux sur \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\textbf{Énoncé de \nm{khs_hp_q1}, sous hRH et hLittlewood.} Pour tout $a > 0$ et tout $k$, la matrice de Gram $M_{h,a}$ des chapeaux est définie positive, et le pinceau \nm{KhsHpPinceau a k} existe.
+
+\nonCertifie{aucune marque de l'auteur}
+
+\textbf{Énoncé de \nm{khs_hp_convergence} (le Théorème 1), sous hRH, hLittlewood et hB.} Soient $\gamma_1, \dots, \gamma_k$ des ordonnées positives distinctes, $\gamma^*$ la plus grande, et $\delta > 0$ tel que toute ordonnée $|\gamma_\rho| < \gamma^* + \delta$ soit l'un des $\gamma_l$. Alors, pour $m = 2k - 2$ ou $m = 2k - 1$ et tout $\varepsilon > 0$, il existe $a_0$ tel que, pour toute fenêtre $a \ge a_0$, il existe une famille de pinceaux $P$ et un rang $J$ avec
+\[
+\gamma^* \le \omega_m(h_j, a) \le \gamma^* + \varepsilon \quad \text{pour tout } j \ge J.
+\]
+
+L'existence des pinceaux n'est plus une hypothèse : elle est fournie par Q1.
+
+\textbf{Hypothèses}, toutes en arguments explicites, jamais en axiomes :
+\begin{itemize}
+\item \texttt{hRH} : \texttt{RiemannHypothesis} (résultat externe connu) ;
+\item \texttt{hLittlewood} : \nm{KhsHpHypLittlewood}, Riemann-von Mangoldt avec le reste de Littlewood $C \log T / \log\log T$. Vrai sous RH (Titchmarsh, Th. 14.13) ; fait classique, absent de Mathlib. Énoncé gelé le 21/12 ;
+\item \texttt{hB} : \nm{KhsHpHypB} $a$ pour tout $a > 0$, le lemme B, démontré \marque{DÉMONTRÉ} au papier et non classique.
+\item \nm{hMpos} n'est pas posé. \texttt{hRvM} n'est pas utilisé.
+\end{itemize}
+
+\nonCertifie{aucune marque de l'auteur}
+
+\textbf{La voie de Q1} ne compte pas les multiplicités. Si $W(f) = 0$ pour $f \neq 0$, la transformée $\hat{f}$ s'annule en toute ordonnée. Or ses zéros positifs tombent dans une réunion finie de progressions de pas $2\pi/h$, qui laisse des trous de longueur fixe aussi loin qu'on veut. Sous \texttt{hLittlewood}, tout intervalle de cette longueur assez loin contient une ordonnée. C'est contradictoire, donc $W(f) > 0$.
+
+\section*{L'énoncé publiable (P0 à Q4 et Q1), version complète}
+
+\textbf{Sous hRH, hLittlewood et hB :}
+\begin{itemize}
+\item \textbf{Existence :} le pinceau de Hilbert-Pólya existe pour tout pas dyadique et toute fenêtre (Q1).
+\item \textbf{Borne :} chaque $\omega_m(h, a)$, calculé à partir des seuls premiers, majore le zéro correspondant (P2, sous hRH seule).
+\item \textbf{Monotonie :} la double suite décroît en pas et en fenêtre (P1, sans hypothèse).
+\item \textbf{Convergence :} elle tend vers $\gamma_k$ (\nm{khs_hp_convergence}).
+\end{itemize}
+
+Seule hypothèse non classique : \texttt{hB}, démontrée \marque{DÉMONTRÉ} au papier.
+
+\section*{8. Empreintes sha256 des modules}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{center}
+\begin{tabular}{lrl}
+\toprule
+Module (palier) & Lignes & SHA-256 \\
+\midrule
+\texttt{KHS.Reel.PinceauP0DensiteNoeuds} (P0) & 260 & \texttt{ab26eac2a6fff5642656c19bffac9d1a38f51acd8fb01d99ec8614cd71e73fe4} \\
+\texttt{KHS.Reel.PinceauP1CourantFischer} (P1) & 1201 & \texttt{e0fa4bb431f6423aaf226ec35d6d2f38d1d1fb672312d2f6251a695db4b6dfc9} \\
+\texttt{KHS.Reel.PinceauP2BorneGamma} (P2) & 788 & \texttt{e0ce25c4cc3dc8f9b39e37ee44b66033eb0908a6af397221a576a4dc0a6a2540} \\
+\texttt{KHS.Reel.PinceauQ2SousEspace} (Q2) & 385 & \texttt{6013e700f650dbeb8a196598f798ff64c6d8caf9c36f9ea76c83e4d828e8ec68} \\
+\texttt{KHS.Reel.PinceauQ3Bosses} (Q3) & 909 & \texttt{1077ff59d3133ddb0074943cada77bb2cb228cdf017235c71ee1597c4bcdf040} \\
+\texttt{KHS.Reel.PinceauQ4Assemblage} (Q4) & 94 & \texttt{b03e2b9ca793109d07483c87cf49d85db237122750e709a49c6b82fa88d78d32} \\
+\texttt{KHS.Reel.PinceauQ1Positivite} (Q1) & 640 & \texttt{d816c1f3c7f1bba3b439ba7dfa14b279048b8b5e4c920aba5834d1a6baf95ab7} \\
+\bottomrule
+\end{tabular}
+\end{center}
+}
+
+\section*{Provenance}
+
+{\small\sloppy
+\textbf{Sources :} notes de travail et sorties de calcul, non publiées ; les scripts publiés sont dans \fic{numerics/}.
+}
+
+\end{document}

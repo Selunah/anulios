@@ -1,0 +1,25 @@
+# Lean build artefacts
+.lake/
+build/
+*.olean
+*.ilean
+*.trace
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# LaTeX build artefacts
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Editors and systems
+.DS_Store
+Thumbs.db
+*.swp

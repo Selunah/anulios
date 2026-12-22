@@ -1,0 +1,4 @@
+2026-12-21 10:07:05
+v1 non exécuté (trop lent : ~2 100 intervalles par point) ; v2 = XI 6000, dps 20, avant toute exécution ; prédiction inchangée
+b60cc6f5ebc1e71a0becb971181dca4da16b0b1ffe4979e638e34cefad6dacc8 *controle_hschur2_v2.py
+19743fbf6eb8c21fbb29cc0208e000429f3d8fc8c3f247ebbe389c4de8e0622a *PREDICTION_HSCHUR2_scellee.md

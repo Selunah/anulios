@@ -1,0 +1,549 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}[Scale=0.92]
+\usepackage{amsmath,amssymb}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs,graphicx,enumitem}
+\usepackage[hidelinks,pdfauthor={Selunah},pdfcreator={},pdfproducer={}]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\usepackage[french]{babel}
+\title{Un pinceau de Hilbert–Pólya construit à partir des seuls nombres premiers}
+\author{Selunah}
+\date{décembre 2026}
+\begin{document}
+\maketitle
+
+
+
+\medskip\noindent\rule{\linewidth}{0.4pt}\medskip
+
+\section*{Résumé}
+
+L'hypothèse de Riemann (RH) est désormais un théorème [Alp]. Cet article porte sur un opérateur, et sur la manière dont les seuls nombres premiers permettent de l'atteindre. Nous l'appelons \textbf{Anulios}. Les premiers seuls suffisent à le faire sonner.
+
+À partir des nombres premiers, sans qu'aucun zéro de $\zeta$ n'entre dans la construction, nous bâtissons une famille de problèmes de valeurs propres généralisés finis $A\,v=\omega^2 M\,v$. Les matrices $M$ et $A$ sont des matrices de Gram de Toeplitz explicites de la forme explicite de Weil, évaluées sur des fonctions « chapeaux » linéaires par morceaux et sur leurs dérivées.
+
+Nous annonçons les résultats suivants, chacun avec son statut :
+
+\begin{itemize}
+\item \textbf{CERTIFIÉ FORMELLEMENT EN LEAN 4 :} le pinceau, la caractérisation de Courant–Fischer, la monotonie des fréquences, la densité des interpolées nodales, l'équivalence de plusieurs critères de positivité avec RH, la minoration $\omega_{2k-1}\ge\gamma_k$ (sous RH), et la convergence des fréquences vers les ordonnées $\gamma_k$ le long de suites emboîtées, le Théorème d'Anulios (sous RH, le reste de Littlewood et notre lemme 3.3).
+\item \textbf{DÉMONTRÉ (sur papier) :} l'obstruction à fenêtre fixe, et l'unicité de l'opérateur spectral à équivalence unitaire près.
+\item \textbf{DÉMONTRÉ (assisté par ordinateur, arithmétique d'intervalles) :} plusieurs régions de positivité qui valent sans utiliser RH.
+\item \textbf{CONJECTURE :} un énoncé de rigidité pour les poids premiers, que nous appelons la Conjecture d'Anulios. Nous la démontrons sous une hypothèse de sommabilité supplémentaire.
+\end{itemize}
+
+\section*{Statuts}
+
+\begin{itemize}
+\item \textbf{CERTIFIÉ FORMELLEMENT EN LEAN 4} (écrit « certifié Lean » plus bas) : vérifié par une preuve formelle Lean 4, dont la déclaration Lean est nommée.
+\item \textbf{DÉMONTRÉ (sur papier)} : une preuve mathématique complète, pas encore formalisée.
+\item \textbf{DÉMONTRÉ (assisté par ordinateur)} : une preuve dont la partie numérique est faite par arithmétique d'intervalles, avec le certificat disponible.
+\item \textbf{MESURÉ} : une valeur numérique. Ce n'est pas une preuve.
+\item \textbf{CONJECTURE} : un énoncé ouvert, formulé avec ses hypothèses précises.
+\item \textbf{en cours} : travail engagé, pas encore achevé.
+\item \textbf{résultat connu} : un théorème externe cité. Nous l'utilisons comme un fait.
+\end{itemize}
+
+\medskip\noindent\rule{\linewidth}{0.4pt}\medskip
+
+\section*{1. Introduction}
+
+L'hypothèse de Riemann a été démontrée par Alpöge en novembre 2026 [Alp], avec une formalisation Lean complète dont l'énoncé et la preuve ont été certifiés par la Lean FRO et la Mathlib Initiative [LFRO]. En décembre 2026, OpenAI a publié une preuve formelle de l'hypothèse de Riemann étendue (ERH) pour les fonctions zêta de Dedekind [OAI], qui a été revérifiée de façon indépendante [Rub, Suth]. \textbf{RH est un résultat connu, et nous l'utilisons comme tel.} Chaque fois qu'un énoncé en dépend, nous le disons.
+
+Hilbert et Pólya ont demandé un opérateur auto-adjoint dont le spectre est l'ensemble des ordonnées $\gamma$ des zéros non triviaux de $\zeta$. Maintenant que RH est connue, la question devient concrète : quel opérateur, et construit à partir de quoi ? Notre réponse est une suite de pinceaux finis $A_{h,a}\,v=\omega^2 M_{h,a}\,v$ ayant les propriétés suivantes.
+
+\begin{enumerate}
+\item Ils sont construits à partir des \textbf{seuls nombres premiers}, par la forme explicite de Weil. Le pôle, le terme archimédien et les atomes premiers $\Lambda(n)/\sqrt n$ entrent dans la construction. Aucun zéro de $\zeta$ n'y entre.
+\item Leurs fréquences sont \textbf{monotones} : raffiner la grille ($h\mapsto h/2$) ou doubler la fenêtre ($a\mapsto 2a$) ne peut que faire baisser chaque $\omega_k$.
+\item Leurs fréquences \textbf{descendent sur les ordonnées} le long de toute suite emboîtée avec $h\to0$ et $a\to\infty$. Cette convergence est certifiée formellement en Lean 4, avec RH, le reste de Littlewood et notre lemme 3.3 comme hypothèses nommées (RH n'est pas dans Mathlib) (Théorème 3.2).
+\item Une \textbf{fenêtre fixe ne suffit pas} : à fenêtre fixe, les fréquences restent strictement au-dessus des ordonnées. La fenêtre doit grandir.
+\end{enumerate}
+
+Nous montrons aussi que la positivité à la base de la construction est équivalente à RH, sous plusieurs formes, et nous démontrons (assisté par ordinateur) des régions inconditionnelles où elle vaut. La convergence du point 3 est le \textbf{Théorème d'Anulios} (Théorème 3.2). Enfin, nous démontrons que l'opérateur limite existe et est unique à équivalence unitaire près (§ 5.3), et nous conjecturons que seuls les poids premiers peuvent le porter (Conjecture d'Anulios) (§ 5).
+
+Ce texte présente l'architecture des résultats, leurs certifications Lean et les fronts ouverts ; les preuves complètes des énoncés démontrés sur papier figurent dans le dossier \url{proofs/} du dépôt.
+
+\subsection*{Les objets de la route}
+
+\begin{itemize}
+\item \textbf{Le pinceau.} Le problème de valeurs propres fini $A\,v=\omega^2M\,v$, construit avec les premiers (§ 2).
+\item \textbf{La loi de trois.} L'opérateur de roue $\mathcal L_S$ effondre la tour $\{p^k\}_{k\ge1}$ d'un premier $p\in S$ en trois masses, $\tfrac2p\,\delta_0-p^{-1/2}(\delta_{\ln p}+\delta_{-\ln p})$, et efface les deux pôles de $\zeta$ : c'est l'\textbf{équation sans pôle} (§ 4).
+\item \textbf{La Pierre.} La positivité de la forme de Weil sur chaque fenêtre ; elle entraîne RH. Le Lean en certifie une forme de Hodge, c'est-à-dire un indice de Hodge et deux conditions scalaires sur chaque fenêtre, dont il tire RH (\texttt{khs\_\allowbreak{}pierre\_\allowbreak{}implique\_\allowbreak{}RH}). La forme « $W\ge0$ sur chaque fenêtre » entraîne RH par le Théorème 4.1, par restriction aux chapeaux. Sa forme stricte, sur les espaces de chapeaux, est la Positivité d'Anulios (§ 5.1).
+\item \textbf{Anulios.} L'opérateur dont les pinceaux sont les compressions : il existe, ses valeurs propres sont les ordonnées $\gamma$, et il est unique (§ 5).
+\item \textbf{Le Théorème d'Anulios.} Les fréquences des pinceaux, faites des seuls premiers, descendent sur les ordonnées (Théorème 3.2).
+\item \textbf{La route vers Anulios.} Le programme : ce qui est acquis, ce qui est conjecturé, et où nous en sommes (§ 6).
+\end{itemize}
+
+\section*{2. Le cadre}
+
+\subsection*{2.1 La forme explicite de Weil}
+
+\textbf{D1 (la forme de Weil).} Pour une fonction test réelle $f$ à support compact,
+
+$$W(f)=\int (f*\tilde f)(u)\,2\cosh\tfrac u2\,du+\langle A,f*\tilde f\rangle-\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\Big((f*\tilde f)(\ln n)+(f*\tilde f)(-\ln n)\Big),$$
+
+où $\Lambda$ est la fonction de von Mangoldt, et la partie archimédienne est
+
+$$\langle A,\varphi\rangle=c_0\,\varphi(0)+\int_0^\infty w(u)\Big(\varphi(0)-\tfrac{\varphi(u)+\varphi(-u)}2\Big)\,du,$$
+
+avec $w(u)=e^{u/2}/\sinh u$ et $c_0=\psi(\tfrac14)-\ln\pi=-\gamma_E-\tfrac\pi2-3\ln2-\ln\pi$. Ici $\psi$ est la fonction digamma et $\gamma_E$ la constante d'Euler.
+
+\textbf{Aucun zéro de $\zeta$ n'entre dans $W$.}
+
+\textbf{D2 (réalisation spectrale).} Une réalisation spectrale est un couple $(\Gamma,\xi)$, avec $\xi_i\neq0$, tel que
+
+$$W(f)=\sum_i \xi_i^2\,|\hat f(\Gamma_i)|^2$$
+
+pour toute fonction lipschitzienne $f$, où $\hat f(\gamma)=\int f(x)e^{-i\gamma x}\,dx$.
+
+\emph{Lean : \texttt{KhsSpRealisation}, \texttt{khs\_\allowbreak{}sp\_\allowbreak{}realisation\_\allowbreak{}iff\_\allowbreak{}RH}.}
+
+\subsection*{2.2 Chapeaux, fonctions en escalier et pinceau}
+
+\textbf{D3 (chapeaux et fonctions en escalier).} Fixons une fenêtre $a>0$ et un pas dyadique $h=a\cdot2^{-j}$. Soit $V_{h,a}$ l'espace des fonctions continues, linéaires par morceaux, à nœuds dans $h\mathbb Z$, nulles en dehors de $[-a,a]$. Posons
+
+$$M_{h,a}=\big(B(\varphi_i,\varphi_j)\big),\qquad A_{h,a}=\big(B(\varphi_i',\varphi_j')\big),$$
+
+où $B$ est la forme bilinéaire de $W$ et $(\varphi_i)$ est une base de chapeaux. Soit $R(f)=W(f')/W(f)$.
+
+\textbf{D4 (le pinceau).} Les fréquences $\omega_k(h,a)$ sont les racines carrées des valeurs propres généralisées de $(A,M)$. Elles sont définies si et seulement si $M\succ0$.
+
+\textbf{Théorème 2.1 (pinceau).}
+\begin{itemize}
+\item Le pinceau existe si et seulement si $M_{h,a}\succ0$.
+\item Courant–Fischer pour un pinceau symétrique réel.
+\item $\omega_k(h/2,a)\le\omega_k(h,a)$ et $\omega_k(h,2a)\le\omega_k(h,a)$.
+\end{itemize}
+
+\emph{Statut : CERTIFIÉ FORMELLEMENT EN LEAN 4, sans hypothèse. Lean : \texttt{khs\_\allowbreak{}hp\_\allowbreak{}pinceau\_\allowbreak{}existe\_\allowbreak{}iff}, \texttt{khs\_\allowbreak{}hp\_\allowbreak{}courant\_\allowbreak{}fischer}, \texttt{khs\_\allowbreak{}hp\_\allowbreak{}ritz\_\allowbreak{}monotone\_\allowbreak{}pas}, \texttt{khs\_\allowbreak{}hp\_\allowbreak{}ritz\_\allowbreak{}monotone\_\allowbreak{}fenetre}.}
+
+\textbf{Théorème 2.2.} Pour $f$ lipschitzienne à support dans $[-a,a]$, $W(\Pi_hf)$ est une forme de Toeplitz des valeurs nodales, et $W(\Pi_hf)\to W(f)$.
+
+\emph{Statut : CERTIFIÉ FORMELLEMENT EN LEAN 4, sans hypothèse. Lean : \texttt{khs\_\allowbreak{}hp\_\allowbreak{}weil\_\allowbreak{}pi\_\allowbreak{}toeplitz}, \texttt{khs\_\allowbreak{}hp\_\allowbreak{}densite\_\allowbreak{}noeuds}.}
+
+\textbf{Le pinceau n'est pas séparé par parité.} Chaque ordonnée distincte $\gamma_k$ est comptée deux fois, une fois par le cosinus et une fois par le sinus. C'est pourquoi les indices ci-dessous sont $2k-1$ et $2k$.
+
+\textbf{D5 (ordonnées).} $\gamma_1<\gamma_2<\cdots$ sont les ordonnées positives \textbf{distinctes} des zéros de $\zeta$, et $m_k$ est la multiplicité de $\gamma_k$.
+
+\subsection*{2.3 Hypothèses utilisées au § 3}
+
+Les énoncés de convergence du § 3 sont démontrés sous trois hypothèses explicites. Elles sont nommées, jamais supposées en silence.
+
+\begin{itemize}
+\item \textbf{hRH} : \texttt{RiemannHypothesis}, l'énoncé de RH dans Mathlib. C'est le résultat connu [Alp].
+\item \textbf{hLittlewood} : il existe $C$ tel que $\big|N(T)-\tfrac T{2\pi}\log\tfrac T{2\pi}+\tfrac T{2\pi}\big|\le C\,\log T/\log\log T$ pour tout $T\ge16$, où $N(T)$ est le nombre, avec multiplicité, des zéros non triviaux de $\zeta$ d'ordonnée dans $]0,T]$. C'est la formule de Riemann–von Mangoldt avec le reste de Littlewood, vraie sous RH [Tit, Th. 14.13] ; c'est un résultat connu, absent de Mathlib.
+\item \textbf{hB} : le lemme 3.3 ci-dessous, sous sa forme qualitative.
+\end{itemize}
+
+\section*{3. Le pinceau : bornes et convergence}
+
+\subsection*{Théorème 3.1 (minoration)}
+
+\textbf{Théorème 3.1.} Pour tout pas dyadique $h$ et toute fenêtre $a$,
+
+$$\omega_{2k-1}(h,a)\ \ge\ \gamma_k.$$
+
+\emph{Statut : CERTIFIÉ FORMELLEMENT EN LEAN 4, sous l'hypothèse hRH (RH, un théorème [Alp]). Lean : \texttt{khs\_\allowbreak{}hp\_\allowbreak{}borne\_\allowbreak{}gamma}.}
+
+\subsection*{Théorème 3.2 (Théorème d'Anulios : convergence le long de suites emboîtées)}
+
+\textbf{Théorème 3.2 (Théorème d'Anulios).} Pour tout $k\ge1$,
+
+$$\omega_{2k-1}(h,a),\ \omega_{2k}(h,a)\ \downarrow\ \gamma_k$$
+
+le long de toute suite \textbf{emboîtée} de fenêtres et de pas, avec $h\to0$ et $a\to\infty$.
+
+\emph{Statut : CERTIFIÉ FORMELLEMENT EN LEAN 4, sous les hypothèses hRH (RH, un théorème [Alp]), hLittlewood ([Tit, Th. 14.13]) et hB (forme qualitative du lemme 3.3, démontré sur papier). Lean : \texttt{khs\_\allowbreak{}hp\_\allowbreak{}convergence}.}
+
+\textbf{Remarque (multiplicités).} Les Théorèmes 3.1 et 3.2 comptent les ordonnées \textbf{distinctes} $\gamma_k$ (D5). La paire $\omega_{2k-1},\omega_{2k}$ vient du cosinus et du sinus d'une même ordonnée, car le pinceau n'est pas séparé par parité (§ 2.2) ; elle ne dépend pas de $m_k$. La multiplicité $m_k$ n'entre pas dans le comptage des fréquences : elle entre dans le poids spectral de $\gamma_k$, qui vaut $\xi^2=m_k$ (D2, E2). Dans les énoncés Lean, les $\gamma_k$ sont de même des ordonnées positives deux à deux distinctes.
+
+\subsection*{Lemme 3.3 (densité côté dérivées)}
+
+\textbf{Lemme 3.3.} Pour $f\in C^2$ à support compact dans $]-a,a[$,
+
+$$W\big((\Pi_h f)'-f'\big)=O\big(h^2\log(1/h)\big).$$
+
+Ici $\Pi_h f$ est l'interpolée nodale de $f$. La preuve utilise deux estimations auxiliaires. Lemme A : pour $g$ à variation bornée supportée dans $[-a,a]$, $|W(g)|\le C_a\,|g|_\star^2$, où $|g|_\star^2=\|g\|_2^2+\int_0^1 w(u)\,\|g-\tau_u g\|_2^2\,du$. Lemme B : pour $e=(\Pi_hf)'-f'$, on a $\|e\|_2=O(h)$, et donc $|e|_\star^2=O(h^2\log(1/h))$.
+
+\emph{Statut : DÉMONTRÉ (sur papier). Ce sont nos propres lemmes, non des résultats classiques. L'hypothèse hB est la forme qualitative de ce lemme.}
+
+\subsection*{Théorème 3.4 (obstruction à fenêtre fixe)}
+
+\textbf{Théorème 3.4.} Pour tout $a>0$ et tout $k\ge1$, il existe $c_k(a)>0$ tel que
+
+$$\liminf_{h\to0}\ \omega_{2k-1}(h,a)^2\ \ge\ \gamma_k^2+c_k(a).$$
+
+\emph{Statut : DÉMONTRÉ (sur papier), en utilisant RH (un théorème [Alp]), en s'appuyant sur les résultats cités [Lit], [Beu], [Lan].}
+
+L'argument utilise les écarts entre ordonnées consécutives, qui tendent vers $0$ [Lit], et le théorème d'échantillonnage de Beurling [Beu, Lan]. Il vaut pour tout $h$ et donne une borne uniforme en $h$.
+
+\textbf{Conséquence.} À fenêtre fixe, le raffinement seul n'atteint pas $\gamma_k$. La fenêtre doit grandir. Les deux limites sont nécessaires, et ensemble elles suffisent pour le Théorème 3.2.
+
+\section*{4. Positivité, RH et régions inconditionnelles}
+
+\subsection*{Théorème 4.1 (équivalence avec RH)}
+
+\textbf{Théorème 4.1.} RH est vraie si et seulement si, pour tout $a>0$ et tout $k$, la matrice de Toeplitz des chapeaux de pas $a\cdot2^{-k}$ est \textbf{semi}-définie positive.
+
+\emph{Statut : CERTIFIÉ FORMELLEMENT EN LEAN 4. Lean : \texttt{khs\_\allowbreak{}hsl\_\allowbreak{}iff\_\allowbreak{}RH}, avec \texttt{khs\_\allowbreak{}hsl\_\allowbreak{}de\_\allowbreak{}RH} et \texttt{khs\_\allowbreak{}hsl\_\allowbreak{}vers\_\allowbreak{}RH}.}
+
+\subsection*{Théorème 4.2 (positivité des atomes modulés)}
+
+Soit $M_k$ la B-spline cardinale centrée d'ordre $k$ ($M_2$ = chapeau sur $[-1,1]$), $\Lambda_{h_0}:=h_0M_{2m}(\cdot/h_0)$ ; alors $g_{h_0,\Omega}(0):=\langle D_\zeta,e^{i\Omega u}\Lambda_{h_0}(u)\rangle=W(e^{i\Omega x}M_m(x/h_0))$. Support $mh_0=2/3<\ln 2$ : aucun premier n'intervient. La distribution $D_\zeta$ est celle du § 5.1.
+
+\textbf{Théorème 4.2.} Pour tout $\Omega\in\mathbb R$,
+
+$$g_{1/3,\Omega}(0)\ \ge\ 0{,}0015699\quad(m=2),\qquad g_{1/6,\Omega}(0)\ \ge\ 0{,}0075180\quad(m=4).$$
+
+\emph{Statut : DÉMONTRÉ (assisté par ordinateur). Le domaine $|\Omega|\le50$ est démontré par arithmétique d'intervalles, et la queue $|\Omega|\ge50$ par une borne analytique. Pas encore de certificat Lean.}
+
+\emph{Rôle.} Le support de $f*\tilde f$ est dans $[-\tfrac23,\tfrac23]$, et $\tfrac23<\ln2$ : aucun atome premier n'intervient, et $W$ se réduit au pôle et à la partie archimédienne. Le Théorème 4.2 isole cette part seule, et montre qu'elle est positive à cette échelle, uniformément en $\Omega$.
+
+\subsection*{Proposition 4.3 (pas de zéro réel de la fonction de Davenport–Heilbronn)}
+
+Soit $\chi$ un caractère modulo $5$ avec $\chi(2)=\varepsilon i$ ($\varepsilon=\pm1$), $\varphi=\frac{1+\sqrt5}2$, $\kappa=\sqrt{\varphi+2}-\varphi\approx0{,}284079$, et $\mathcal D(s)=\tfrac12(1-i\kappa)L(s,\chi)+\tfrac12(1+i\kappa)L(s,\bar\chi)$, la fonction de Davenport–Heilbronn. \textbf{Proposition 4.3.} $\mathcal D$ n'a aucun zéro réel dans $]0{,}205\,;\,\infty[$. De plus $\mathcal D(\sigma)\ge0{,}299$ sur $[\tfrac12,1]$.
+
+\emph{Statut : DÉMONTRÉ (sur papier).}
+
+\emph{Rôle.} $\mathcal D$ a une équation fonctionnelle du type de celle de $\zeta$, mais pas de produit d'Euler, et elle a des zéros hors de la droite critique [DH]. C'est un témoin : sur l'axe réel, rien ne casse quand la multiplicativité manque (Proposition 4.3). Ce qui casse est la positivité de type Weil, qui demande les poids premiers ; c'est, par analogie, la question de rigidité du § 5.4.
+
+\textbf{D6 (poids d'un zéro).} Pour un ensemble fini $S$ de premiers et un zéro non trivial $\rho$ de $\zeta$, posons $\mathcal W_S(\rho):=\prod_{p\in S}(1-p^{\rho-1})(1-p^{-\rho})$. Sur la droite critique, $\mathcal W_S(\tfrac12+i\gamma)=\prod_{p\in S}|1-p^{-1/2+i\gamma}|^2\ge0$. Comme $\mathcal W_S(0)=\mathcal W_S(1)=0$, l'opérateur $\mathcal L_S$ supprime le pôle. Les sommes sur $\rho$ comptent les multiplicités.
+
+\subsection*{Théorème 4.4 (critère de l'équation de la chaleur)}
+
+Pour un ensemble fini de nombres premiers $S$, posons
+
+$$U_S(\beta,\Omega)=\pi^{-1/2}\,\big\langle D_\zeta,\ \mathcal L_S\,e^{-i\Omega v-\beta v^2}\big\rangle,$$
+
+où $\mathcal L_S=\prod_{p\in S}\big((1+\tfrac1p)-p^{-1/2}(T_{\ln p}+T_{-\ln p})\big)$ supprime le pôle, et $T_x$ est la translation de $x$. C'est la \textbf{loi de trois} : elle effondre chaque tour $\{p^k\}$ en trois masses et efface les deux pôles (voir « Les objets de la route », § 1). La distribution $D_\zeta$ est celle du § 5.1.
+
+\textbf{Théorème 4.4.} Alors :
+
+\begin{enumerate}
+\item $U_S$ résout l'équation de la chaleur $(\partial_\beta-\partial_\Omega^2)U_S=0$ sur $]0,\infty[\times\mathbb R$ ;
+\item $U_S(\beta,\Omega)=\beta^{-1/2}\sum_\rho \mathcal W_S(\rho)\,e^{(\rho-\frac12-i\Omega)^2/(4\beta)}$, où $\mathcal W_S(\rho)$ est le poids du zéro $\rho$ défini ci-dessus (D6) ;
+\item \textbf{RH est vraie si et seulement si $U_S\ge0$ sur $]0,\infty[\times\mathbb R$.}
+\end{enumerate}
+
+\emph{Statut : DÉMONTRÉ, dans les deux sens.}
+
+\subsection*{Théorème 4.5 (une région inconditionnelle, pour $S=\{2,3\}$, en quatre étapes)}
+
+\textbf{Théorème 4.5.} Pour $S=\{2,3\}$ et chaque couple $(\beta_0,m)$ de la liste $(16{,}92\,;\,0{,}2604)$, $(8\,;\,0{,}01685)$, $(4\,;\,2{,}51\cdot10^{-5})$, $(2\,;\,2{,}4805\cdot10^{-10})$ :
+$$\sqrt\pi\,U_{\{2,3\}}(\beta_0,\Omega)\ \ge\ m(\beta_0)\qquad\text{pour tout }\Omega\in\mathbb R.$$
+Donc $U_{\{2,3\}}(\beta,\Omega)>0$ pour tout $\beta\ge2$. Ceci vaut \textbf{sans RH}.
+
+La conclusion découle de l'étape $\beta_0=2$, car le semi-groupe de la chaleur envoie une minoration positive en $\beta_0$ sur tout $\beta\ge\beta_0$.
+
+\emph{Statut : DÉMONTRÉ (assisté par ordinateur, par arithmétique d'intervalles). Un second certificat d'intervalles, indépendant et qui garde les phases, donne $\ge0{,}2968$ ($0{,}2968$ sur la queue). La valeur vraie du minimum de $\sqrt\pi\,U$ à $\beta=16{,}92$, atteinte en $\Omega=0$, est $0{,}3183$ (MESURÉ, recoupé par 1 000 zéros) ; le minorant démontré par arithmétique d'intervalles est $\ge0{,}2604$. À l'étape $\beta_0=2$, la queue $|\Omega|\ge37$ est traitée par les phases, sur le tore des $(\Omega\ln2,\Omega\ln3)$, avec une marge de $0{,}0126$.}
+
+\textbf{D7 (flux de chaleur).} Soit $K_\tau(v)=(4\pi\tau)^{-1/2}e^{-v^2/(4\tau)}$, de sorte que $\partial_\tau K_\tau=\partial_v^2K_\tau$ et $\hat K_\tau(\gamma)=e^{-\tau\gamma^2}$. Pour $\tau>0$ et $x\in\mathbb R$, posons $G_{S,\tau}(x):=\langle D_\zeta,\ \mathcal L_S\,T_xK_\tau\rangle$. Aucun zéro n'y entre. La formule explicite donne, sans RH, $G_{S,\tau}(x)=\sum_\rho\mathcal W_S(\rho)\,e^{\tau(\rho-\frac12)^2+x(\rho-\frac12)}$ ; en particulier $g(\tau):=G_{S,\tau}(0)=\sum_\rho\mathcal W_S(\rho)e^{\tau(\rho-\frac12)^2}$, et $U_S(\beta,0)=\beta^{-1/2}g(\tfrac1{4\beta})$.
+
+\subsection*{Théorème 4.6 (flot de chaleur en un point)}
+
+Pour tout ensemble fini de premiers $S$, les propriétés suivantes sont équivalentes :
+
+\begin{enumerate}
+\item RH ;
+\item la fonction $\tau\mapsto G_{S,\tau}(0)$ est complètement monotone sur $]0,\infty[$ ;
+\item pour tout $\tau>0$ et tout $K$, la matrice de Hankel $(m_{i+j}(\tau))_{0\le i,j\le K}$, avec $m_k(\tau)=(-1)^kg^{(k)}(\tau)$ et $g(\tau)=G_{S,\tau}(0)$, est définie positive.
+\end{enumerate}
+
+À $\tau$ fixé, l'implication $\Leftarrow$ est ouverte.
+
+\emph{Statut : DÉMONTRÉ, dans les deux sens. La fonction de flot de chaleur $G_{S,\tau}$ est définie en D7 ci-dessus. Pas encore de certificat Lean.}
+
+\section*{5. L'opérateur d'Anulios et la conjecture}
+
+\subsection*{5.1 Positivité d'Anulios}
+
+\textbf{Positivité d'Anulios.} Pour toute fenêtre et tout pas dyadique, le pinceau est bien posé : $M_{h,a}\succ0$.
+
+\emph{Statut : DÉMONTRÉ. Sous sa forme large (semi-définie), il est certifié formellement en Lean 4 (Théorème 4.1). Forme stricte : le sens RH $\Rightarrow$ positivité stricte ($M_{h,a}\succ0$ pour tout pas dyadique et toute fenêtre) est CERTIFIÉ FORMELLEMENT EN LEAN 4 (\texttt{khs\_\allowbreak{}hp\_\allowbreak{}q1}, sous hRH et hLittlewood) ; l'autre sens (positivité stricte $\Rightarrow$ RH) est CERTIFIÉ FORMELLEMENT EN LEAN 4 (\texttt{khs\_\allowbreak{}hp\_\allowbreak{}stricte\_\allowbreak{}implique\_\allowbreak{}RH}), sans hypothèse. Il est équivalent à RH ; RH étant démontrée [Alp], il vaut.}
+
+De manière équivalente, le pinceau est bien posé à toute profondeur si et seulement si RH est vraie.
+
+\textbf{La Pierre et la Positivité d'Anulios.} La Pierre est la positivité de la forme de Weil sur chaque fenêtre : $W(f)\ge0$ pour toute $f$ à support dans $[-a,a]$, pour tout $a>0$. Le Lean la certifie sous une forme de Hodge (un indice de Hodge et deux conditions scalaires sur chaque fenêtre), dont \texttt{khs\_\allowbreak{}pierre\_\allowbreak{}implique\_\allowbreak{}RH} tire RH. Sur les espaces de chapeaux, c'est la forme semi-définie du Théorème 4.1. La Positivité d'Anulios en est la forme stricte et discrète, $M_{h,a}\succ0$, celle dont le pinceau a besoin (D4). Les deux équivalent à RH ; ce sont deux énoncés distincts.
+
+Nous utilisons la distribution suivante. Soient $P$ le pôle de $\zeta$ et $A$ son terme archimédien, comme dans D1. La formule explicite s'écrit
+
+$$D_\zeta=P+A-\Pi,\qquad \Pi=\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\big(\delta_{\ln n}+\delta_{-\ln n}\big).$$
+
+Les atomes de $\Pi$ sont les \textbf{réflecteurs}, placés en $\pm\ln n$. Lus comme des allers-retours (lecture, non une affirmation), ils se situent en position $\tfrac12\ln n$, avec le poids $\Lambda(n)/\sqrt n$. Les orbites primitives sont $\ln p$, et leurs répétitions sont $k\ln p$.
+
+\subsection*{5.2 L'opérateur : existence, compression et unicité}
+
+\textbf{Cadre.} Soit $\mathcal H$ un espace de Hilbert séparable, et soit $H$ un opérateur auto-adjoint sur $\mathcal H$. Nous disons que $H$ \textbf{se comprime sur les pinceaux} s'il existe une application linéaire $J$, des fonctions test lipschitziennes à support compact vers $\mathcal H$, telle que pour toutes $f$ et $g$ :
+
+$$B(f,g)=\langle Jf,Jg\rangle\qquad\text{et}\qquad B(f',g')=\langle HJf,HJg\rangle,$$
+
+et qui entrelace la dérivation et $H$ :
+
+$$HJf=-i\,J(f')\qquad\text{pour toute }f\text{ de classe }C^2\text{ à support compact}.$$
+
+Pour $f$ et $g$ de classe $C^2$, la deuxième égalité découle de l'entrelacement et de la première ; nous la gardons pour les chapeaux, qui ne sont pas de classe $C^2$. L'entrelacement fixe $H$ lui-même, et non seulement $H^2$ : sans lui, $|H|$ et $-H$ se comprimeraient sur les mêmes pinceaux que $H$. Nous disons que $J$ est \textbf{cyclique} si son image est dense dans $\mathcal H$.
+
+Alors $(A_{h,a},M_{h,a})$ est la compression de Rayleigh–Ritz de $H^2$ sur $J(V_{h,a})$ : $M$ est la matrice de Gram des $J\varphi_i$, et $A$ est la matrice de Gram des $HJ\varphi_i$. \textbf{Attention : c'est $H^2$, et non $H$.}
+
+Nous disons que $(\mathcal H,H,J)\cong(\mathcal H',H',J')$ s'il existe un unitaire $U$ avec $UH=H'U$ et $UJ=J'$.
+
+\textbf{E1 (existence).} \emph{Statut : DÉMONTRÉ. Son noyau (réalisation spectrale ⟺ RH) est certifié formellement en Lean 4 (\texttt{khs\_\allowbreak{}sp\_\allowbreak{}realisation\_\allowbreak{}iff\_\allowbreak{}RH}) ; le passage au triplet est au papier ; avec RH [Alp], E1 vaut.}
+
+Il existe un triplet $(\mathcal H,H,J)$ se comprimant sur les pinceaux, avec $J$ cyclique, \textbf{si et seulement si RH est vraie}. Comme RH est connue, E1 est vraie. Un témoin est $\mathcal H=\ell^2$, $H=\operatorname{diag}(\Gamma)$, et $Jf=(\xi_i\hat f(\Gamma_i))_i$. La preuve Lean utilise aussi $\widehat{f'}(\gamma)=i\gamma\,\hat f(\gamma)$. Elle donne $J(f')=(\xi_i\,i\Gamma_i\,\hat f(\Gamma_i))_i=i\,HJf$ : le témoin vérifie l'entrelacement. Le sens « triplet $\Rightarrow$ RH » ne demande que $W(f)=\|Jf\|^2\ge0$.
+
+\textbf{E2 (spectre).} \emph{Statut : DÉMONTRÉ (sur papier, en utilisant RH).}
+
+Soit $(\mathcal H,H,J)$ un triplet qui se comprime sur les pinceaux, avec $J$ cyclique. Le spectre de $H$ est l'adhérence de l'ensemble des ordonnées $\gamma$, des deux signes. Ses valeurs propres sont les ordonnées $\gamma$, et le poids de $\gamma$ (c'est-à-dire $\xi^2$ sur le vecteur cyclique) est sa multiplicité $m_\gamma$.
+
+\emph{Preuve.} Par RH [Alp], $B(f,g)=\int\hat f\,\overline{\hat g}\,d\nu$, avec $\nu=\sum_\gamma m_\gamma\delta_\gamma$.
+\begin{itemize}
+\item \textbf{Un unitaire.} L'application $V:\hat f\mapsto Jf$ est isométrique de $\{\hat f\}\subset L^2(\nu)$ dans $\mathcal H$. Les $\hat f$ sont denses dans $L^2(\nu)$, et $J$ est cyclique, donc $V$ se prolonge en un unitaire de $L^2(\nu)$ sur $\mathcal H$.
+\item \textbf{$H$ devient une multiplication.} Pour $f$ de classe $C^2$ à support compact, l'entrelacement donne $V^{-1}HV\hat f=V^{-1}\big({-i}J(f')\big)=-i\,\widehat{f'}=\gamma\hat f$.
+\item \textbf{Ces $\hat f$ forment un cœur.} Ils sont denses pour la norme du graphe de l'opérateur $M_\gamma$ de multiplication par $\gamma$. En effet, si $g\in L^2((1+\gamma^2)\nu)$ leur est orthogonale, la mesure $\bar g\,(1+\gamma^2)\,\nu$ a une transformée de Fourier nulle sur $C_c^\infty$, donc elle est nulle. Cette mesure n'est pas finie, mais elle est \textbf{tempérée} : par Cauchy–Schwarz et le comptage $N(T)=O(T\log T)$, sa masse sur $[-T,T]$ est au plus $\|g\|_{L^2((1+\gamma^2)\nu)}\big((1+T^2)\sum_{|\gamma|\le T}m_\gamma\big)^{1/2}=O\big((T^3\log T)^{1/2}\big)$, à croissance polynomiale.
+\item \textbf{Conclusion.} Un opérateur auto-adjoint n'a pas de prolongement auto-adjoint propre, donc $V^{-1}HV=M_\gamma$. Le spectre de $M_\gamma$ sur $L^2(\nu)$ est l'adhérence des atomes $\gamma$ ; ses valeurs propres sont ces atomes, et le poids de $\gamma$ est $\nu(\{\gamma\})=m_\gamma$.
+\end{itemize}
+
+\textbf{E3 (unicité, à équivalence unitaire près).} \emph{Statut : DÉMONTRÉ (sur papier, en utilisant RH).}
+
+Deux triplets qui se compriment sur les mêmes pinceaux, avec $J$ cyclique, sont unitairement équivalents.
+
+\emph{Preuve.} Par la preuve de E2, il existe des unitaires $V$ et $V'$ de $L^2(\nu)$ sur $\mathcal H$ et sur $\mathcal H'$, avec $V\hat f=Jf$, $V'\hat f=J'f$, $V^{-1}HV=M_\gamma$ et $V'^{-1}H'V'=M_\gamma$. Alors $U:=V'V^{-1}$ est unitaire, $UJ=J'$ et $UH=V'M_\gamma V^{-1}=H'U$.
+
+\textbf{Portée du mot « unique ».} Il est employé ici seulement au sens précis de E3 : deux opérateurs qui se compriment sur les mêmes pinceaux sont unitairement équivalents.
+
+\textbf{Ce que réalisent E1–E3.} Par RH [Alp], E1–E3 réalisent la complétion hilbertienne de la forme de Weil, de type GNS : $\mathcal H$ est le complété des fonctions test pour $B$, et $H$ y est la dérivation au facteur $-i$ près ($HJf=-i\,J(f')$, par définition, § 5.2). L'apport concret de ce texte est ailleurs : la construction finie par les seuls premiers et sa convergence (§ 2–3, Théorème d'Anulios), et la rigidité des poids (§ 5.4–5.5).
+
+\textbf{Ce qui reste dans Lean.} La formalisation Lean de E2 et E3 est en cours. Elle comprend l'identification des points $\Gamma$ avec les ordonnées de $\zeta$. Tant que cette identification n'est pas formalisée, les énoncés E2 et E3 ne sont démontrés que sur papier, et le lien entre $\Gamma$ et les ordonnées est une partie explicite de l'argument.
+
+\subsection*{5.3 L'opérateur d'Anulios : existence, spectre et unicité}
+
+\textbf{L'opérateur d'Anulios : existence, spectre et unicité.} Cet énoncé consiste en E1, E2 et E3 ci-dessus :
+
+\begin{itemize}
+\item \textbf{E1} (existence) : une compression existe si et seulement si RH est vraie ;
+\item \textbf{E2} (spectre) : le spectre est l'ensemble des ordonnées $\gamma$, avec les multiplicités $m_\gamma$ comme poids ;
+\item \textbf{E3} (unicité à équivalence unitaire près).
+\end{itemize}
+
+\emph{Statut : DÉMONTRÉ. Le noyau de E1 est certifié formellement en Lean 4 ; le passage au triplet est au papier ; E2 et E3 sont démontrées sur papier.}
+
+\subsection*{5.4 La Conjecture d'Anulios, et une proposition pour le cas sommable}
+
+\textbf{Convention.} Dans cette section, nous écrivons $\hat\varphi(\gamma)=\int\varphi(u)e^{i\gamma u}\,du$ et $\tilde\varphi(u)=\overline{\varphi(-u)}$, de sorte que $\widehat{\varphi*\tilde\varphi}=|\hat\varphi|^2$. Ce signe est l'opposé de celui de D2. L'ensemble des ordonnées est symétrique par $\gamma\mapsto-\gamma$, donc le choix ne change pas les énoncés ci-dessous.
+
+\textbf{Type positif.} Une distribution $T\in\mathcal D'(\mathbb R)$ est de \textbf{type positif} si $\langle T,\varphi*\tilde\varphi\rangle\ge0$ pour toute $\varphi\in C_c^\infty(\mathbb R)$ à valeurs complexes. C'est la condition de positivité du critère de Weil.
+
+\textbf{Les distributions $D_c$.} Soient $P$ et $A$ ceux de D1, de sorte que $c_0=\psi(\tfrac14)-\ln\pi$. Pour une famille de poids réels $c=(c_n)_{n\ge2}$, posons
+
+$$D_c:=P+A-\sum_{n\ge2}c_n\big(\delta_{\ln n}+\delta_{-\ln n}\big),\qquad c^\ast_n:=\frac{\Lambda(n)}{\sqrt n}.$$
+
+Alors $D_{c^\ast}=D_\zeta$.
+
+\textbf{Faits utilisés.} Tous sont classiques ou connus.
+
+\begin{itemize}
+\item \textbf{(F1)} RH, résultat connu [Alp].
+\item \textbf{(F2)} La formule explicite de Weil. Pour $\varphi\in C_c^\infty$, $\langle D_\zeta,\varphi\rangle=\sum_\gamma m_\gamma\,\hat\varphi(\gamma)$, la somme portant sur toutes les ordonnées réelles $\gamma$ (des deux signes), avec multiplicités, et convergeant absolument.
+\item \textbf{(F3)} Comptage. $N(T)=O(T\log T)$ (Riemann–von Mangoldt [Tit]). D'où l'ensemble $Z$ des ordonnées est localement fini, et $\nu:=\sum_\gamma m_\gamma\,\delta_\gamma$ est une mesure positive \textbf{tempérée}.
+\item \textbf{(F4)} Le théorème de représentation de Riesz pour les fonctionnelles linéaires positives sur $C_c(\mathbb R)$.
+\end{itemize}
+
+\textbf{Conjecture (Conjecture d'Anulios, forme forte).} Supposons $|c_n|\le C\,n^A$ pour certaines constantes $C,A$, et supposons que $D_c$ soit de type positif. Alors $c=c^\ast$, c'est-à-dire $c_n=\Lambda(n)/\sqrt n$ pour tout $n$.
+
+\emph{Statut : CONJECTURE. Nous l'énonçons sous cette forme parce qu'elle est la question précise de rigidité.}
+
+\textbf{Lecture (interprétation, non une affirmation).} Seuls les nombres premiers peuvent porter l'opérateur.
+
+\textbf{Proposition (cas sommable).} Posons $d_n:=c^\ast_n-c_n$. Si $\sum_{n\ge2}|d_n|<\infty$ et si $D_c$ est de type positif, alors $d_n=0$ pour tout $n$, c'est-à-dire $c=c^\ast$.
+
+\emph{Statut : DÉMONTRÉ (sur papier). La preuve utilise RH, résultat connu.}
+
+\subsection*{5.5 Preuve de la proposition}
+
+\textbf{Étape 1 : $D_c$ comme transformée d'une mesure signée.}
+
+\begin{itemize}
+\item Posons $E:=\sum_n d_n(\delta_{\ln n}+\delta_{-\ln n})$. C'est une mesure finie, de variation totale $2\sum|d_n|$. On a $D_c=D_\zeta+E$, puisque $D_c-D_\zeta=\sum_n(c^\ast_n-c_n)(\delta_{\ln n}+\delta_{-\ln n})$.
+\item Pour $\varphi$ dans la classe de Schwartz $\mathcal S$, la formule d'inversion $\varphi(u)=\frac1{2\pi}\int\hat\varphi(\gamma)e^{-i\gamma u}\,d\gamma$, jointe au théorème de Fubini (licite, puisque $\sum|d_n|\int|\hat\varphi|<\infty$), donne
+\end{itemize}
+
+$$\langle E,\varphi\rangle=\sum_n d_n\big(\varphi(\ln n)+\varphi(-\ln n)\big)=\frac1{2\pi}\int\hat\varphi(\gamma)\,g(\gamma)\,d\gamma,\qquad g(\gamma):=2\sum_{n\ge2}d_n\cos(\gamma\ln n).$$
+
+\begin{itemize}
+\item La série converge \textbf{uniformément}. D'où $g$ est continue, bornée par $2\sum|d_n|$, et presque périodique au sens de Bohr, comme limite uniforme de polynômes trigonométriques.
+\item Posons $\sigma:=\nu+\frac{g}{2\pi}\,d\gamma$. C'est une mesure signée, localement finie et tempérée, par (F3) et parce que $g$ est bornée.
+\item Par (F2), $\langle D_c,\varphi\rangle=\int\hat\varphi\,d\sigma$ pour $\varphi\in C_c^\infty$. $D_c$ se prolonge continûment à $\mathcal S$ (sur $C_c^\infty$, $D_\zeta$ coïncide avec la transformée de Fourier de la mesure tempérée $\nu$, et $E$ est finie). Par densité de $C_c^\infty$ dans $\mathcal S$, l'égalité vaut sur $\mathcal S$.
+\end{itemize}
+
+\textbf{Étape 2 : le type positif implique $\sigma\ge0$.}
+
+\begin{itemize}
+\item L'application $\varphi\mapsto\varphi*\tilde\varphi$ est continue de $\mathcal S$ dans $\mathcal S$. Par densité, $\langle D_c,\varphi*\tilde\varphi\rangle\ge0$ pour toute $\varphi\in\mathcal S$. D'où $\int|\chi|^2\,d\sigma\ge0$ pour tout $\chi=\hat\varphi\in\mathcal S$, puisque la transformée de Fourier est une bijection de $\mathcal S$.
+\item Soit $\psi\in C_c^\infty$ avec $\psi\ge0$. Prenons $\theta\in C_c^\infty$ égale à $1$ sur $\operatorname{supp}\psi$, et $\varepsilon>0$. Alors $\chi_\varepsilon:=(\psi+\varepsilon)^{1/2}\theta$ est dans $C_c^\infty$, car $\psi+\varepsilon>0$ est lisse, et $|\chi_\varepsilon|^2=\psi+\varepsilon\theta^2$.
+\item D'où $\int\psi\,d\sigma\ge-\varepsilon\int\theta^2\,d|\sigma|$. Faisant $\varepsilon\to0$, on obtient $\int\psi\,d\sigma\ge0$.
+\item Par densité de $C_c^\infty$ dans $C_c$ (la positivité est préservée par régularisation) et par (F4), \textbf{$\sigma$ est une mesure positive.}
+\end{itemize}
+
+\textbf{Étape 3 : $g\ge0$ partout.}
+
+\begin{itemize}
+\item Soit $I$ un intervalle ouvert qui ne rencontre pas $Z$. Sur $I$, $\nu=0$ et $\sigma|_I=\frac{g}{2\pi}\,d\gamma\ge0$. Donc $\int_I\psi\,g\ge0$ pour toute $\psi\ge0$ de $C_c(I)$, et, $g$ étant continue, $g\ge0$ sur $I$.
+\item $Z$ est \textbf{localement fini} ((F3) : $N(T)<\infty$ pour tout $T$), donc fermé et d'intérieur vide. Son complémentaire est un ouvert dense, réunion de tels intervalles.
+\item Ainsi $g\ge0$ sur un ensemble dense, et donc \textbf{partout}, par continuité.
+\end{itemize}
+
+\textbf{Étape 4 : une fonction presque périodique qui est $\ge0$ et de moyenne nulle s'annule (Bohr).}
+
+Soit $h:=g$. On a $h\ge0$, $h$ est presque périodique, et de moyenne
+
+$$M(h)=\lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}h=0.$$
+
+\begin{itemize}
+\item La moyenne est nulle, car chaque $\cos(\gamma\ln n)$ est de moyenne nulle (puisque $\ln n\ne0$), et parce que la convergence uniforme permet d'intervertir la limite et la somme.
+\item \textbf{Supposons $h$ non identiquement nulle.} Il existe alors $\gamma_0$ et $\eta>0$ avec $h(\gamma_0)=\eta$. Par continuité, $h\ge\eta/2$ sur $[\gamma_0-\delta,\gamma_0+\delta]$ pour un $\delta>0$.
+\item Par presque-périodicité, l'ensemble des $\tau$ tels que $\sup_\gamma|h(\gamma+\tau)-h(\gamma)|\le\eta/4$ est relativement dense : il existe $L>0$ tel que tout intervalle de longueur $L$ en contienne un.
+\item Pour chacun de ces $\tau$, $h\ge\eta/4$ sur $[\gamma_0+\tau-\delta,\gamma_0+\tau+\delta]$. On peut choisir dans $[-T,T]$ au moins $\lfloor 2T/(L+2\delta)\rfloor-2$ de ces intervalles, deux à deux disjoints, en prenant un $\tau$ par fenêtre de longueur $L+2\delta$.
+\item Comme $h\ge0$,
+\end{itemize}
+
+$$\frac1{2T}\int_{-T}^{T}h\ \ge\ \frac{\eta}{4}\cdot2\delta\cdot\frac{\lfloor 2T/(L+2\delta)\rfloor-2}{2T}\ \longrightarrow\ \frac{\eta\,\delta}{2(L+2\delta)}>0,$$
+
+ce qui contredit $M(h)=0$.
+\begin{itemize}
+\item \textbf{Donc $h\equiv0$, c'est-à-dire $g\equiv0$.}
+\end{itemize}
+
+\textbf{Étape 5 : unicité des coefficients de Bohr.}
+
+\begin{itemize}
+\item Pour $m\ge2$, posons $a(\ln m):=\lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}g(\gamma)\,e^{-i\gamma\ln m}\,d\gamma$.
+\item Par convergence uniforme et $\lim_{T}\frac1{2T}\int_{-T}^{T}e^{i\gamma\lambda}\,d\gamma=\mathbf 1_{\lambda=0}$, on obtient $a(\ln m)=\sum_n d_n\big(\mathbf 1_{\ln n=\ln m}+\mathbf 1_{-\ln n=\ln m}\big)=d_m$, car les fréquences $\pm\ln n$ ($n\ge2$) sont deux à deux distinctes et non nulles.
+\item Comme $g\equiv0$, $a(\ln m)=0$, donc $d_m=0$ pour tout $m\ge2$. $\blacksquare$
+\end{itemize}
+
+\textbf{Remarques.}
+
+\begin{itemize}
+\item \textbf{Où RH est utilisée.} RH n'intervient qu'à l'étape 1, pour rendre $\nu$ supportée sur $\mathbb R$ et positive. RH est un résultat connu [Alp].
+\item \textbf{Ce que la preuve ne couvre pas.} Si $\sum|d_n|=\infty$ (la forme forte), $g$ n'est plus une fonction continue presque périodique : tout au plus c'est une distribution, et l'étape 3 échoue. Voir § 6, Front 1.
+\item \textbf{Un sous-produit.} Dans la forme forte, la positivité impose déjà à $E=D_\zeta-D_c$ d'être \textbf{tempérée} (Bochner–Schwartz : toute distribution de type positif est tempérée).
+\end{itemize}
+
+\section*{6. La route vers Anulios : où nous en sommes}
+
+Le programme est vivant, et certains de ses chiffres bougent encore. RH est un résultat connu [Alp]. L'opérateur d'Anulios est la route depuis le début : les pinceaux en sont les compressions finies (§ 5.2). Les deux fronts ci-dessous sont les \textbf{voies vers lui qui n'emploient que les nombres premiers} : la rigidité des poids (Front 1) et la positivité par le flot de chaleur (Front 2).
+
+\subsection*{Front 1 : rigidité (la Conjecture d'Anulios)}
+
+\begin{itemize}
+\item \textbf{Ce qui reste.} La forme forte : si $|c_n|\le Cn^A$ et $D_c$ est de type positif, alors $c_n=\Lambda(n)/\sqrt n$ pour tout $n$. \emph{Statut : CONJECTURE.}
+\item \textbf{Ce qui est établi.} La proposition du § 5.5 : la conclusion vaut dès que $\sum_n|c_n-\Lambda(n)/\sqrt n|<\infty$. Il n'y a pas de valeur numérique ici : c'est une preuve.
+\item \textbf{La difficulté précise.} Sans sommabilité, la différence $g=2\sum d_n\cos(\gamma\ln n)$ n'est plus une fonction continue presque périodique, mais une distribution. La positivité de $\nu+\frac{g}{2\pi}$ ne force plus $g\ge0$, car $g$ peut porter des masses sur l'ensemble $Z$ des ordonnées, que les atomes de $\nu$ compensent. L'argument de moyenne de l'étape 4 ne contrôle plus cette partie, portée par $Z$.
+\item \textbf{Méthode en cours.} Une version de l'étape 4 pour les distributions presque périodiques de type Schwartz telles que $g/2\pi\ge-\nu$ (soit $g\ge-2\pi\nu$). \emph{Statut : en cours.}
+\end{itemize}
+
+\subsection*{Front 2 : positivité à partir des seuls nombres premiers, par le flot de chaleur}
+
+\begin{itemize}
+\item \textbf{L'énoncé.} RH est vraie si et seulement si $U_S\ge0$ sur $]0,\infty[\times\mathbb R$ (Théorème 4.4, démontré). Une bande aussi mince qu'on veut suffit : pour tout $\beta_1>0$, RH équivaut à $U_S\ge0$ sur $]0,\beta_1]\times\mathbb R$ (\url{proofs/heat_criterion_both_directions.md}). Une minoration démontrée de $U_S$ sur un demi-plan $\beta\ge\beta_0$ s'étend à tout $\beta\ge\beta_0$ par le semi-groupe de la chaleur.
+\item \textbf{Ce qui est établi sans RH, pour $S=\{2,3\}$.} Les valeurs ci-dessous sont assistées par ordinateur (démontrées par arithmétique d'intervalles) :
+\begin{itemize}
+\item pour $\beta\ge16{,}92$ : $\sqrt\pi\,U\ge0{,}2604$ pour tout $\Omega$ (Théorème 4.5 ; recoupé par un second certificat indépendant, qui garde les phases : $\ge0{,}2968$) ;
+\item pour $\beta\ge8$ : $\sqrt\pi\,U_{\{2,3\}}(8,\Omega)\ge0{,}01685$ pour tout $\Omega$ (arithmétique d'intervalles avec phases exactes ; \emph{démontré, assisté par ordinateur}) ;
+\item pour $\beta\ge4$ : $\sqrt\pi\,U_{\{2,3\}}(4,\Omega)\ge2{,}51\cdot10^{-5}$ pour tout $\Omega$ (arithmétique d'intervalles, phases exactes ; la queue $\Omega\ge26$ passe par les phases, sur le tore des $(\Omega\ln2,\Omega\ln3)$, avec une marge de 0,2898, là où la majoration $|\cos|\le1$ échoue ).
+\item pour $\beta\ge2$ : $\sqrt\pi\,U_{\{2,3\}}(2,\Omega)\ge2{,}4805\cdot10^{-10}$ pour tout $\Omega$ (arithmétique d'intervalles ; la queue $|\Omega|\ge37$ par les phases, marge $0{,}0126$).
+\end{itemize}
+\item \textbf{Ce qui reste.} La bande $0<\beta<2$.
+\item \textbf{Méthode} : la majoration qui \textbf{garde les phases} de la somme sur les puissances de premiers $n$ étrangères à $Q_S=\prod_{p\in S}p$, sur le tore des $(\Omega\ln2,\Omega\ln3)$ ; elle est \textbf{employée} depuis $\beta=4$. L'étape $\beta=2$ est faite ; \textbf{en cours} : sous $\beta\approx1{,}5$, avec des boîtes plus fines.
+\item \textbf{La difficulté.} Le minimum, atteint en $\Omega=0$, s'effondre quand $\beta$ diminue. Les valeurs suivantes sont \textbf{mesurées} (numériquement, non démontrées). Le côté premiers et le côté zéros s'accordent.
+\end{itemize}
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+$\beta$ & 16,92 & 8 & 4 & 2 & 1 \\
+\midrule
+$\sqrt\pi\,U$ (mesuré) & 0,3183 & 0,01695 & $4{,}66\cdot10^{-5}$ & $2{,}49\cdot10^{-10}$ & $5{,}0\cdot10^{-21}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+Un certificat demande que la \textbf{largeur absolue} des encadrements reste sous ce minimum. C'est faisable par arithmétique d'intervalles en haute précision, mais le coût croît quand $\beta\downarrow0$.
+
+Ce minimum suit $\beta^{-1/2}e^{-\gamma_1^2/(4\beta)}$ : la pente de $\ln(\sqrt\beta\,\sqrt\pi\,U)$ en fonction de $1/\beta$ vaut $-49{,}9476$ sur $1\le\beta\le4$, soit $-\gamma_1^2/4=-49{,}9476$ à $10^{-4}$ près (MESURÉ). Atteindre $\beta\to0$ demande donc un argument analytique, en plus des intervalles.
+
+\section*{7. Positionnement}
+
+Connes et Consani ont étudié la positivité de Weil, y compris la place archimédienne et la formule des traces [CC1], et les réalisations spectrales des zéros de $\zeta$ [CC2]. Connes et Moscovici ont étudié l'opérateur d'onde allongé (prolate) et les zéros de $\zeta$ [CM].
+
+Les pinceaux présents partagent avec ces travaux deux traits : l'usage de la forme explicite de Weil sur des fonctions supportées dans une fenêtre finie, et le rôle de la taille de la fenêtre. Ils en diffèrent sur trois points concrets :
+
+\begin{itemize}
+\item les opérateurs ici sont des pinceaux de Gram finis de fonctions chapeaux et de leurs dérivées (fonctions en escalier), construits à partir des nombres premiers ;
+\item leurs fréquences majorent les ordonnées, et sont monotones par raffinement et par agrandissement ;
+\item la partie finie est certifiée formellement en Lean 4.
+\end{itemize}
+
+L'angle suivi ici tient en quatre points. La discrétisation par chapeaux dyadiques ramène la question à des pinceaux de Toeplitz finis, dont la convergence vers les ordonnées est démontrée (Théorème 3.2). L'obstruction à fenêtre fixe (Théorème 3.4) montre que la fenêtre doit grandir : le raffinement seul n'atteint pas les ordonnées. La rigidité des poids premiers (§ 5.4–5.5) pose la question des poids qui peuvent porter la positivité, et la résout dans le cas sommable ; la partie finie et la convergence sont certifiées formellement en Lean 4, sous des hypothèses nommées (§ 2.3, § 8).
+
+\section*{8. Reproductibilité}
+
+\textbf{Lean.}
+
+\begin{itemize}
+\item Lean \texttt{v4.33.0}, avec Mathlib fixé à un commit donné, indiqué dans le manifeste lake du répertoire \url{lean/}.
+\item Chaque déclaration certifiée affiche ses axiomes. Toutes n'utilisent que \texttt{propext}, \texttt{Classical.choice} et \texttt{Quot.sound}. Les modules certifiés ne contiennent aucun \texttt{sorry}.
+\item Les énoncés, leurs noms Lean et leur texte Lean exact sont listés dans \texttt{CLAIMS.md} et \texttt{claims.json}.
+\item Une seule commande, \texttt{verify.py}, reconstruit le projet et les vérifie. Elle affiche les axiomes et les empreintes, et indique si toutes les affirmations sont vérifiées.
+\item Les théorèmes qui utilisent RH prennent comme hypothèse explicite \texttt{hRH : RiemannHypothesis}, l'énoncé de Mathlib, la preuve publique de RH étant citée en [Alp].
+\end{itemize}
+
+\textbf{Énoncés encore en cours.} L'identification de $\Gamma$ avec les ordonnées (voir § 5.2) n'est pas encore formalisée. Le fichier \texttt{CLAIMS.md} indique son statut comme en cours.
+
+\textbf{Numérique.} Les scripts du dossier \url{numerics/} reproduisent les valeurs numériques citées dans l'article : les certificats d'intervalles des Théorèmes 4.2 et 4.5, et les valeurs mesurées du § 6. Les certificats d'intervalles utilisent l'arithmétique d'intervalles avec arrondi vers l'extérieur. Chaque certificat est accompagné de sa sortie prédite et de sa sortie enregistrée.
+
+\textbf{Table 1. Fréquences du pinceau, calculées à partir des seuls nombres premiers.} Base des chapeaux dyadiques ; forme de Weil faite du pôle, du terme archimédien et des atomes $\Lambda(n)/\sqrt n$ ; aucun zéro de $\zeta$ n'y entre. Entrées : $\omega_k(h,a)$, avec $\omega_k-\gamma_{\lceil k/2\rceil}$ entre parenthèses ($\gamma_1=14{,}1347\ldots$, $\gamma_2=21{,}0220\ldots$, $\gamma_3=25{,}0109\ldots$, employés seulement pour cette comparaison). Chaîne emboîtée $(1,1/16)\to(1,1/32)\to(2,1/32)\to(2,1/64)$. Calcul à 60 et à 110 chiffres (identiques sur les chiffres imprimés). \emph{Statut : calculé (MESURÉ) ; non certifié (ni arithmétique d'intervalles, ni Lean).} Les valeurs sont dans \url{numerics/table1_omega.csv}.
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+$(a,h)$ & $\omega_1$ & $\omega_2$ & $\omega_3$ & $\omega_4$ & $\omega_5$ & $\omega_6$ \\
+\midrule
+$(1,1/16)$ & 14,85662 (+0,722) & 14,89131 (+0,757) & 23,35433 (+2,332) & 23,43880 (+2,417) & 29,00208 (+3,991) & 29,17750 (+4,167) \\
+$(1,1/32)$ & 14,37735 (+0,243) & 14,37821 (+0,243) & 21,77980 (+0,758) & 21,80852 (+0,786) & 26,34623 (+1,335) & 26,38399 (+1,373) \\
+$(2,1/32)$ & 14,24512 (+0,110) & 14,24848 (+0,114) & 21,40212 (+0,380) & 21,40291 (+0,381) & 25,55822 (+0,547) & 25,57334 (+0,562) \\
+$(2,1/64)$ & 14,16433 (+0,030) & 14,16470 (+0,030) & 21,13201 (+0,110) & 21,13463 (+0,113) & 25,18699 (+0,176) & 25,18880 (+0,178) \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/figure_feuille_fr.png}
+\caption{Les fréquences du pinceau, calculées à partir des seuls nombres premiers, descendent sur les ordonnées $\gamma_1,\gamma_2,\gamma_3$ le long de la chaîne emboîtée de la Table~1.}
+\end{figure}
+
+\medskip\noindent\rule{\linewidth}{0.4pt}\medskip
+
+\section*{Références}
+
+\begin{itemize}
+\item \textbf{[Alp]} L. Alpöge [à vérifier : prénom], démonstration de l'hypothèse de Riemann, avec une formalisation Lean 4, 20 novembre 2026 [à vérifier : titre exact et support] ; formalisation : dépôt \url{leanprover-community/riemann-hypothesis} sur GitHub.
+\item \textbf{[LFRO]} Lean FRO et Mathlib Initiative, déclaration conjointe sur la vérification Lean de l'hypothèse de Riemann, blog de la communauté Lean (\url{leanprover-community.github.io/blog/posts/riemann-hypothesis/}), 21 novembre 2026 [à vérifier : titre exact].
+\item \textbf{[OAI]} OpenAI, preuve formelle en Lean de l'hypothèse de Riemann étendue (ERH) pour les fonctions zêta de Dedekind, décembre 2026 [à vérifier : titre, date exacte, adresse du dépôt].
+\item \textbf{[Rub]} M. Rubinstein, recompilation et vérification de la preuve formelle ERH d'OpenAI, page \url{mrubinst.github.io/openai-erh-lean-check/}, mise à jour le 12 décembre 2026.
+\item \textbf{[Suth]} A. Sutherland, vérification indépendante de la preuve formelle ERH d'OpenAI, page \url{math.mit.edu/~drew/erh/}, mise à jour le 14 décembre 2026.
+\item \textbf{[Tit]} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2ᵉ éd., revue par D. R. Heath-Brown, Clarendon Press, Oxford, 1986. Th. 9.4 : formule de Riemann–von Mangoldt ; Th. 14.13 : $S(T)=O(\log T/\log\log T)$ sous RH [à vérifier : numéros des théorèmes].
+\item \textbf{[Lit]} J. E. Littlewood, « On the zeros of the Riemann zeta-function », \emph{Proc. Cambridge Philos. Soc.} 22 (1924), 295–318 [à vérifier : pages].
+\item \textbf{[Beu]} A. Beurling, « Balayage of Fourier–Stieltjes transforms » et « Interpolation for an interval in $\mathbb R^1$ », dans \emph{The Collected Works of Arne Beurling}, vol. 2, \emph{Harmonic Analysis}, éd. L. Carleson, P. Malliavin, J. Neuberger et J. Wermer, Birkhäuser, Boston, 1989, 341–365 [à vérifier : pages].
+\item \textbf{[Lan]} H. J. Landau, « Necessary density conditions for sampling and interpolation of certain entire functions », \emph{Acta Math.} 117 (1967), 37–52.
+\item \textbf{[DH]} H. Davenport et H. Heilbronn, « On the zeros of certain Dirichlet series », \emph{J. London Math. Soc.} 11 (1936), 181–185 et 307–312 [à vérifier : pages].
+\item \textbf{[CC1]} A. Connes et C. Consani, « Weil positivity and trace formula, the archimedean place », \emph{Selecta Math. (N.S.)} 27 (2021), article n° 77 [à vérifier : numéro d'article].
+\item \textbf{[CC2]} A. Connes et C. Consani, « Spectral triples and ζ-cycles », \emph{Enseign. Math.} 69 (2023), 93–148 [à vérifier : c'est l'article que je crois visé par « réalisations spectrales des zéros » ; volume et pages].
+\item \textbf{[CM]} A. Connes et H. Moscovici, « The UV prolate spectrum matches the zeros of zeta », \emph{Proc. Natl. Acad. Sci. USA} 119 (2022), n° 22, e2123174119 [à vérifier : numéro].
+\end{itemize}
+
+\end{document}

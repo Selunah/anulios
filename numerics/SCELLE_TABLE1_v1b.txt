@@ -1,0 +1,4 @@
+# scelle 2026-12-21 21:05:11 avant execution (v1b ; la v1 a plante sur mp.zero, AttributeError, avant tout calcul ; prediction inchangee)
+687f0bc313cb1ddca09c95dd420182d800c86e750113362ed1ac560d7f2d4566 *PREDICTION_TABLE1_v1.md
+d9db67183976ae5a2c74cba60d76577a66c4655958bbae5d6534e73cb5f8746c *table1_pinceau.py
+50dafedc8dfa194772cae1866307a8852aac7a2e638c22b0ca1a2eb13f428f4f *table1_pinceau_v1_plante.py

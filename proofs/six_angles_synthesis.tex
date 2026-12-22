@@ -1,0 +1,286 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs}
+\usepackage{_etat_rh_20261122}
+\usepackage{_certification}
+\newcommand{\marque}[1]{\textbf{[#1]}}
+\newcommand{\fic}[1]{{\small\ttfamily\def\_{\textunderscore\allowbreak}#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+
+\begin{center}
+{\large\bfseries SYNTHÈSE v3 KHS --- dissection en 6 angles de l'équation de Loi de Trois sans pôle}\\[3pt]
+Auteur : Selunah, 21 décembre 2026 --- version v1
+\end{center}
+
+\par{\small \etatRH}
+
+\par{\small \textbf{Version 5 de la transcription}, références de preuves renvoyées en marque [S12] (l. 150 et 174) ; requalification à la ligne 168 ; rien d'autre ; la version v4 de la transcription reste intacte ; le fond du corps n'est pas modifié.}
+
+\par\vspace{2pt}
+\noindent\fcolorbox{khsgris!60}{khsgris!4}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\small\textbf{Vérification (21/12/2026)}\par\vspace{3pt}
+\textbf{Verdict :}
+\begin{itemize}\itemsep0pt
+\item \textbf{A} (équation maîtresse globale sans pôle) : \fic{{[S1]}} § 1, A1-3 : « DÉMONTRÉ sans RH ; calcul CONFORME » ; \fic{{[S2]}} § 2, S-a : « DÉMONTRÉ sans RH, identique à l'angle 1 l. 43 ». Signe de $\mathrm{Arch}_S(0)$ (la relecture adverse § 1, A1-4) : « CONFORME » pour $h_0 = 1/6$ ; « FAUX » en général.
+\item \textbf{B.1} (angle 2, forme KHS à $\Phi_0$ fixé) : la relecture adverse § 1, A2-5 : « Forme corrigée, DÉMONTRÉE dans les deux sens » ; A2-6 : « Même statut que A2-5 » ; l'auteur, § 2, S-b : « forme corrigée démontrée dans les deux sens par la relecture adverse (A2-5) ».
+\item \textbf{Forme de l'original} ($\Phi_0$ lié à $h_0$) : la relecture adverse § 1, A2-5 : « $\Longrightarrow$ DÉMONTRÉ sous RH ; $\Longleftarrow$ manque (CANDIDAT sous cette forme) » ; l'auteur, § 2, S-b : « réciproque CANDIDAT sous la forme de l'original » ; en-tête, [RP-3] : « La forme de l'original reste CANDIDAT. »
+\item \textbf{B.2} (angle 3, Herglotz–Carathéodory) : la relecture adverse § 1, A3-6 : « DÉMONTRÉ sous RH ; réciproque DÉMONTRÉE ; 24/24 CONFORME » ; A3-7 : « DÉMONTRÉ (Carathéodory–Toeplitz et A3-6) ».
+\item \textbf{B.3} (angle 5, RH $\Longleftrightarrow$ (CM) $\Longleftrightarrow$ (H$\infty$)) : l'auteur, § 2, 5b : « DÉMONTRÉ dans les deux sens, pour la famille de TOUS les $\tau > 0$. À $\tau$ fixé : sens $\Longleftarrow$ ouvert. « Toute jauge » : LECTURE » ; 5c : « DÉMONTRÉ dans les deux sens » ; l'auteur, § 4 : « sont DÉMONTRÉS dans les deux sens : ce sont des reformulations exactes, donc des CANDIDATS, jamais des fermetures ».
+\item \textbf{Propriété (J)} : l'auteur, § 2, S-c : « Statut incohérent. La propriété (J) est VRAIE, comme conséquence de RH (résultat externe connu). » ; « Les états liés convergent vers les $\gamma$ » est FAUX tel quel (la relecture adverse, A2-9 : zéros repliés) ; la relecture adverse § 2, ligne « Conjecture fonctionnelle de Hilbert–Pólya–Jacobi » : « FAUX comme énoncé de type Hilbert–Pólya (A2-9). L'équivalence corrigée A2-5 est DÉMONTRÉE. »
+\item \textbf{C.1} (Sandwich) : la relecture adverse § 1, A2-1 : « DÉMONTRÉ sous RH ; CONFORME 138/138 ».
+\item \textbf{C.2} (Opérateur de Jacobi) : la relecture adverse § 1, A2-9 : « FAUX tel quel ; énoncé corrigé DÉMONTRÉ sous RH ».
+\item \textbf{C.3} (Positivité de $M^{(S)}(\mathcal{P}, h)$) : aucun verdict propre dans les notes citées ; voisin, l'auteur, § 2, 4c : « MESURÉ (3 pas) et DÉMONTRÉ sous RH ».
+\item \textbf{C.4} ($\Omega_{\mathrm{eff}}(\tau)$) : l'auteur, § 2, 5c$'$ : « DÉMONTRÉ sous RH, pour tout $\tau$ ».
+\item \textbf{D.1} (Flux de Green entre octaves) : la relecture adverse § 1, A1-7 : « DÉMONTRÉ sans RH, hypothèses précisées ».
+\item \textbf{D.2} (Découplage fini) : la relecture adverse § 1, A3-3 : « DÉMONTRÉ sans RH ; borne resserrée ».
+\item \textbf{D.3} (Trace) : la relecture adverse § 1, A3-4 : « coquille (facteur $\tfrac12$) ; forme corrigée DÉMONTRÉE sans RH ».
+\item \textbf{D.4} (Sous le seuil diophantien) : l'auteur, § 2, 4a : « DÉMONTRÉ sans RH » ; 4b : « DÉMONTRÉ sans RH, dans le régime $2h \le \Delta_{\min}$ et $h \le h^*(\mathcal{P}, S)$ » ; 4b$'$ : « $G(0) = \Theta(h_0)$ » : « FAUX dans la forme, juste dans l'esprit » ; 4a$'$ : « FAUX ».
+\item \textbf{D.5} (Chaleur) : l'auteur, § 2, 5a : « DÉMONTRÉ sans RH, de façon élémentaire » ; 5a$'$ : « CONFORME ».
+\item \textbf{Phrases « obstacles éliminés », « cinq théorèmes exacts », « 100\,\% de la positivité »} : l'auteur, § 2 : « LECTURE » ; la relecture adverse § 1, A1-5 : « LECTURE (et FAUX comme énoncé général) » ; l'auteur, § 2, S-d, S-e, S-f : « LECTURE », « LECTURE, car cela dépend de h ».
+\item \textbf{Tamis des 4 mondes} (§ 1, ligne 6) : l'auteur, § 2, ligne 6 : « MESURÉ » ; « prédiction 1.3, prédiction 2.3, prédiction 3.3, prédiction 45.3 : tous False ».
+\item \textbf{Audit} : l'auteur, § 2, ligne « Au » : « CONFORME ».
+\item \textbf{Prédictions (§ 3)} : la relecture adverse § 1 et § 3 ; relecture adverse § 5 : « prédiction 1.1 False » ; « prédiction 1.2 True » ; « prédiction 1.3 False » ; « prédiction 2.1 False » ; « prédiction 2.2 True » ; « prédiction 2.3 False », puis « prédiction 2.3 (v2 la relecture adverse) = True » (la relecture adverse § 1, A2-11) ; « prédiction 3.1 True » ; « prédiction 3.2 = False » et « prédiction 3.3 = False » (la relecture adverse § 3) ; « prédiction 45.1 True », v2 « True » ; « prédiction 45.2 False », v2 « True » ; « prédiction 45.3 False », v2 « False ».
+\end{itemize}
+\textbf{Vérificateurs :} relecture adverse (angles 1 à 3) ; l'auteur (angles 4 à 6, synthèse, audit) ; recoupement de l'auteur, tel que cité au § 5 bis.\par
+\textbf{Note source :} la note de travail, § 1 (lignes A1-1 à A3-10), § 2, § 3, § 4, § 5 ; la note de travail, en-tête ([RP-1] à [RP-4]), § 2 (lignes 4a à Au), § 4, § 5, § 5 bis.\par
+\textbf{Réserves :} (1) Forme de l'original : « Avec $\Phi_0$ lié à $h_0$, il reste à exclure une compensation dans les classes de repliement » (relecture adverse § 1, A2-5) ; « les réciproques sont ouvertes sous la forme de l'original » (l'auteur, § 2, S-b). (2) Angle 3 : « Avec l'évaluateur actuel, le critère scellé « $\lambda_{\min} > 0$ » ne peut pas être tranché. » (relecture adverse § 3). (3) Angle 5 : « À $\tau$ fixé : sens $\Longleftarrow$ ouvert. » (l'auteur, § 2, 5b). \textbf{Conflit non tranché dans cette pièce.} Pour « RH $\Longleftrightarrow$ (CM) » : l'auteur, tel que cité au § 5 bis, « esquisse dans les deux sens (Laplace et Stieltjes) » ; relecture adverse § 5 bis, « preuve complète, § 3.c ». (4) Sous le seuil : « Au-delà de $\Delta_2$, une compensation n'est pas exclue par écrit ; c'est sans objet pour la positivité. » (l'auteur, § 2, 4b) ; « Fermé sous cette forme pour $\mathcal{P}$ infini ; reste ouvert : le régime collectif ; lien : critère de Weil » (l'auteur, § 2, 4d). (5) Audit : « Limites : le scellé ne couvre ni les sorties ni les rapports, la chronologie repose sur les dates de fichier, et rien n'est ancré OTS. » (l'auteur, § 2, Au).
+\end{minipage}}
+\par\vspace{6pt}
+
+\textbf{En une phrase.} La synthèse pose l'équation globale sans pôle, \marque{DÉMONTRÉ sans RH}, et des équivalences avec RH \marque{DÉMONTRÉES dans les deux sens}, sauf le sens $\Longleftarrow$ de l'angle 5 à $\tau$ fixé, qui est ouvert \marque{OUVERT}, et la forme de l'original, dont le sens $\Longleftarrow$ est \marque{CANDIDAT} ; rien n'est posé : tout reste au dossier de travail.
+
+\bandeauCertification{0}{0}{15}
+
+\section*{Changements déclarés par rapport à la synthèse d'origine}
+
+\textbf{Changements déclarés par rapport à} \fic{{[S3]}} Relecture adverse de l'auteur, \fic{{[S4]}}, CONFORME.
+\begin{itemize}
+\item \textbf{RS-1 (correction factuelle).} La copie corrigée scellée de la prédiction 45.2 utilise \textbf{200 000} premiers ; 300 000 est le chiffre du contrôle indépendant de l'auteur (§ 1, angle 5, et § 3).
+\item \textbf{RS-2.} Le découplage fini est précisé pour $m = 2$ et $h_0 = 1/6$ (§ 2.D).
+\item \textbf{RS-3.} « $\zeta^2$ (roue double) » remplace « $\zeta$ » à l'angle 6, avec la réserve sur l'angle 3. Au § 2.E, $\ln(931/930)$ est identifié comme le second écart $\Delta_2$ (l'auteur).
+\item \textbf{RS-4.} « $\mathrm{Arch}_S(0) > 0$ au-dessous » devient « $\mathrm{Arch}_S(0) > 0$ aux petits pas (asymptotique et mesures) » (§ 1, angle 1).
+\item \textbf{RS-5.} Une ligne sur l'audit est ajoutée (§ 1), ainsi que la forme RP-1 du seuil diophantien (§ 2.D).
+\item Rien d'autre ne change.
+\end{itemize}
+
+\textbf{Auteur :} Selunah, 21/12/2026.
+
+\textbf{Original :} \fic{{[S6]}}. Il n'est pas touché. Les verdicts bruts de l'original y sont reportés tels quels au § 3.
+
+\textbf{Pièces v2 :}
+
+\begin{center}\small
+\begin{tabular}{@{}p{14mm}p{62mm}p{38mm}p{48mm}@{}}
+\toprule
+\textbf{Angles} & \textbf{Pièce} & \textbf{Rapport} & \textbf{Relecture adverse} \\
+\midrule
+1, 2, 3 & \fic{{[S7]}}, \fic{{[S8]}}, \fic{{[S9]}} & \fic{{[S1]}} & par l'auteur : \fic{{[S10]}} \\
+4, 5, 6 & \fic{{[S11]}}, preuves dans \fic{{[S12]}} & \fic{{[S13]}} & par la relecture adverse : \fic{{[S14]}} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Statut :} posable après accord. \textbf{Rien n'est posé} : tout reste au dossier de travail.
+
+\textbf{Nom.} Le mot « conjecture » n'est employé ici pour aucun énoncé. La « Conjecture fonctionnelle de Hilbert–Pólya–Jacobi » de l'original est retirée (§ 2.B). Le rattachement éventuel d'un énoncé à la conjecture d'Anulios (Anulios-STRUCTURE, Anulios-POSITIVITÉ) est laissé à une décision ultérieure.
+
+\begin{enumerate}
+\item Les statuts sont refaits énoncé par énoncé : DÉMONTRÉ sans RH, DÉMONTRÉ sous RH, CONFORME, MESURÉ, CANDIDAT, LECTURE ou FAUX.
+\item \textbf{Retirés comme faux :}
+\begin{itemize}
+\item le signe universel de $\mathrm{Arch}_S(0)$ et « 100\,\% de la positivité » ;
+\item l'« opérateur de Hilbert–Pólya » $H = \arccos(J)/h_0$ ;
+\item « $\Sigma V = \infty \Longrightarrow$ spectre discret » ;
+\item la valeur de $\Delta_{\min}$ ;
+\item trois diagnostics de l'original, ceux de la prédiction 2.3, prédiction 3.2 et prédiction 3.3.
+\end{itemize}
+\item \textbf{Équivalences avec RH :}
+\begin{itemize}
+\item celles de Jacobi et de Szegő sont remplacées par une forme démontrée \marque{DÉMONTRÉ} dans les deux sens ;
+\item celles de Herglotz–Carathéodory (angle 3) et de complète monotonie (angle 5) sont démontrées \marque{DÉMONTRÉ} dans les deux sens.
+\end{itemize}
+\item \textbf{Bornes et formules corrigées :}
+\begin{itemize}
+\item la borne du découplage fini est resserrée, de $Q_S^2 e^{2mh_0}$ à $Q_S e^{mh_0}$ ;
+\item la formule de trace perd son facteur $\tfrac12$ ;
+\item $G(0)$ est d'ordre $h \ln(1/h)$, et non $\Theta(h)$.
+\end{itemize}
+\item Les phrases « obstacles éliminés », « le plus précis jamais obtenu » et « cinq théorèmes exacts » sont classées \marque{LECTURE}.
+\end{enumerate}
+
+\par\noindent\rule{\linewidth}{0.4pt}\par
+
+\section*{1. Les six angles en un tableau}
+
+\begin{center}\small
+\begin{tabular}{@{}p{8mm}p{28mm}p{47mm}p{33mm}p{51mm}@{}}
+\toprule
+\textbf{Angle} & \textbf{Objet} & \textbf{Démontré} & \textbf{Mesuré (relancé, mêmes chiffres)} & \textbf{Corrigé} \\
+\midrule
+\textbf{1} & Équation globale sans pôle sur $\mathbb{R}$, effondrement des tours, flux de Green & \textbf{Sans RH :} l'équation pour tout $x$ ; chaque tour $\{p^k\}$ se replie en $(2/p)\delta_0 - p^{-1/2}(\delta_{\pm\ln p})$ ; noyau de Green $K_p > 0$ (sous $\sum p^{-k/2}|G_k| < \infty$, La Vallée Poussin) & Identité à 56--61 chiffres ; roue évolutive 80/80 ; pelage à $2{,}3\cdot10^{-32}$ & \textbf{$\mathrm{Arch}_S(0) < 0$ dépend du pas :} le signe s'inverse en $h_0^* \in [0{,}1539 ; 0{,}1658]$, un seul changement sur $[0{,}12 ; 0{,}20]$, et $\mathrm{Arch}_S(0) > 0$ aux petits pas (asymptotique et mesures) ; recoupé par l'auteur \\
+\textbf{2} & Toeplitz de Szegő, potentiel $V_S$, opérateur de Jacobi $J$ & \textbf{Sous RH :} sandwich $c_- T^{\varnothing} \preceq T^S \preceq c_+ T^{\varnothing}$. \textbf{Deux sens :} à $\Phi_0$ fixé, RH $\Longleftrightarrow$ $G_S$ bornée sur $\mathbb{R}^+$ $\Longleftrightarrow$ $G_S$ de type positif $\Longleftrightarrow$ $\forall N$, $V_S^{(h/N)} < \infty$ $\Longleftrightarrow$ $\forall N$, $a_n^{(h/N)} > 0$ et $\|J^{(h/N)}\| \le 1$ & Loewner 138/138 ; $S_S(45) = 7{,}07$ à $7{,}67$ ; $\gamma_1$ à $7{,}4\cdot10^{-6}$ et $\gamma_2$ à $2{,}1\cdot10^{-5}$ & $H = \arccos(J)/h_0$ a pour valeurs propres les \textbf{ordonnées repliées} (23 états sur 32) : ce n'est pas un opérateur de Hilbert–Pólya. $\Sigma V = \infty \Longrightarrow$ discret : FAUX. prédiction 2.3 : vraie cause = atomes $\le 22\,000$, d'où le verdict v2 = True \\
+\textbf{3} & Laplace $H_S(q)$, découplage en $q = \tfrac12$, Herglotz–Carathéodory & \textbf{Sans RH :} extinction $l = 0$ ; découplage fini pour $|S| \ge 2$ avec \textbf{$n < Q_S e^{mh_0}$} ; $H_S(\tfrac12) = \sum_\rho m_\rho M_S(\rho - \tfrac12)/(1 - \rho)$. \textbf{Deux sens :} RH $\Longleftrightarrow$ $H_S$ de Herglotz sur $\mathrm{Re}\,q > 0$ $\Longleftrightarrow$ $C_K \succ 0$ $\forall K$ & 24/24 points de Herglotz ; détection des mondes 3 et 4 (110 $\times$, 113 $\times$), identique pour $r_c = 0{,}08$, $0{,}2$ et $0{,}3$ & $\lambda_{\min}(C) < 0$ vient de l'\textbf{erreur systématique des évaluateurs} ($\approx 10^{-8}$ et $3\cdot10^{-7}$, mesurée contre 1 000 zéros), et non du bruit de Cauchy. Sous RH, le vrai $\lambda_{\min}(C_{12})$ est dans $[0 ; 5{,}6\cdot10^{-9}]$ \\
+\textbf{4} & Interférence diophantienne & \textbf{Sans RH :} $\Delta_{\min} > 0$, avec $\Delta_{\min} \ge \ln(1 + 1/(2 q_{\max} Q_S))$ ; positivité définie pour $2h \le \Delta_{\min}$ et $h \le h^*$. \textbf{Sous RH :} positivité au-dessus du seuil (Bochner) & $\lambda_{\min} > 0$ aux trois pas collectifs & \textbf{$\Delta_{\min} = \ln(1111/1110) = 9{,}005\cdot10^{-4}$}, et non $\ln(931/930)$. Trois codes indépendants concordent : celui de l'auteur, le recoupement de l'auteur et celui de la relecture adverse. $G(0) \asymp h \ln(1/h)$ \\
+\textbf{5} & Flux de chaleur, Bernstein–Hankel & \textbf{Sans RH :} l'équation de la chaleur, et le pôle est tué par $\mathcal{L}_S$, non par l'équation. \textbf{Deux sens :} RH $\Longleftrightarrow$ (CM) $\tau \mapsto G_{S,\tau}(0)$ complètement monotone $\Longleftrightarrow$ (H$\infty$) Hankel définies positives pour tout $\tau$ & Prony : $\gamma_1$ à $2{,}0\cdot10^{-20}$ et $\gamma_2$ à $1{,}5\cdot10^{-8}$ & La précision vient de l'erreur de modèle de Prony, retrouvée sur le seul côté spectral ; l'annulation n'est pas éliminée (8,7 à 19,8 chiffres). prédiction 45.2 v2 = True une fois les premiers relevés à $200\,000$ (copie corrigée scellée) ; $300\,000$ dans le contrôle indépendant \\
+\textbf{6} & Tamis des 4 mondes & --- & $\zeta^2$ (roue double) et $\chi_5$ passent, aux erreurs d'évaluateur près pour l'angle 3 (prédiction 3.3 c1 = False). $L_{0,28}$ est rejeté partout. DH est rejeté par l'angle 2 ($V(19) = +\infty$) et par l'angle 3 (Laguerre), \textbf{mais pas} par le test thermique de l'angle 5 ($\lambda_{\min} = +1{,}39$) & Verdicts bruts : 4 démentis sur 4. Verdicts v2 : prédiction 2.3 = True, les autres restent False \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Audit.} \fic{{[S15]}} a été relancé sur une copie aux dates préservées. Résultat : 31 scellés sur 31, chronologie 4/4, 0 auteur vivant, sortie identique octet pour octet : CONFORME (l'auteur). Limites : les scellés ne couvrent ni les sorties ni les rapports, et rien n'est ancré OTS.
+
+\par\noindent\rule{\linewidth}{0.4pt}\par
+
+\section*{2. Énoncés posables}
+
+\subsection*{A. Équation maîtresse globale sans pôle --- \marque{DÉMONTRÉ sans RH}}
+
+Soit $S$ fini et $\Phi_0 = \varphi_0 * \tilde{\varphi}_0$, paire, à support compact ou à décroissance gaussienne. On pose $\Phi_S = \mathcal{L}_S \Phi_0$, $F_{S\setminus\{p\}} = \mathcal{L}_{S\setminus\{p\}} \Phi_0$, et $G_S(x) = \langle D_\zeta, \tau_x \Phi_S\rangle$. Alors, pour tout $x \in \mathbb{R}$ :
+\[
+G_S(x) = \mathrm{Arch}_S(x) + \sum_{p\in S} (\ln p)\,\Bigl[(2/p)\,F_{S\setminus\{p\}}(x) - p^{-1/2}\bigl(F_{S\setminus\{p\}}(x - \ln p) + F_{S\setminus\{p\}}(x + \ln p)\bigr)\Bigr] - \sum_{(n,Q_S)=1} \Lambda(n)\, n^{-1/2}\bigl(\Phi_S(\ln n - x) + \Phi_S(-\ln n - x)\bigr).
+\]
+\textbf{Sources :} la note de l'angle 1, v2, § 1 ; \fic{{[S12]}} § 1. Deux preuves indépendantes ; le contrôle sans repli concorde à $10^{-51}$.
+\nonCertifie{DÉMONTRÉ sans RH}
+
+\subsection*{B. Équivalences avec RH --- \marque{DÉMONTRÉES dans les deux sens}}
+
+\textbf{Règle anti-biais.} Ce sont des \textbf{reformulations exactes, donc des \marque{CANDIDATS}} pour une preuve par le côté premiers. Ce ne sont jamais des fermetures.
+
+\begin{enumerate}
+\item \textbf{Angle 2.} À $\Phi_0 = h\,M_4(\cdot/h)$ fixé et $S$ fini, les énoncés suivants sont équivalents (la note de l'angle 2, v2, §§ 2-3) :
+\begin{itemize}
+\item \textbf{RH} ;
+\item $G_S$ est bornée sur $\mathbb{R}^+$ ;
+\item $G_S$ est de type positif sur $\mathbb{R}$ ;
+\item pour tout $N \ge 1$, $V_S^{(h/N)}(r) < \infty$ pour tout $r$ ;
+\item pour tout $N \ge 1$, $a_n^{(h/N)} > 0$ pour tout $n$ et $\|J^{(h/N)}\| \le 1$.
+\end{itemize}
+\nonCertifie{DÉMONTRÉES dans les deux sens}
+
+\textbf{Forme de l'original.} Il y prend $\Phi_0$ lié au pas $h_0$. Le sens $\Longrightarrow$ est démontré \marque{DÉMONTRÉ} [requalifié : DÉMONTRÉ sous RH (la relecture adverse, A2-5)]. Le sens $\Longleftarrow$ est \marque{CANDIDAT} : il reste à exclure une compensation dans les classes de repliement $(2\pi i/h_0)\mathbb{Z}$.
+\nonCertifie{DÉMONTRÉ ; CANDIDAT}
+
+\item \textbf{Angle 3.} RH $\Longleftrightarrow$ $H_S$ est de Herglotz sur $\mathrm{Re}\,q > 0$ $\Longleftrightarrow$ $C_K \succ 0$ pour tout $K$ (la note de l'angle 3, v2, § 3).
+\nonCertifie{DÉMONTRÉES dans les deux sens}
+
+\item \textbf{Angle 5.} RH $\Longleftrightarrow$ (CM) $\Longleftrightarrow$ (H$\infty$) (\fic{{[S12]}} § 3.b-c). À $\tau$ fixé, le sens $\Longleftarrow$ est ouvert \marque{OUVERT}.
+\nonCertifie{DÉMONTRÉES dans les deux sens ; OUVERT}
+\end{enumerate}
+
+\textbf{Les trois « formes du verrou » de la note d'origine} (§ 4 de l'original) :
+\begin{itemize}
+\item \textbf{Forme Jacobi}, dans sa version corrigée B.1, et \textbf{forme thermique} (B.3). Chacune est équivalente à RH, donc elles sont équivalentes entre elles.
+\item \textbf{Forme « diophantienne collective ».} Ce n'est pas un énoncé : \marque{LECTURE}. Sa version précise, $M^{(S)}(\mathcal{P}, h) \succeq 0$ pour tout $\mathcal{P}$ et tout $h$, découle de RH ; sa réciproque est ouverte \marque{OUVERT}.
+\end{itemize}
+
+\textbf{La « Conjecture fonctionnelle de Hilbert–Pólya–Jacobi » est retirée.}
+\begin{itemize}
+\item La propriété (J) est VRAIE, comme conséquence de RH (résultat externe connu).
+\item L'équivalence est démontrée \marque{DÉMONTRÉ} sous la forme B.1.
+\item « Les états liés convergent vers les $\gamma_k$ » est FAUX tel quel (§ C).
+\end{itemize}
+\nonCertifie{résultat externe connu ; DÉMONTRÉ sous la forme B.1}
+
+\subsection*{C. Conséquences de RH --- \marque{DÉMONTRÉ sous RH}}
+
+\begin{itemize}
+\item \textbf{Sandwich.} $c_-(S)\, T^{(\varnothing)} \preceq T^{(S)} \preceq c_+(S)\, T^{(\varnothing)}$, et $c_- \le e_R^{(S)}/e_R^{(\varnothing)} \le c_+$ (la note de l'angle 2, v2, § 1).
+\nonCertifie{DÉMONTRÉ sous RH}
+\item \textbf{Opérateur de Jacobi.} $J$ est borné, avec $\|J\| \le 1$. Les valeurs propres de $H = \arccos(J)/h_0$ sont les ordonnées repliées dans $[0, \pi/h_0]$, et son spectre est $[0, \pi/h_0]$ tout entier (la note de l'angle 2, v2, § 5). Les ordonnées $\gamma < \pi/h_0$ sont des valeurs propres de $H$.
+\nonCertifie{DÉMONTRÉ sous RH}
+\item \textbf{Positivité de $M^{(S)}(\mathcal{P}, h)$} pour tout $h$ (Bochner).
+\nonCertifie{DÉMONTRÉ sous RH}
+\item \textbf{$\Omega_{\mathrm{eff}}(\tau)$} décroît strictement, et converge vers $\gamma_1$ en $O(e^{-242{,}14\,\tau})$.
+\nonCertifie{DÉMONTRÉ sous RH}
+\end{itemize}
+
+\subsection*{D. Autres énoncés sans RH}
+
+\begin{itemize}
+\item \textbf{Flux de Green entre octaves.} Hypothèses : $p^{-n/2} g_n \to 0$ et $\sum p^{-k/2}|G_k| < \infty$ (la note de l'angle 1, v2, § 2). [requalifié : DÉMONTRÉ sans RH (la relecture adverse, 21/12)]
+\nonCertifie{DÉMONTRÉ sans RH}
+\item \textbf{Découplage fini en $q = \tfrac12$ pour $|S| \ge 2$.} $H_S(\tfrac12)$ ne dépend que des $n < Q_S e^{mh_0}$. Pour $m = 2$ et $h_0 = 1/6$ ($Q_S e^{mh_0} = 8{,}37$ et $41{,}9$) : $n \in \{5, 7\}$ pour $\{2,3\}$, premiers de 7 à 41 pour $\{2,3,5\}$. À $h_0 = 1/8$, 41 serait exclu. Pour $|S| = 1$, un terme $\mathcal{L}\Phi_0(\tfrac12)(1 - 1/p)\ln p$ s'ajoute (la note de l'angle 3, v2, § 2). [requalifié : DÉMONTRÉ sans RH (la relecture adverse, 21/12)]
+\nonCertifie{DÉMONTRÉ sans RH}
+\item \textbf{Trace.} $H_S(\tfrac12) = \sum_\rho m_\rho M_S(\rho - \tfrac12)/(1 - \rho)$. Sous RH, cela vaut $\sum_{\gamma>0} 4\,M_S(i\gamma)/(1 + 4\gamma^2)$. [requalifié : DÉMONTRÉ sans RH (la relecture adverse, 21/12)]
+\nonCertifie{DÉMONTRÉ sans RH}
+\item \textbf{Sous le seuil diophantien.} $\Delta_{\min} \ge \ln(1 + 1/(2\,q_{\max} Q_S))$. Les termes premiers hors diagonale sont nuls si $2h \le \Delta_{\min}$, et non tous nuls si $\Delta_{\min} < 2h < \Delta_2$. Pour $2h \le \Delta_{\min}$ et $h \le h^*$, $M^{(S)}$ est à diagonale dominante. Enfin $G(0) = (2/3)\prod(1 + 1/p)\, h \ln(1/h)(1 + o(1))$ ; cet ordre est recoupé par deux voies. [requalifié : DÉMONTRÉ sans RH dans le régime $2h \le \Delta_{\min}$ et $h \le h^*$ (l'auteur, 21/12)]
+\nonCertifie{DÉMONTRÉ sans RH dans le régime $2h \le \Delta_{\min}$ et $h \le h^*$}
+\item \textbf{Chaleur.} $(\partial_\tau - \partial_x^2)\, G_{S,\tau} = 0$. [requalifié : DÉMONTRÉ sans RH, de façon élémentaire (l'auteur, 21/12)]
+\nonCertifie{DÉMONTRÉ sans RH, de façon élémentaire}
+\end{itemize}
+
+\subsection*{E. Ce qui est classé \marque{LECTURE} ou FAUX}
+
+\begin{center}\small
+\begin{tabular}{@{}p{100mm}p{60mm}@{}}
+\toprule
+\textbf{Phrase ou énoncé de l'original} & \textbf{Statut} \\
+\midrule
+« Les premiers créent 100\,\% de la positivité » & \marque{LECTURE} ; FAUX hors de $h_0 > h_0^*(S)$ \\
+« Véritable opérateur auto-adjoint de Hilbert–Pólya » & FAUX (spectre replié) \\
+« $\Sigma V = \infty \Longleftrightarrow$ spectre purement discret » & $\Longleftarrow$ \marque{DÉMONTRÉ} ; $\Longrightarrow$ FAUX (mesure de Lebesgue sur un arc) \\
+$\Delta_{\min} = \ln(931/930)$ & FAUX ; la vraie valeur est $\ln(1111/1110)$, et $\ln(931/930)$ est le second écart $\Delta_2$ (l'auteur, \fic{{[S16]}}) \\
+« Faute de phase » (prédiction 2.3) ; « bruit de Cauchy » (prédiction 3.2, prédiction 3.3) & FAUX (calculs cités) \\
+« $\tfrac12 \sum_\rho \ldots$ » (trace) ; « premiers $\le Q_S^2 e^{2mh_0}$ » & coquille ; borne non optimale \\
+« Obstacles éliminés », « le plus précis jamais obtenu », « cinq théorèmes exacts », « sans aucun zéro en entrée », « sans jamais pénétrer dans la bande critique » & \marque{LECTURE} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{3. Les 12 prédictions scellées : verdicts bruts de l'original et verdicts v2 KHS}
+
+\begin{center}\small
+\begin{tabular}{@{}p{18mm}p{22mm}p{16mm}p{105mm}@{}}
+\toprule
+\textbf{Prédiction} & \textbf{Brut de l'original (tel quel)} & \textbf{v2 KHS} & \textbf{Motif} \\
+\midrule
+prédiction 1.1 & False & --- & Seuil $10^{-62}$ non atteint en précision ; l'identité est \marque{DÉMONTRÉE} \\
+prédiction 1.2 & True & --- & CONFORME \\
+prédiction 1.3 & False & --- & CONFORME (angle 6) \\
+prédiction 2.1 & False & --- & Le seuil $S(45) > 15$ n'avait pas de fondement ; les chiffres sont CONFORMES \\
+prédiction 2.2 & True & --- & CONFORME ; lecture corrigée (zéros repliés) \\
+prédiction 2.3 & False & \textbf{True} & Atomes portés à $50\,000$ ; prédictions D1 à D5 scellées (la relecture adverse) \\
+prédiction 3.1 & True & --- & CONFORME ; borne resserrée \\
+prédiction 3.2 & False & False & La relance v2 ($r_c = 0{,}3$) confirme ; le critère « $\lambda_{\min} > 0$ » ne peut être tranché avec l'évaluateur actuel \\
+prédiction 3.3 & False & False & Idem pour c1 ; c2 est CONFORME \\
+prédiction 45.1 & True & True & $\Delta_{\min}$ corrigé (l'auteur) \\
+prédiction 45.2 & False & \textbf{True} & Premiers relevés à $200\,000$ dans la copie corrigée, prédiction scellée ; $300\,000$ dans le contrôle indépendant (l'auteur) \\
+prédiction 45.3 & False & False & DH n'est pas rejeté par le test thermique \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{4. Ce qui reste ouvert}
+
+Chaque point s'écrit « reste ouvert ; lien ».
+
+\begin{enumerate}
+\item \textbf{Preuve directe, depuis le côté premiers, de l'un des énoncés équivalents à RH} : (CM) pour $g(\tau) = G_{S,\tau}(0)$, (J), le type positif de $G_S$, ou le caractère Herglotz de $H_S$.
+\begin{itemize}
+\item Ce sont des \marque{CANDIDATS}.
+\item Lien : critère de Weil, problème des moments.
+\end{itemize}
+\item \textbf{Forme de l'original ($\Phi_0$ lié à $h_0$).} Il faut exclure la compensation dans les classes de repliement. Lien : B.1.
+\item \textbf{Régime diophantien collectif.} Positivité de $M^{(S)}$ quand $2h > \Delta_{\min}$, sans RH. Lien : 4c (Bochner).
+\item \textbf{Évaluateurs de $H$ de l'angle 3.} Il faut localiser l'erreur systématique, d'environ $10^{-8}$, avant toute relance de la prédiction 3.2 avec le critère bien posé « $\lambda_{\min} \ge -\|\Delta C\|$ ».
+\item \textbf{Signe de $\mathrm{Raideur}_S(0)$} pour toute roue et tout pas. Lien : quasi-collisions $\sum \pm \ln q$ (angle 4).
+\item \textbf{Convergence des nœuds de Gauss de $J_M$} vers chaque atome. C'est à citer, avec sa source, avant la pose.
+\end{enumerate}
+
+\section*{Références}
+
+Aucune référence bibliographique dans la source.
+
+\section*{Provenance}
+
+{\small Sources : [S1] rapport de l'auteur, v2 (1) ; [S2] rapport de l'auteur, v2 (2) ; [S3] note de synthèse, v2 ; [S4] relecture adverse, v1 (synthèse) ; [S5] note de synthèse partielle, v2 ; [S6] note de synthèse, potentiel ; [S7] note de l'angle 1, v2 ; [S8] note de l'angle 2, v2 ; [S9] note de l'angle 3, v2 ; [S10] relecture adverse, v1 ; [S11] note de l'angle 4 et 5, v2 ; [S12] note de preuves des angles 4 et 5 (v1) ; [S13] rapport de l'auteur, version précédente ; [S14] relecture adverse, v1 (2) ; [S15] script de contrôle, non publié ; [S16] sortie de calcul, non publiée.}
+
+\end{document}

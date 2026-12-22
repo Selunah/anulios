@@ -1,0 +1,237 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs}
+\usepackage{_etat_rh_20261122}
+\usepackage{_certification}
+\newcommand{\marque}[1]{\textbf{[#1]}}
+\newcommand{\fic}[1]{{\small\ttfamily\def\_{\textunderscore\allowbreak}#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\sloppy
+
+\begin{center}
+{\large\bfseries Descente de la frontière $\beta_0$ par les phases}\\[3pt]
+Source : notes de travail, non publiées
+\end{center}
+
+\par{\small \etatRH}
+
+\noindent\fbox{\begin{minipage}{0.96\linewidth}\small
+\textbf{VÉRIFICATION}\\
+Verdict, palier 1 : « CONFORME, avec une réserve de rédaction (R1) et deux remarques mineures (R2, R3). Aucune ne retourne le résultat. » (relecture, ligne 15)\\
+Verdict, palier 2 : « CONFORME. Aucune réserve bloquante. Le défaut (a), déclaré par l'auteur de la note, est réel et vaut en fait $3{,}6\cdot 10^{-25}$. » (relecture, ligne 14)\\
+Vérificateur : la relecture adverse (paliers 1 et 2).\\
+Conclusion, palier 1 (ligne 59) : « $U_{2,3}(\beta, \Omega) > 0$ pour tout $\Omega \in \mathbb{R}$ et tout $\beta \ge 8$, sans RH : \marque{DÉMONTRÉ} par intervalles, CONFORME. »\\
+Conclusion, palier 2 (ligne 63) : « $U_{2,3}(\beta, \Omega) > 0$ pour tout $\Omega \in \mathbb{R}$ et tout $\beta \ge 4$, sans RH : \marque{DÉMONTRÉ} par intervalles. CONFORME. »\\
+Réserve R1 (palier 1), titre et dernière phrase recopiés : « R1 --- la constante $M$ de la règle des trapèzes est posée, pas démontrée. » ; « Le résultat ne peut pas en être retourné. »\\
+Remarque R2 (palier 1), recopiée en entier : « R2 --- passer lb et le milieu $m$ en arithmétique d'intervalles. L'effet est d'environ 1e-19, mais c'est nécessaire pour un certificat « tout iv ». »\\
+Remarque R3 (palier 1), titre et dernière phrase recopiés : « R3 --- écrire les deux majorants de la troncature. » ; « Leurs termes valent $e^{-162}$. »\\
+R4 : le statut « CERTIFIÉ » des paliers (hors Lean) est rendu « VÉRIFIÉ » ; les autres emplois de « certifi… » hors Lean sont rendus par « vérifi… ».\\
+\end{minipage}}
+
+\bandeauCertification{0}{0}{17}
+
+\textbf{Objet.} On veut montrer, sans RH, que $U_{2,3}(\beta, \Omega) > 0$ pour tout $\Omega \in \mathbb{R}$, en descendant au-dessous de $\beta = 16{,}92$. Cette valeur est la frontière vérifiée par la vérification (le rapport de l'option A).
+
+\section*{1. Étape 1 --- la vraie frontière (\marque{MESURÉ} ; prédiction scellée, rescellée en v1b après un plantage d'import ; E1 à E4 validées)}
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$\beta$ & $\min_\Omega \sqrt{\pi}\,U(\beta, \cdot)$ (en $\Omega = 0$) & queue triangulaire ($R = 22$) \\
+\midrule
+$16{,}92$ & $0{,}31832$ & $+0{,}297$ \\
+$12$ & $0{,}11126$ & $+0{,}669$ \\
+$10$ & $0{,}052893$ & $+0{,}624$ \\
+$8$ & $0{,}016948$ & $+0{,}414$ \\
+$6$ & $2{,}4413\text{e-}3$ & $-0{,}029$ \\
+$4$ & $4{,}6559\text{e-}5$ & $-0{,}924$ \\
+$3$ & $8{,}3715\text{e-}7$ & $-1{,}776$ \\
+$2$ & $2{,}4861\text{e-}10$ & $-3{,}362$ \\
+$1{,}5$ & $6{,}9609\text{e-}14$ & $-4{,}844$ \\
+$1$ & $5{,}0125\text{e-}21$ & $-7{,}659$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Lecture des mesures :}
+\begin{itemize}\itemsep0pt
+\item Le minimum est toujours en $\Omega = 0$, au milieu du plus grand trou sans zéro, $]-\gamma_1, \gamma_1[$.
+\item Il vaut $\sqrt{\pi}\,\beta^{-1/2}\,g(1/(4\beta))$, où $g$ est la fonction de l'angle 5 (identité exacte, RO-4).
+\item Il décroît comme $e^{-\gamma_1^2/(4\beta)}$.
+\item Côté premiers (phases exactes) et côté zéros concordent : écart relatif $\le 5\text{e-}37$ pour $\beta \ge 2$, et $8\text{e-}24$ pour $\beta = 1$.
+\item Sous RH, $U > 0$ pour tout $\beta > 0$ : la vraie frontière est $0$.
+\item La frontière vérifiable sans RH est une question de \textbf{méthode} : précision et contrôle des phases.
+\end{itemize}
+
+\nonCertifie{MESURÉ}
+
+\section*{2. Méthode qui garde les phases}
+
+\textbf{(a) Bande $\Omega \in [0, R_0]$ : phases exactes.} On écrit $\sqrt{\pi}\,U = \mathrm{Arch} + \mathrm{Raideur} - \mathrm{Coprem}$.
+\begin{itemize}\itemsep0pt
+\item \textbf{Arch} est calculée sous la forme de Plancherel, $(4\pi\beta)^{-1/2}\int a(r)\,W(r)\,e^{-(\Omega-r)^2/(4\beta)}\,dr$.
+  \begin{itemize}\itemsep0pt
+  \item On applique la \textbf{règle des trapèzes} au pas $h = 0{,}05$. L'intégrande est analytique dans $|\operatorname{Im} r| < \tfrac12$. L'erreur est $\le 2M/(e^{2\pi\cdot 0{,}4/h} - 1) \le 3\text{e-}18$, avec $M \le 1\text{e}4$ borné via Binet : $|\psi(z)| \le |\ln z| + \tfrac{1}{2|z|} + \tfrac{1}{12(\operatorname{Re} z)^2}$.
+  \item $a(r)$ est calculée par la série de $\operatorname{Re}\psi$, avec un reste encadré (trapèze et point milieu, $f$ convexe).
+  \item La troncature $|r| > R_T$ est bornée analytiquement.
+  \end{itemize}
+\item \textbf{Raideur} est explicite. \textbf{Coprem} est la somme exacte sur les $n \le N$, plus une queue analytique.
+\item L'encadrement sur $J$ se fait par \textbf{Taylor en $\Omega$} (ordre 2 au palier 1, ordre 3 ensuite), avec la dernière dérivée encadrée sur $J$.
+\end{itemize}
+
+\textbf{(b) Queue $\Omega \ge R_0$.}
+\begin{itemize}\itemsep0pt
+\item \textbf{Palier 1 :} majoration triangulaire de la vérification ($|\cos| \le 1$).
+\item \textbf{Paliers suivants --- variante B, qui garde les phases :}
+  \begin{itemize}\itemsep0pt
+  \item \textbf{Arch.} Pour $\Omega \ge R_0$, $\mathrm{Arch} \ge a(R_1)\,P(\theta) - E_A$, avec $P(\theta) = \sum_s w_s e^{-\beta s^2}\cos(\Omega s)$. On utilise que $a$ est croissante en $|r|$, que $W \ge 0$, et que $a_-$ est à support dans $|r| < 6{,}3$.
+  \item \textbf{Coprem.} Pour \textbf{CHAQUE} $\Omega$ : $\mathrm{Coprem}(\Omega) \le \sum_n 2\Lambda(n)\,n^{-1/2}\,|A_n(\theta)|$, avec $A_n(\theta) = \sum_s w_s e^{-\beta(\ln n - s)^2}\,e^{-i(\varepsilon_2\theta_2 + \varepsilon_3\theta_3)}$ et $\theta = (\Omega\ln 2, \Omega\ln 3) \bmod 2\pi$. \textbf{On garde la cohérence des 9 décalages de chaque $n$}, et l'on ne sacrifie que la phase propre $e^{i\Omega\ln n}$.
+  \item \textbf{Tore.} $P$, Raideur et $|A_n|$ ne dépendent que de $\theta$. On minimise $a(R_1)\,P + \mathrm{Raideur} - C$ sur le tore $\mathbb{T}^2$, par boîtes d'intervalles.
+  \item \textbf{Finesse.} Par le théorème de Kronecker, les phases $\Omega\ln q$ ($q \ge 5$) sont asymptotiquement libres par rapport à $\theta$. Cette majoration est donc essentiellement la meilleure possible aux grands $\Omega$, à la croissance de $a$ près.
+  \end{itemize}
+\item \textbf{Exploration non vérifiante} (la sortie brute de l'exploration). Pour rendre la queue positive, il faut :
+  \begin{itemize}\itemsep0pt
+  \item $\beta = 4$ : $R_1 \approx 7$, contre $R_1 \approx 13$ avec la triangulaire ;
+  \item $\beta = 3$ : $R_1 \approx 10$, contre $\approx 30$ ;
+  \item $\beta = 2$ : $R_1 \approx 15$ à $25$, contre $> 200$.
+  \end{itemize}
+\end{itemize}
+
+\textbf{(c) Parité} ($U$ paire) et \textbf{semi-groupe de la chaleur} : la positivité à $\beta_1$ s'étend à tout $\beta \ge \beta_1$.
+
+\section*{3. Paliers}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.09\linewidth}p{0.08\linewidth}p{0.25\linewidth}p{0.24\linewidth}p{0.08\linewidth}p{0.20\linewidth}@{}}
+\toprule
+Palier & $\beta$ & Bande vérifiée (min) & Queue & Scellé & Verdict \\
+\midrule
+1 & \textbf{8} & $[0, 22]$ : $\ge$ \textbf{0,016852} (vraie valeur 0,016948), 88 intervalles & triangulaire : $+0{,}414$ & scellé & \textbf{VÉRIFIÉ} (prédiction 1.1 à prédiction 1.4 validées) \\
+\midrule
+2 & \textbf{4} & $[0, 26]$ : $\ge$ \textbf{2,511e-5} (vraie valeur 4,656e-5), 104 intervalles, Taylor d'ordre 3 & \textbf{B, par les phases sur le tore} : $+0{,}2898$ (1 024 boîtes), alors que la triangulaire donnait $-0{,}92$ & scellé & \textbf{VÉRIFIÉ} (prédiction 2.1, 3 et 4 validées ; prédiction 2.2 démentie sur la valeur, $\ge$ 3e-5 prévu) \\
+\midrule
+3 & \textbf{2} & $[0, 37]$ : $\ge$ \textbf{2,4805e-10} (vraie valeur 2,4861e-10), 519 intervalles en trois plages, Taylor d'ordre 3 & \textbf{B2, par les phases sur le tore} : $+0{,}0126$ (1 054 boîtes), alors que la triangulaire donnait $-3{,}36$ & scellé & \textbf{VÉRIFIÉ} (prédiction 3.1, 2 et 4 validées ; prédiction 3.3 démentie sur la valeur) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\nonCertifie{\texttt{Palier 1} : aucune marque de l'auteur ; verdict VÉRIFIÉ sans marque}
+\nonCertifie{\texttt{prédiction 1.1} : aucune marque de l'auteur ; verdict validée sans marque}
+\nonCertifie{\texttt{prédiction 1.2} : aucune marque de l'auteur ; verdict validée sans marque}
+\nonCertifie{\texttt{prédiction 1.3} : aucune marque de l'auteur ; verdict validée sans marque}
+\nonCertifie{\texttt{prédiction 1.4} : aucune marque de l'auteur ; verdict validée sans marque}
+\nonCertifie{\texttt{Palier 2} : aucune marque de l'auteur ; verdict VÉRIFIÉ sans marque}
+\nonCertifie{\texttt{prédiction 2.1} : aucune marque de l'auteur ; verdict validée sans marque}
+\nonCertifie{\texttt{prédiction 2.2} : aucune marque de l'auteur ; verdict démentie sans marque}
+\nonCertifie{\texttt{prédiction 2.3} : aucune marque de l'auteur ; verdict validée sans marque}
+\nonCertifie{\texttt{prédiction 2.4} : aucune marque de l'auteur ; verdict validée sans marque}
+\nonCertifie{\texttt{Palier 3} : aucune marque de l'auteur ; verdict VÉRIFIÉ sans marque}
+\nonCertifie{\texttt{prédiction 3.1} : aucune marque de l'auteur ; verdict validée sans marque}
+\nonCertifie{\texttt{prédiction 3.2} : aucune marque de l'auteur ; verdict validée sans marque}
+\nonCertifie{\texttt{prédiction 3.3} : aucune marque de l'auteur ; verdict démentie sans marque}
+\nonCertifie{\texttt{prédiction 3.4} : aucune marque de l'auteur ; verdict validée sans marque}
+
+\textbf{Décroissance du minimum (\marque{MESURÉ}).} Le minimum de $\sqrt\pi\,U_{\{2,3\}}(\beta,\cdot)$ est atteint en $\Omega = 0$, au milieu du plus grand intervalle sans zéro, et décroît comme la queue gaussienne du premier zéro vue depuis ce point : la pente de $\ln(\min)$ en $1/\beta$ vaut $-48{,}46$ entre $\beta = 16{,}92$ et $\beta = 1$, et $-49{,}954$ une fois retiré le préfacteur $\beta^{-1/2}$, contre $-\gamma_1^2/4 = -49{,}948$.
+
+\textbf{État.} La descente s'arrête à $\beta = 2$. La bande $0 < \beta < 2$ reste ouverte, et c'est là que tout se joue : la positivité sur une bande $]0,\beta_1]$ aussi mince qu'on veut équivaut déjà à RH (voir \fic{heat\_criterion\_both\_directions.md}).
+
+\textbf{Réserve R1 de la relecture sur le palier 1 : levée} dans la note de travail. Le lemme écrit donne $M_j \le 500 < 10^4$, aux trois paliers.
+
+\textbf{Témoin de l'outil :} $\beta = 16{,}92$, vérifié, avec un minorant de bande de $0{,}31795$, contre $0{,}2604$ dans la vérification de l'option A.
+
+\section*{4. Palier 1, version 2 : levée de la réserve R1, plus R2 et R3}
+
+\textbf{Référence :} la relecture adverse, palier 1 (CONFORME, réserve R1). Le certificat lui-même (le script témoin, la sortie brute du palier 1) est \textbf{inchangé}. Cette note écrit le lemme manquant.
+
+\subsection*{Lemme (R1). Borne $M$ de la règle des trapèzes, pour l'archimédien sous forme de Plancherel}
+
+\textbf{Intégrandes.} Pour $j = 0, 1, 2, 3$, on pose $F_j(r) = (4\pi\beta)^{-1/2}\,a(r)\,W(r)\,\partial_\Omega^j e^{-(\Omega-r)^2/(4\beta)}$. On prend $r = x + iy$, avec $|y| \le d = 0{,}4$.
+
+\textbf{Analyticité.}
+\begin{itemize}\itemsep0pt
+\item $a(r) = \tfrac12\bigl[\psi(\tfrac14 + \tfrac{ir}{2}) + \psi(\tfrac14 - \tfrac{ir}{2})\bigr] - \ln\pi$ a ses pôles en $r = \pm i(\tfrac12 + 2m)$. Elle est donc analytique pour $|\operatorname{Im} r| < \tfrac12$.
+\item $W$ et la gaussienne sont entières.
+\item $F_j \to 0$ uniformément quand $|x| \to \infty$ dans la bande, grâce au facteur gaussien.
+\item Le théorème classique des trapèzes (Trefethen--Weideman, 2014, th. 5.1) donne alors $\bigl|\int F_j - h\sum_k F_j(kh)\bigr| \le \frac{2M_j}{e^{2\pi d/h} - 1}$, avec $M_j := \sup_{|y| \le d}\int|F_j(x + iy)|\,dx$. C'est bien une norme $L^1$ sur les droites, et non un sup.
+\end{itemize}
+
+\textbf{(i)} $|a(x + iy)| \le 49{,}2 + \ln(1 + |x|)$.
+\begin{itemize}\itemsep0pt
+\item On a $z_\pm = \tfrac14 \pm i(x + iy)/2$, donc $\operatorname{Re} z_\pm = \tfrac14 \mp y/2 \in [0{,}05 ; 0{,}45]$.
+\item Binet : $\psi(z) = \ln z - \frac{1}{2z} - \int_0^\infty \varphi(t)\,e^{-zt}\,dt$, avec $0 \le \varphi(t) = \frac{1}{e^t - 1} - \frac1t + \frac12 \le \frac{t}{12}$. Donc $\bigl|\int\bigr| \le \frac{1}{12(\operatorname{Re} z)^2} \le 33{,}34$.
+\item $|\ln z| \le \max(\ln 20, \ln(1 + |x|)) + \pi/2$, et $\frac{1}{2|z|} \le 10$.
+\item D'où $|\psi(z_\pm)| \le 48 + \ln(1 + |x|)$, puis $|a| \le 48 + \ln(1 + |x|) + \ln\pi$.
+\end{itemize}
+
+\textbf{(ii)} $|W(x + iy)| \le \prod_p\bigl(1 + 1/p + 2p^{-1/2}\cosh(d\ln p)\bigr) = 2{,}9689 \times 2{,}6013 = 7{,}723 \le 7{,}73$.
+
+\textbf{(iii) Gaussienne.} $\bigl|e^{-(\Omega - x - iy)^2/(4\beta)}\bigr| \le e^{d^2/(4\beta)}\cdot e^{-(\Omega-x)^2/(4\beta)}$.
+
+\textbf{(iv) Facteurs de dérivée.} Avec $v = |\Omega - x| + d \ge |\Omega - x - iy|$ : $P_0 = 1$ ; $P_1 = v/(2\beta)$ ; $P_2 = v^2/(4\beta^2) + 1/(2\beta)$ ; $P_3 = v^3/(8\beta^3) + 3v/(4\beta^2)$.
+
+\textbf{(v) Assemblage.}
+\begin{itemize}\itemsep0pt
+\item On a $\ln(1 + |x|) \le \ln(1 + |\Omega|) + \ln(1 + |\Omega - x|) \le \ln(1 + \Omega_{\max}) + |u|$, avec $u = \Omega - x$.
+\item On pose $L = 49{,}2 + \ln(1 + \Omega_{\max})$ et l'on prend $u \sim \mathcal{N}(0, 2\beta)$, dont la densité est la gaussienne normalisée. Alors :
+\end{itemize}
+\[ M_j \le e^{d^2/(4\beta)}\cdot 7{,}73\cdot\mathbb{E}\bigl[(L + |u|)\,P_j(|u| + d)\bigr]. \]
+Moments utilisés : $\mathbb{E}|u| = \sigma\sqrt{2/\pi}$, $\mathbb{E}u^2 = \sigma^2$, $\mathbb{E}|u|^3 = 2\sqrt{2/\pi}\,\sigma^3$, $\mathbb{E}u^4 = 3\sigma^4$, avec $\sigma^2 = 2\beta$. Pour les paliers 2 et 3, on prend $\Omega_{\max} = R_0 + 0{,}25$, qui couvre les intervalles $J$.
+
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+Palier & $\beta$ & $\Omega_{\max}$ & $M_0$ & $M_1$ & $M_2$ & $M_3$ \\
+\midrule
+1 & 8 & 22{,}25 & 432 & 100 & 61 & (non utilisé) \\
+2 & 4 & 26{,}25 & 428 & 145 & 123 & 96 \\
+3 & 2 & 37{,}25 & 430 & 217 & 257 & 290 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Conclusion.} $M_j \le 500 < 10^4$ dans tous les cas. La constante $M = 10^4$ du script est donc une \textbf{majoration justifiée}. L'erreur des trapèzes vaut alors $\le 2\cdot 10^4/(e^{2\pi\cdot 0{,}4/0{,}05} - 1) = 2{,}96\text{e-}18$, ce qui est négligeable devant les minorants vérifiés : $0{,}01685$ (palier 1) et $2{,}51\text{e-}5$ (palier 2). \textbf{R1 est levée.}
+
+\nonCertifie{\texttt{Lemme (R1)} : aucune marque de l'auteur}
+
+\subsection*{R3 --- les deux majorants de la troncature ($|r| > R_T$), écrits}
+
+\begin{itemize}\itemsep0pt
+\item \textbf{$|a(r)| \le r$ pour $r \ge 10$.}
+  \begin{itemize}\itemsep0pt
+  \item On a $a(r) \ge a(0) = -5{,}372 \ge -r$.
+  \item Par Binet, appliqué à $z = \tfrac14 + ir/2$ avec $\operatorname{Re} z = \tfrac14$, on a $\operatorname{Re}\psi(z) \le \ln|z| + \frac{1}{2|z|} + \frac{1}{12\cdot(1/4)^2} \le \ln r + 2 + 1{,}34$. Donc $a(r) \le \ln r + 3{,}4 - \ln\pi \le r$.
+  \end{itemize}
+\item \textbf{$|\partial_\Omega^j g| \le (r/\beta)^j\cdot g$ pour $r \ge c_0 = R_T - h$, avec $|t| = |\Omega - r| \le 2r - 10$.}
+  \begin{itemize}\itemsep0pt
+  \item $j = 1$ : $|t|/(2\beta) \le r/\beta$.
+  \item $j = 2$ : $t^2/(4\beta^2) + 1/(2\beta) \le r^2/\beta^2$, car $t^2 + 2\beta \le 4r^2 - 40r + 100 + 2\beta \le 4r^2$ pour $r \ge 60$.
+  \item $j = 3$ : le script v2 (B, B2) applique de plus un facteur de sécurité $2^j$.
+  \end{itemize}
+\end{itemize}
+
+\textbf{Valeur.} Les termes de troncature valent $e^{-162}$ ou moins au palier 1. Ils sont négligeables.
+
+\subsection*{R2 --- lb et $m$ en intervalles}
+
+\begin{itemize}\itemsep0pt
+\item Au palier 1, $m = (lo + hi)/2$ et le calcul de lb sont faits en mpmath, à 64 bits, avec un arrondi non dirigé.
+\item L'effet est $\le$ 1e-19, face à un minorant de $0{,}0168$ : il ne retourne rien.
+\item La version B2 du script, utilisée à partir du palier 3, calcule $\delta = \max(hi - m, m - lo)$ et lb entièrement en \texttt{iv}.
+\end{itemize}
+
+\textbf{Bilan.} Le palier 1, $U_{2,3}(\beta, \Omega) > 0$ pour tout $\Omega$ et tout $\beta \ge 8$, sans RH, est posable du point de vue de l'auteur de la note.
+
+\section*{Provenance}
+
+{\small\sloppy
+\textbf{Sources :} notes de travail et sorties de calcul, non publiées ; les scripts publiés sont dans \fic{numerics/}.
+}
+
+\end{document}
