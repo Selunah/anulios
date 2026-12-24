@@ -511,6 +511,8 @@ The present pencils share two features with these works: the use of Weil's expli
 
 That very few primes are enough to approach the first ordinates to high accuracy is known, in a much stronger form than our Table 2: with the primes up to $13$ alone, Connes, Consani and Moscovici approximate the first fifty zeros, the first one with an error of the order of $10^{-55}$ [CCM]. Table 2 is therefore an illustration, not a novelty; what the pencil adds is that its frequencies are upper bounds for the ordinates.
 
+M. Suzuki has studied, by a different route, objects very close to ours. On the completion of the Weil form, he realizes the ordinates as the spectrum of differentiation [Suz1, Suz2]: our statements E1 and E2 recover this realization, and E3 gives its uniqueness; we see in this agreement, reached along two paths, support for both. On a finite window, he shows under RH that the eigenvalues of a first-order differentiation operator, equipped with a boundary condition, bound the ordinates from above and decrease to them as the window grows [Suz2, Th. 1.1]; our Theorems 3.1 and 3.2 establish the corresponding statement for finite, computable matrices, with different proofs. The results of the present text were obtained without relying on these works. Our construction chooses no boundary condition: the pencil is the single ratio $W(f')/W(f)$, it carries both parities at once, and each of its finite matrices already gives an upper bound.
+
 The angle taken here comes down to four points. The discretization by dyadic hat functions reduces the question to finite Toeplitz pencils, whose convergence to the ordinates is proved (Theorem 3.2). The obstruction at a fixed window (Theorem 3.4) shows that the window must grow: refinement alone does not reach the ordinates; at a fixed step, by contrast, the window alone is enough, outside a countable set of steps (Proposition 3.5). The rigidity of the prime weights (§ 5.4–5.5) raises the question of which weights can carry the positivity, and settles it in the summable case; the finite part and the convergence are formally certified in Lean 4, under named hypotheses (§ 2.3, § 8).
 
 \section*{8. Reproducibility}
@@ -591,6 +593,8 @@ At the window $a=2$, which lets in only the primes up to $53$, the first frequen
 \item \textbf{[CC1]} A. Connes and C. Consani, "Weil positivity and trace formula, the archimedean place", \emph{Selecta Math. (N.S.)} 27 (2021), article no. 77 [to be checked: article number].
 \item \textbf{[CC2]} A. Connes and C. Consani, "Spectral triples and ζ-cycles", \emph{Enseign. Math.} 69 (2023), 93–148 [to be checked: this is the article I believe is meant by "spectral realizations of the zeros"; volume and pages].
 \item \textbf{[CM]} A. Connes and H. Moscovici, "The UV prolate spectrum matches the zeros of zeta", \emph{Proc. Natl. Acad. Sci. USA} 119 (2022), no. 22, e2123174119 [to be checked: number].
+\item \textbf{[Suz1]} M. Suzuki, "Weil's quadratic form via the screw function", preprint arXiv:2606.09096 (version 4, 15 November 2026).
+\item \textbf{[Suz2]} M. Suzuki, "Spectral convergence associated with Weil's quadratic form", preprint arXiv:2610.32704 (version 1, 23 October 2026).
 \end{itemize}
 
 \end{document}

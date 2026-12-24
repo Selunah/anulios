@@ -511,6 +511,8 @@ Les pinceaux présents partagent avec ces travaux deux traits : l'usage de la fo
 
 Que très peu de nombres premiers suffisent à approcher les premières ordonnées avec une grande précision est connu, sous une forme bien plus forte que notre Table 2 : avec les seuls nombres premiers jusqu'à $13$, Connes, Consani et Moscovici approchent les cinquante premiers zéros, le premier avec une erreur de l'ordre de $10^{-55}$ [CCM]. La Table 2 est donc une illustration, non une nouveauté ; ce que le pinceau y ajoute, c'est que ses fréquences sont des majorants des ordonnées.
 
+M. Suzuki a étudié, par une autre voie, des objets très proches des nôtres. Sur le complété de la forme de Weil, il réalise les ordonnées comme le spectre de la dérivation [Suz1, Suz2] : nos énoncés E1 et E2 retrouvent cette réalisation, et E3 en donne l'unicité ; nous voyons dans cette concordance, obtenue par deux chemins, un appui pour les deux. Sur une fenêtre finie, il montre sous RH que les valeurs propres d'un opérateur de dérivation du premier ordre, muni d'une condition de bord, majorent les ordonnées et y décroissent quand la fenêtre grandit [Suz2, Th. 1.1] ; nos Théorèmes 3.1 et 3.2 établissent l'énoncé correspondant pour des matrices finies et calculables, par des preuves différentes. Les résultats du présent texte ont été obtenus sans s'appuyer sur ces travaux. Notre construction ne choisit aucune condition de bord : le pinceau est le seul rapport $W(f')/W(f)$, il porte les deux parités à la fois, et chacune de ses matrices finies donne déjà un majorant.
+
 L'angle suivi ici tient en quatre points. La discrétisation par chapeaux dyadiques ramène la question à des pinceaux de Toeplitz finis, dont la convergence vers les ordonnées est démontrée (Théorème 3.2). L'obstruction à fenêtre fixe (Théorème 3.4) montre que la fenêtre doit grandir : le raffinement seul n'atteint pas les ordonnées ; à pas fixé, au contraire, la fenêtre seule suffit, hors d'un ensemble dénombrable de pas (Proposition 3.5). La rigidité des poids premiers (§ 5.4–5.5) pose la question des poids qui peuvent porter la positivité, et la résout dans le cas sommable ; la partie finie et la convergence sont certifiées formellement en Lean 4, sous des hypothèses nommées (§ 2.3, § 8).
 
 \section*{8. Reproductibilité}
@@ -591,6 +593,8 @@ $(1/2,1/128)$ & $5{,}03\cdot10^{-5}$ & $6{,}36\cdot10^{-4}$ & $7{,}93\cdot10^{-3
 \item \textbf{[CC1]} A. Connes et C. Consani, « Weil positivity and trace formula, the archimedean place », \emph{Selecta Math. (N.S.)} 27 (2021), article n° 77 [à vérifier : numéro d'article].
 \item \textbf{[CC2]} A. Connes et C. Consani, « Spectral triples and ζ-cycles », \emph{Enseign. Math.} 69 (2023), 93–148 [à vérifier : c'est l'article que je crois visé par « réalisations spectrales des zéros » ; volume et pages].
 \item \textbf{[CM]} A. Connes et H. Moscovici, « The UV prolate spectrum matches the zeros of zeta », \emph{Proc. Natl. Acad. Sci. USA} 119 (2022), n° 22, e2123174119 [à vérifier : numéro].
+\item \textbf{[Suz1]} M. Suzuki, « Weil's quadratic form via the screw function », prépublication arXiv:2606.09096 (version 4, 15 novembre 2026).
+\item \textbf{[Suz2]} M. Suzuki, « Spectral convergence associated with Weil's quadratic form », prépublication arXiv:2610.32704 (version 1, 23 octobre 2026).
 \end{itemize}
 
 \end{document}
