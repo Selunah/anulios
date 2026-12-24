@@ -1,8 +1,12 @@
 # Making the primes ring
 
+*A Hilbert–Pólya operator built from the primes alone: finite matrices from Weil's explicit formula whose eigenfrequencies descend onto the zeros of the Riemann zeta function. Formally certified in Lean 4.*
+
 **Selunah**
 
 *[Lire en français](LISEZ-MOI.md)*
+
+**Keywords:** Riemann hypothesis · Riemann zeta function · zeta zeros · Hilbert–Pólya operator · prime numbers · Weil explicit formula · Weil positivity · spectral theory · generalized eigenvalue problem · heat equation criterion · Lean 4 · Mathlib · formal verification
 
 ---
 

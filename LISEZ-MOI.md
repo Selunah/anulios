@@ -1,8 +1,12 @@
 # Faire sonner les nombres premiers
 
+*Un opérateur de Hilbert–Pólya construit avec les seuls nombres premiers : des matrices finies tirées de la formule explicite de Weil, dont les fréquences propres descendent sur les zéros de la fonction zêta de Riemann. Certifié formellement en Lean 4.*
+
 **Selunah**
 
 *[Read in English](README.md)*
+
+**Mots-clés :** hypothèse de Riemann · fonction zêta de Riemann · zéros de zêta · opérateur de Hilbert–Pólya · nombres premiers · formule explicite de Weil · positivité de Weil · théorie spectrale · problème aux valeurs propres généralisé · critère de l'équation de la chaleur · Lean 4 · Mathlib · vérification formelle
 
 ---
 
