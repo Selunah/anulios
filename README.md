@@ -56,6 +56,12 @@ The written proofs are in [`proofs/`](proofs/). The computations, interval certi
 
 Every statement carries its status, and the repository knows only six: Lean-certified, proved on paper, proved with computer assistance, measured, conjecture, in progress. A measured result is never presented as a proved one.
 
+## How this work was made
+
+Selunah is the creator of this work, in the first sense of the word. The starting idea, the overall vision of the system at all its scales, the images that oriented the research, the questions and every decision pass through him. Artificial intelligence gave this thought a body: it produced the mathematics, the proofs, the computations, the Lean code and the writing, under Selunah's direction. Without it, this rigor would be out of reach. Without him, there would have been nothing to make rigorous.
+
+Judgment belongs to neither. Selunah does not claim to validate every line alone: the statements marked certified are checked by Lean, which takes no one's word for anything, and anyone can redo it with `python verify.py`. All the others carry their status, written next to each one.
+
 ---
 
 *The primes are not a list. They can be made to ring — and what you hear are the zeros.*

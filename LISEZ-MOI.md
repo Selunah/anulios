@@ -56,6 +56,12 @@ Les preuves écrites sont dans [`proofs/`](proofs/). Les calculs, certificats d'
 
 Chaque énoncé porte son statut, et le dépôt n'en connaît que six : certifié Lean, démontré sur papier, démontré avec l'aide de l'ordinateur, mesuré, conjecture, en cours. Un résultat mesuré n'est jamais présenté comme démontré.
 
+## Comment ce travail a été fait
+
+Selunah est le créateur de ce travail, au sens premier du mot. L'idée de départ, la vision d'ensemble du système à toutes ses échelles, les images qui ont orienté la recherche, les questions et chaque décision passent par lui. L'intelligence artificielle a donné corps à cette pensée : elle a produit les mathématiques, les démonstrations, les calculs, le code Lean et la rédaction, sous la direction de Selunah. Sans elle, cette rigueur serait hors de portée. Sans lui, il n'y aurait rien eu à rendre rigoureux.
+
+Le jugement n'appartient ni à l'un ni à l'autre. Selunah ne prétend pas valider seul chaque ligne : les énoncés marqués certifiés sont vérifiés par Lean, qui ne croit personne sur parole, et chacun peut le refaire avec `python verify.py`. Tous les autres portent leur statut, écrit à côté de chacun.
+
 ---
 
 *Les nombres premiers ne sont pas une liste. On peut les faire sonner — et ce qu'on entend, ce sont les zéros.*
