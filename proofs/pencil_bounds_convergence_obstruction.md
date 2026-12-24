@@ -1,6 +1,6 @@
 # Le pinceau de Hilbert–Pólya construit sur les nombres premiers : borne, convergence et obstruction
 
-*Preuves des Théorèmes 3.1, 3.2, 3.4 et du Lemme 3.3 de l'article*
+*Preuves des Théorèmes 3.1, 3.2, 3.4, du Lemme 3.3 et des Propositions 3.5 et 3.6 de l'article*
 
 Auteur : Selunah
 
@@ -231,11 +231,88 @@ par (6.2). La multiplicité $m_{\gamma_k}$ est finie.
 $$R(f)-\gamma_k^2\ \ge\ \frac{\gamma_{k+1}^2-\gamma_k^2}{1+4a\,m_{\gamma_k}C_a}=:c_k(a)>0 .$$
 Cette constante ne dépend ni de $f$ ni de $h$. Le min-max donne $\omega_{2k-1}(h,a)^2\ge\gamma_k^2+c_k(a)$ pour tout $h$. $\square$
 
-**Conséquence.** À fenêtre fixe, le raffinement seul ne suffit pas à atteindre $\gamma_k$. La fenêtre doit grandir. Les deux limites, $h\to0$ et $a\to\infty$, sont nécessaires ensemble, et le Théorème 3.2 les réunit.
+**Conséquence.** À fenêtre fixe, le raffinement seul ne suffit pas à atteindre $\gamma_k$. La fenêtre doit grandir. La situation n'est pas symétrique : à pas fixé, la fenêtre seule suffit, pour tout pas hors d'un ensemble dénombrable (Proposition 3.5, § 7). Le Théorème 3.2 fait varier les deux paramètres ; des deux limites, c'est $a\to\infty$ qui est indispensable.
 
 ---
 
-## 7. Correspondance avec les hypothèses nommées de l'article (§ 2.3)
+## 7. Proposition 3.5 (à pas fixé, la fenêtre suffit)
+
+On note $E$ l'ensemble dénombrable
+$$E=\Big\{\frac{2\pi n}{\gamma-\gamma'}\ :\ n\ge1,\ \gamma,\gamma'\in Z,\ \gamma>\gamma'\Big\}.$$
+L'ensemble $Z$ contient les ordonnées des deux signes (§ 0). $E$ contient donc aussi les nombres $\pi n/\gamma$ et $2\pi n/(\gamma+\gamma')$ pour des ordonnées positives.
+
+**Proposition 3.5 (F1).** Soit $h>0$ avec $h\notin E$. Pour tout $k\ge1$, le long des fenêtres $a_j=2^jh$ (le pas $h$ restant fixé),
+$$\omega_{2k-1}(h,a_j)\ \downarrow\ \gamma_k,\qquad \omega_{2k}(h,a_j)\ \downarrow\ \gamma_k\qquad(j\to\infty).$$
+
+Le pas $h$ est bien un pas dyadique de chaque fenêtre $a_j$, et les espaces $V_{h,a_j}$ sont emboîtés (Lemme 1.1).
+
+*Preuve.* On pose $N=2^j$ et $a=Nh$. Pour $x=(x_n)_{|n|\le N-1}$ réel, on note $f_x=\sum_nx_n\varphi_n$ et
+$$Q_x(\theta)=\sum_{|n|\le N-1}x_n\,e^{-in\theta}.$$
+Comme $\hat\varphi_n(\gamma)=e^{-i\gamma nh}\hat\varphi_0(\gamma)$, on a $\hat f_x(\gamma)=\hat\varphi_0(\gamma)\,Q_x(\gamma h)$.
+
+**Étape 1 (deux familles de poids sommables).** Par le Lemme 0.2, appliqué à $f_x$ et à $f_x'$ comme au § 3,
+$$W(f_x)=\sum_{\gamma\in Z}\mu_\gamma\,|Q_x(\gamma h)|^2,\qquad W(f_x')=\sum_{\gamma\in Z}\gamma^2\mu_\gamma\,|Q_x(\gamma h)|^2,\qquad \mu_\gamma:=m_\gamma\,\hat\varphi_0(\gamma)^2 .$$
+Par polarisation, pour $x,y$ réels, $B(f_x,f_y)=\sum_\gamma\mu_\gamma\,Q_x(\gamma h)\overline{Q_y(\gamma h)}$ et $B(f_x',f_y')=\sum_\gamma\gamma^2\mu_\gamma\,Q_x(\gamma h)\overline{Q_y(\gamma h)}$. Ces sommes sont réelles, car $\mu_{-\gamma}=\mu_\gamma$ et $Q_x(-\theta)=\overline{Q_x(\theta)}$.
+
+Comme $|\hat\varphi_0(\gamma)|\le 4/(h\gamma^2)$, on a $\gamma^2\mu_\gamma\le16\,m_\gamma/(h^2\gamma^2)$. Par (F3), $\sum_\gamma\mu_\gamma<\infty$ et $\sum_\gamma\gamma^2\mu_\gamma<\infty$.
+
+**Étape 2 (noyaux de Fejér).** Soit
+$$K_N(\theta)=\frac1{N^2}\Big(\frac{\sin(N\theta/2)}{\sin(\theta/2)}\Big)^2=\sum_{|n|\le N-1}c_n\,e^{in\theta},\qquad c_n=\frac{N-|n|}{N^2}.$$
+On a $0\le K_N\le1$, $K_N(\theta)=1$ si $\theta\in2\pi\mathbb Z$, et $K_N(\theta)\le1/(N^2\sin^2(\theta/2))\to0$ sinon.
+
+Pour $1\le l\le k$, on pose $\theta_l=\gamma_lh$ et
+$$C_l^N(\theta)=K_N(\theta-\theta_l)+K_N(\theta+\theta_l),\qquad S_l^N(\theta)=i\big(K_N(\theta-\theta_l)-K_N(\theta+\theta_l)\big).$$
+Ce sont des $Q_x$ à coefficients réels : $x_n=2c_n\cos(n\theta_l)$ pour $C_l^N$, et $x_n=-2c_n\sin(n\theta_l)$ pour $S_l^N$. Les fonctions correspondantes de $V_{h,Nh}$ sont notées $c_l^N$ (paire) et $s_l^N$ (impaire). Soit $U_N$ l'espace qu'elles engendrent.
+
+**Étape 3 (limite des matrices de Gram).** Comme $h\notin E$ :
+- pour $\gamma\in Z$, on a $\gamma h\equiv\theta_l$ modulo $2\pi$ seulement si $\gamma=\gamma_l$, et $\gamma h\equiv-\theta_l$ seulement si $\gamma=-\gamma_l$ ;
+- $\theta_l\not\equiv-\theta_l$, et $\theta_l\not\equiv\pm\theta_{l'}$ pour $l\ne l'$ ;
+- $\gamma_lh\notin2\pi\mathbb Z$, donc $\hat\varphi_0(\gamma_l)\ne0$ et $\mu_{\gamma_l}>0$.
+
+Chacune résulte de ce que $h\notin E$ interdit toute relation $(\gamma-\gamma')h\in2\pi\mathbb Z$ avec $\gamma\neq\gamma'$ dans $Z$.
+
+Pour chaque $\gamma\in Z$, $K_N(\gamma h\mp\theta_l)$ tend donc vers $1$ si $\gamma=\pm\gamma_l$, et vers $0$ sinon. Ces quantités sont majorées par $1$. Par convergence dominée contre les poids sommables $\mu_\gamma$ et $\gamma^2\mu_\gamma$, et comme $\mu_{-\gamma}=\mu_\gamma$,
+$$B(c_l^N,c_{l'}^N)\to2\mu_{\gamma_l}\delta_{ll'},\qquad B(s_l^N,s_{l'}^N)\to2\mu_{\gamma_l}\delta_{ll'},\qquad B(c_l^N,s_{l'}^N)\to0 ,$$
+et les mêmes limites multipliées par $\gamma_l^2$ pour $B\big((c_l^N)',(c_{l'}^N)'\big)$, $B\big((s_l^N)',(s_{l'}^N)'\big)$ et $B\big((c_l^N)',(s_{l'}^N)'\big)$. Le terme croisé tend vers $0$ parce que $C_l^N\overline{S_l^N}$ tend vers $-i$ en $\gamma_l$ et vers $+i$ en $-\gamma_l$, avec le même poids.
+
+La matrice de Gram de $U_N$ pour $B$ tend donc vers une matrice diagonale définie positive $D$, et celle des dérivées vers $D\cdot\mathrm{diag}(\gamma_1^2,\gamma_1^2,\dots,\gamma_k^2,\gamma_k^2)$. Ainsi, pour $N$ grand, $\dim U_N=2k$ et
+$$\max_{U_N\setminus\{0\}}R\ \longrightarrow\ \gamma_k^2 .$$
+
+**Étape 4 (conclusion).** Par le min-max, $\omega_{2k}(h,Nh)^2\le\max_{U_N}R$, donc $\limsup_j\omega_{2k}(h,a_j)\le\gamma_k$. Par le Théorème 3.1, $\gamma_k\le\omega_{2k-1}\le\omega_{2k}$. Par le Lemme 1.1, les fréquences décroissent le long des $a_j$. $\square$
+
+**Remarques.**
+- *Par secteur.* Avec les seuls $c_l^N$, ou les seuls $s_l^N$, la même preuve donne $\omega_k^\pm(h,a_j)\downarrow\gamma_k$.
+- *L'ensemble exclu.* $E$ est dénombrable, donc de mesure nulle. On ne sait pas décider si un pas donné, par exemple $1/32$, lui appartient : il faudrait une relation arithmétique entre des ordonnées et $\pi$. Pour $h\in E$, la preuve donne encore la décroissance et une limite $\ge\gamma_k$, mais pas l'égalité.
+- *Lecture.* La preuve n'utilise que deux faits : $M$ et $A$ sont les matrices de Toeplitz des deux mesures positives finies $\sum_\gamma\mu_\gamma\delta_{\gamma h}$ et $\sum_\gamma\gamma^2\mu_\gamma\delta_{\gamma h}$ sur le cercle, et les polynômes trigonométriques de degré croissant isolent chaque atome.
+- *L'exclusion est nécessaire.* Le pas $h=\pi/\gamma_1$ appartient à $E$. Pour ce pas, toute $f_x$ impaire vérifie $\hat f_x(\pm\gamma_1)=0$, car $Q_x(\pi)=\sum_nx_n(-1)^n=0$ quand $x$ est impair. Par le raisonnement du § 3, $\omega_1^-(h,a)\ge\gamma_2$ pour toute fenêtre : dans le secteur impair, la limite n'est pas $\gamma_1$, et $\omega_2(h,a_j)$ ne tend pas vers $\gamma_1$.
+- *Contraste avec le Théorème 3.4.* À fenêtre fixe, $h\to0$ ne suffit pas ; à pas fixé hors de $E$, $a\to\infty$ suffit.
+
+---
+
+## 8. Proposition 3.6 (B-splines de tout ordre)
+
+Pour $m\ge2$, soit $\beta_m$ la B-spline cardinale centrée d'ordre $m$ (degré $m-1$, support $[-m/2,m/2]$, $\hat\beta_m(\xi)=(\sin(\xi/2)/(\xi/2))^m$) ; $\beta_2$ est le chapeau. On pose $\varphi_i^{(m)}(x)=\beta_m(x/h-i)$, et $V_{h,a}^{(m)}$ est l'espace engendré par celles de ces fonctions dont le support est contenu dans $[-a,a]$. On note $M^{(m)}$, $A^{(m)}$ et $\omega_k^{(m)}(h,a)$ les matrices et les fréquences du pinceau correspondant. Pour $m=2$, ce sont celles du § 1.
+
+**Proposition 3.6 (F1).** Pour tout $m\ge2$, tout pas $h$ et toute fenêtre $a$ tels que $V_{h,a}^{(m)}\ne\{0\}$ :
+1. $M^{(m)}\succ0$ ;
+2. $\omega_{2k-1}^{(m)}(h,a)\ge\gamma_k$ pour tout $k\ge1$, et $\omega_k^{(m)\pm}(h,a)\ge\gamma_k$ dans chaque secteur de parité ;
+3. la Proposition 3.5 vaut pour ces bases : pour $h\notin E$, $\omega_{2k-1}^{(m)}(h,a_j)$ et $\omega_{2k}^{(m)}(h,a_j)$ décroissent vers $\gamma_k$ le long de $a_j=2^jh$.
+
+*Preuve.* Toute $f\in V_{h,a}^{(m)}$ est réelle, bornée, à variation bornée et à support compact ; elle est continue, nulle hors de $]-a,a[$, et sa dérivée $f'$ est bornée, à variation bornée et à support compact. Le Lemme 0.2 s'applique donc à $f$ et à $f'$, et $\widehat{f'}(\gamma)=i\gamma\hat f(\gamma)$.
+
+Pour $f=\sum_ix_i\varphi_i^{(m)}$, on a $\hat f(\gamma)=\hat\varphi_0^{(m)}(\gamma)\,Q_x(\gamma h)$, avec
+$$\hat\varphi_0^{(m)}(\gamma)=h\Big(\frac{\sin(\gamma h/2)}{\gamma h/2}\Big)^m .$$
+Les zéros réels de $\hat\varphi_0^{(m)}$ sont ceux de $\hat\varphi_0$, à savoir $(2\pi/h)\mathbb Z\setminus\{0\}$, et $Q_x$ est un polynôme trigonométrique non nul si $x\ne0$.
+
+1. La preuve de la Proposition 2.1 s'applique en remplaçant $\hat\varphi_0$ par $\hat\varphi_0^{(m)}$ ; elle n'emploie pas le caractère dyadique du pas : l'ensemble des zéros réels de $\hat f$ est une réunion finie de progressions arithmétiques de raison $2\pi/h$, son complémentaire contient des intervalles de longueur fixe arbitrairement loin, et le Lemme 0.1 y place une ordonnée.
+2. La preuve du Théorème 3.1 n'utilise des chapeaux que les faits suivants : $f$ est réelle ; la représentation spectrale de $W(f)$ et de $W(f')$ ; la relation $\widehat{f'}=i\gamma\hat f$ ; et $W(f)>0$ pour $f\ne0$. Elle s'applique donc telle quelle. Pour les secteurs : l'ensemble des indices est symétrique et $\beta_m$ est paire, donc $V_{h,a}^{(m)}$ est la somme directe de ses fonctions paires et de ses fonctions impaires, et la preuve par secteur s'applique aussi.
+3. Dans $V_{h,Nh}^{(m)}$, les indices disponibles sont $|n|\le N-\lceil m/2\rceil$. La preuve de la Proposition 3.5 s'applique en y remplaçant $K_N$ par $K_{N'}$, avec $N'=N-\lceil m/2\rceil+1$, qui tend vers l'infini avec $N$, et avec $\mu_\gamma=m_\gamma\,\hat\varphi_0^{(m)}(\gamma)^2$ : ces poids sont encore pairs, $\gamma^2\mu_\gamma=O(m_\gamma\gamma^{2-2m})$ est encore sommable, et $\mu_{\gamma_l}>0$ pour $h\notin E$. L'emboîtement $V_{h,a}^{(m)}\subset V_{h,2a}^{(m)}$ est immédiat. L'énoncé vaut pour $j$ assez grand pour que les fréquences d'indice $2k$ existent. $\square$
+
+**Ce qui n'est pas affirmé.** Le Théorème 3.2 (convergence quand $h\to0$ et $a\to\infty$ ensemble) n'est pas repris ici pour $m>2$ : il demanderait les analogues des Lemmes 3.3 et 4.1 pour un opérateur d'approximation par splines. La formalisation Lean du Théorème 3.1 porte sur les chapeaux ($m=2$) seulement.
+
+---
+
+## 9. Correspondance avec les hypothèses nommées de l'article (§ 2.3)
 
 RH et le reste de Littlewood ne sont pas dans Mathlib, et le Lemme 3.3 est le nôtre : la formalisation Lean les nomme donc comme trois hypothèses explicites, qui sont ici :
 
@@ -243,7 +320,7 @@ RH et le reste de Littlewood ne sont pas dans Mathlib, et le Lemme 3.3 est le n�
 - la formule de Riemann–von Mangoldt avec le reste de Littlewood, qui est (F3) [Tit, Th. 14.13] ;
 - la forme qualitative du Lemme 3.3 de l'article, démontrée au § 4 ci-dessus.
 
-La formalisation Lean de l'article (§ 8) porte la borne (Théorème 3.1) et la convergence (Théorème 3.2). Le Théorème 3.4 et la remarque du § 5 sont démontrés ici sur papier seulement.
+La formalisation Lean de l'article (§ 8) porte la borne (Théorème 3.1) et la convergence (Théorème 3.2). Le Théorème 3.4, la remarque du § 5 et les Propositions 3.5 et 3.6 sont démontrés ici sur papier seulement.
 
 ---
 

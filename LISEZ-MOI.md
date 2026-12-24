@@ -14,6 +14,8 @@ Ces fréquences descendent sur les zéros de Riemann.
 
 Elles marchent par deux. À une fenêtre étroite, les deux premières valent 14,857 et 14,891. On resserre la maille, on élargit la fenêtre, et l'étau se referme : **14,16433 et 14,16470**, séparées de quatre dix-millièmes. La première ordonnée de Riemann vaut 14,1347. Les deux suivantes font le même chemin vers le deuxième zéro, les deux d'après vers le troisième.
 
+Changez maintenant une seule chose : remplacez les chapeaux par des splines cubiques. Mêmes nombres premiers, aucun au-delà de 53. La première fréquence devient **14,134727**, à moins de deux millionièmes au-dessus du premier zéro (mesuré ; Table 2 de l'article). C'étaient les chapeaux qui retenaient les fréquences, pas la fenêtre.
+
 Aucun zéro n'entre dans ce calcul. Les lignes horizontales de la figure sont là pour montrer où l'on arrive.
 
 ## De quoi est-il fait

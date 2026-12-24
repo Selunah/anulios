@@ -29,8 +29,9 @@ We announce the following results, each with its status:
 
 \begin{itemize}
 \item \textbf{FORMALLY CERTIFIED IN LEAN 4:} the pencil, the Courant–Fischer characterization, the monotonicity of the frequencies, the density of the nodal interpolants, the equivalence of several positivity criteria with RH, the lower bound $\omega_{2k-1}\ge\gamma_k$ (under RH), and the convergence of the frequencies to the ordinates $\gamma_k$ along nested sequences, the Anulios Theorem (under RH, the Littlewood remainder and our Lemma 3.3).
-\item \textbf{PROVED (on paper):} the obstruction at a fixed window, and the uniqueness of the spectral operator up to unitary equivalence.
+\item \textbf{PROVED (on paper):} the obstruction at a fixed window; the convergence at a fixed step, by the growth of the window alone, outside a countable set of steps; the lower bound for B-splines of every order; the heat-flow criterion at a single temperature; and the uniqueness of the spectral operator up to unitary equivalence.
 \item \textbf{PROVED (computer-assisted, interval arithmetic):} several positivity regions that hold without using RH.
+\item \textbf{MEASURED:} on cubic B-splines, with the primes up to $53$, the first frequency of the pencil lies $1.7\cdot10^{-6}$ above $\gamma_1$ (Table 2).
 \item \textbf{CONJECTURE:} a rigidity statement for the prime weights, which we call the Anulios Conjecture. We prove it under an extra summability hypothesis.
 \end{itemize}
 
@@ -58,7 +59,7 @@ Hilbert and Pólya asked for a self-adjoint operator whose spectrum is the set o
 \item They are built from the \textbf{primes alone}, through Weil's explicit form. The pole, the archimedean term and the prime atoms $\Lambda(n)/\sqrt n$ enter the construction. No zero of $\zeta$ enters it.
 \item Their frequencies are \textbf{monotone}: refining the grid ($h\mapsto h/2$) or doubling the window ($a\mapsto 2a$) can only lower each $\omega_k$.
 \item Their frequencies \textbf{descend onto the ordinates} along every nested sequence with $h\to0$ and $a\to\infty$. This convergence is formally certified in Lean 4, with RH, the Littlewood remainder and our Lemma 3.3 as named hypotheses (RH is not in Mathlib) (Theorem 3.2).
-\item A \textbf{fixed window is not enough}: at a fixed window, the frequencies stay strictly above the ordinates. The window must grow.
+\item A \textbf{fixed window is not enough}: at a fixed window, the frequencies stay strictly above the ordinates. The window must grow. At a fixed step, on the other hand, the window alone is enough, outside a countable set of steps (Proposition 3.5).
 \end{enumerate}
 
 We also show that the positivity underlying the construction is equivalent to RH, in several forms, and we prove (computer-assisted) unconditional regions where it holds. The convergence in point 3 is the \textbf{Anulios Theorem} (Theorem 3.2). Finally, we prove that the limiting operator exists and is unique up to unitary equivalence (§ 5.3), and we conjecture that only the prime weights can carry it (Anulios Conjecture) (§ 5).
@@ -179,7 +180,27 @@ $$\liminf_{h\to0}\ \omega_{2k-1}(h,a)^2\ \ge\ \gamma_k^2+c_k(a).$$
 
 The argument uses the gaps between consecutive ordinates, which tend to $0$ [Lit], and Beurling's sampling theorem [Beu, Lan]. It applies to every $h$ and gives a bound uniform in $h$.
 
-\textbf{Consequence.} At a fixed window, refinement alone does not reach $\gamma_k$. The window must grow. Both limits are necessary, and together they suffice for Theorem 3.2.
+\textbf{Consequence.} At a fixed window, refinement alone does not reach $\gamma_k$. The window must grow. The situation is not symmetric: at a fixed step, the window alone is enough, outside a countable set of steps (Proposition 3.5). Theorem 3.2 lets both parameters vary; of the two limits, $a\to\infty$ is the indispensable one.
+
+\subsection*{Proposition 3.5 (at a fixed step, the window is enough)}
+
+\textbf{Proposition 3.5.} Let $E$ be the countable set of the numbers $2\pi n/(\gamma-\gamma')$, where $n\ge1$ is an integer and $\gamma>\gamma'$ are two zero ordinates, of either sign. For every step $h>0$ outside $E$ and every $k\ge1$, along the windows $a_j=2^jh$, the step $h$ being fixed,
+
+$$\omega_{2k-1}(h,a_j),\ \omega_{2k}(h,a_j)\ \downarrow\ \gamma_k\qquad(j\to\infty).$$
+
+\emph{Status: PROVED (on paper), using RH (a theorem [Alp]) and [Lit]. No Lean certificate.}
+
+The proof writes $M$ and $A$ as the Toeplitz matrices of two finite positive measures carried by the points $\gamma h$ of the circle, and tests the pencil on Fejér kernels centred at $\pm\gamma_lh$. We do not know how to decide whether a given step, for instance $1/32$, belongs to $E$.
+
+\subsection*{Proposition 3.6 (B-splines of every order)}
+
+\textbf{Proposition 3.6.} Let $m\ge2$. Replace the hats by the cardinal B-splines of order $m$ (degree $m-1$) and step $h$, supported in $[-a,a]$; the order $m=2$ gives back the hats. Then the corresponding matrix $M$ is positive definite, the frequencies of the pencil still satisfy
+
+$$\omega_{2k-1}(h,a)\ \ge\ \gamma_k,$$
+
+and Proposition 3.5 holds for these bases.
+
+\emph{Status: PROVED (on paper), using RH (a theorem [Alp]); the proof is that of Theorem 3.1. The Lean certificate of Theorem 3.1 covers the hats ($m=2$) only. We do not claim Theorem 3.2 for $m>2$.}
 
 \section*{4. Positivity, RH and unconditional regions}
 
@@ -248,10 +269,11 @@ For every finite set of primes $S$, the following properties are equivalent:
 \begin{enumerate}
 \item RH;
 \item the function $\tau\mapsto G_{S,\tau}(0)$ is completely monotone on $(0,\infty)$;
-\item for every $\tau>0$ and every $K$, the Hankel matrix $(m_{i+j}(\tau))_{0\le i,j\le K}$, with $m_k(\tau)=(-1)^kg^{(k)}(\tau)$ and $g(\tau)=G_{S,\tau}(0)$, is positive definite.
+\item for every $\tau>0$ and every $K$, the Hankel matrix $(m_{i+j}(\tau))_{0\le i,j\le K}$, with $m_k(\tau)=(-1)^kg^{(k)}(\tau)$ and $g(\tau)=G_{S,\tau}(0)$, is positive definite;
+\item there is one $\tau_0>0$ such that, for every $K$, the Hankel matrix $(m_{i+j}(\tau_0))_{0\le i,j\le K}$ is positive semidefinite.
 \end{enumerate}
 
-At a fixed $\tau$, the implication $\Leftarrow$ is open.
+A single temperature is therefore enough: RH is equivalent to the positivity of all the Hankel matrices at one $\tau_0$. The direction $(4)\Rightarrow(1)$ uses the Landau–Pringsheim–Widder theorem [Wid].
 
 \emph{Status: PROVED, in both directions. The heat-flow function $G_{S,\tau}$ is defined in D7 above. No Lean certificate yet.}
 
@@ -487,7 +509,9 @@ The present pencils share two features with these works: the use of Weil's expli
 \item the finite part is formally certified in Lean 4.
 \end{itemize}
 
-The angle taken here comes down to four points. The discretization by dyadic hat functions reduces the question to finite Toeplitz pencils, whose convergence to the ordinates is proved (Theorem 3.2). The obstruction at a fixed window (Theorem 3.4) shows that the window must grow: refinement alone does not reach the ordinates. The rigidity of the prime weights (§ 5.4–5.5) raises the question of which weights can carry the positivity, and settles it in the summable case; the finite part and the convergence are formally certified in Lean 4, under named hypotheses (§ 2.3, § 8).
+That very few primes are enough to approach the first ordinates to high accuracy is known, in a much stronger form than our Table 2: with the primes up to $13$ alone, Connes, Consani and Moscovici approximate the first fifty zeros, the first one with an error of the order of $10^{-55}$ [CCM]. Table 2 is therefore an illustration, not a novelty; what the pencil adds is that its frequencies are upper bounds for the ordinates.
+
+The angle taken here comes down to four points. The discretization by dyadic hat functions reduces the question to finite Toeplitz pencils, whose convergence to the ordinates is proved (Theorem 3.2). The obstruction at a fixed window (Theorem 3.4) shows that the window must grow: refinement alone does not reach the ordinates; at a fixed step, by contrast, the window alone is enough, outside a countable set of steps (Proposition 3.5). The rigidity of the prime weights (§ 5.4–5.5) raises the question of which weights can carry the positivity, and settles it in the summable case; the finite part and the convergence are formally certified in Lean 4, under named hypotheses (§ 2.3, § 8).
 
 \section*{8. Reproducibility}
 
@@ -520,11 +544,32 @@ $(2,1/64)$ & 14.16433 (+0.030) & 14.16470 (+0.030) & 21.13201 (+0.110) & 21.1346
 \bottomrule
 \end{tabular}}
 \end{center}
+
+\textbf{What the gaps of Table 1 measure.} These gaps come mostly from the mesh, not from the window: between $(2,1/32)$ and $(2,1/64)$, halving the step divides them by a factor between $3$ and $3.8$. One reading is the following. The Fourier transform of a hat decays only like $\gamma^{-2}$; the Weil form then sees the zeros close to the folded frequencies $\gamma_k+2\pi n/h$. \emph{Status: MEASURED; the reading by folding is not a proved statement.}
+
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.9\linewidth]{figures/figure_feuille_en.png}
 \caption{The frequencies of the pencil, computed from the primes alone, descend onto the ordinates $\gamma_1,\gamma_2,\gamma_3$ along the nested chain of Table~1.}
 \end{figure}
+
+\textbf{Table 2. The same pencil on cubic B-splines.} Same Weil form, same primes; only the hats are replaced by the cubic B-splines ($m=4$ in Proposition 3.6). Entries: $\omega_k-\gamma_{\lceil k/2\rceil}$. The last row is a small window, where the only prime present is $2$. Computed at 50 and at 80 digits (identical on the printed digits). \emph{Status: computed (MEASURED); not certified (neither interval arithmetic nor Lean).} The values are in \url{numerics/table2_omega.csv}.
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+$(a,h)$ & $\omega_1-\gamma_1$ & $\omega_2-\gamma_1$ & $\omega_3-\gamma_2$ & $\omega_4-\gamma_2$ & $\omega_5-\gamma_3$ & $\omega_6-\gamma_3$ \\
+\midrule
+$(1,1/16)$ & $1.91\cdot10^{-4}$ & $2.07\cdot10^{-4}$ & $4.37\cdot10^{-3}$ & $4.45\cdot10^{-3}$ & $2.07\cdot10^{-2}$ & $2.24\cdot10^{-2}$ \\
+$(1,1/32)$ & $3.96\cdot10^{-6}$ & $4.00\cdot10^{-6}$ & $6.28\cdot10^{-5}$ & $6.47\cdot10^{-5}$ & $2.48\cdot10^{-4}$ & $2.59\cdot10^{-4}$ \\
+$(2,1/32)$ & $1.72\cdot10^{-6}$ & $1.80\cdot10^{-6}$ & $3.26\cdot10^{-5}$ & $3.28\cdot10^{-5}$ & $8.71\cdot10^{-5}$ & $9.39\cdot10^{-5}$ \\
+$(1/2,1/128)$ & $5.03\cdot10^{-5}$ & $6.36\cdot10^{-4}$ & $7.93\cdot10^{-3}$ & $3.72\cdot10^{-2}$ & $7.13\cdot10^{-2}$ & $2.06\cdot10^{-1}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+At the window $a=2$, which lets in only the primes up to $53$, the first frequency is $14.1347269$, which is $1.7\cdot10^{-6}$ above $\gamma_1$. By Proposition 3.6, all these values are upper bounds for the ordinates. They change nothing in Table 1: the pencil certified by Lean is the pencil of hats.
 
 \medskip\noindent\rule{\linewidth}{0.4pt}\medskip
 
@@ -541,6 +586,8 @@ $(2,1/64)$ & 14.16433 (+0.030) & 14.16470 (+0.030) & 21.13201 (+0.110) & 21.1346
 \item \textbf{[Beu]} A. Beurling, "Balayage of Fourier–Stieltjes transforms" and "Interpolation for an interval in $\mathbb R^1$", in \emph{The Collected Works of Arne Beurling}, vol. 2, \emph{Harmonic Analysis}, ed. L. Carleson, P. Malliavin, J. Neuberger and J. Wermer, Birkhäuser, Boston, 1989, 341–365 [to be checked: pages].
 \item \textbf{[Lan]} H. J. Landau, "Necessary density conditions for sampling and interpolation of certain entire functions", \emph{Acta Math.} 117 (1967), 37–52.
 \item \textbf{[DH]} H. Davenport and H. Heilbronn, "On the zeros of certain Dirichlet series", \emph{J. London Math. Soc.} 11 (1936), 181–185 and 307–312 [to be checked: pages].
+\item \textbf{[CCM]} A. Connes, C. Consani and H. Moscovici, "Zeta Spectral Triples", preprint arXiv:2511.22755, 27 November 2025.
+\item \textbf{[Wid]} D. V. Widder, \emph{The Laplace Transform}, Princeton University Press, Princeton, 1941. Chap. II, Th. 5b: for a positive measure, the real point of the axis of convergence is a singularity.
 \item \textbf{[CC1]} A. Connes and C. Consani, "Weil positivity and trace formula, the archimedean place", \emph{Selecta Math. (N.S.)} 27 (2021), article no. 77 [to be checked: article number].
 \item \textbf{[CC2]} A. Connes and C. Consani, "Spectral triples and ζ-cycles", \emph{Enseign. Math.} 69 (2023), 93–148 [to be checked: this is the article I believe is meant by "spectral realizations of the zeros"; volume and pages].
 \item \textbf{[CM]} A. Connes and H. Moscovici, "The UV prolate spectrum matches the zeros of zeta", \emph{Proc. Natl. Acad. Sci. USA} 119 (2022), no. 22, e2123174119 [to be checked: number].

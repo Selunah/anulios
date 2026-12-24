@@ -371,11 +371,11 @@
     {
       "id": "C17",
       "article_ref": "Thm 4.6 (heat flow at one point)",
-      "statement": "RH <=> tau -> G_{S,tau}(0) is completely monotone on ]0, inf[ <=> for every tau > 0 and every K, the Hankel matrix (m_{i+j}(tau))_{0<=i,j<=K}, m_k(tau) = (-1)^k g^(k)(tau), g(tau) = G_{S,tau}(0), is positive definite.",
+      "statement": "RH <=> tau -> G_{S,tau}(0) is completely monotone on ]0, inf[ <=> for every tau > 0 and every K, the Hankel matrix (m_{i+j}(tau))_{0<=i,j<=K}, m_k(tau) = (-1)^k g^(k)(tau), g(tau) = G_{S,tau}(0), is positive definite <=> there is one tau_0 > 0 such that, for every K, the Hankel matrix (m_{i+j}(tau_0))_{0<=i,j<=K} is positive semidefinite.",
       "status": "PROVEN-ON-PAPER",
       "lean": [],
       "hypotheses": [],
-      "note": "At a fixed tau, the implication <= is open.",
+      "note": "One temperature suffices: Hamburger, then the Landau-Pringsheim-Widder theorem [Wid].",
       "proof": [
         "proofs/heat_flow_one_point.md"
       ]
@@ -536,6 +536,42 @@
       "status": "MEASURED",
       "lean": [],
       "hypotheses": []
+    },
+    {
+      "id": "C30",
+      "article_ref": "Prop 3.5 (fixed step: the window alone suffices)",
+      "statement": "For every step h outside the countable set E = {2 pi n / (gamma - gamma') : n >= 1, gamma > gamma' zero ordinates of either sign}, omega_{2k-1}(h, a_j) and omega_{2k}(h, a_j) decrease to gamma_k along the windows a_j = 2^j h, the step h being fixed. Uses RH and [Lit].",
+      "status": "PROVEN-ON-PAPER",
+      "lean": [],
+      "hypotheses": [],
+      "note": "It is not known whether a given step, for instance 1/32, belongs to E.",
+      "proof": [
+        "proofs/pencil_bounds_convergence_obstruction.md"
+      ]
+    },
+    {
+      "id": "C31",
+      "article_ref": "Prop 3.6 (B-splines of every order)",
+      "statement": "For the pencil built on the cardinal B-splines of order m >= 2 and step h supported in [-a, a] (m = 2: the hats): M is positive definite, omega_{2k-1}(h, a) >= gamma_k, and C30 holds. Uses RH.",
+      "status": "PROVEN-ON-PAPER",
+      "lean": [],
+      "hypotheses": [],
+      "note": "Same proof as Thm 3.1. The Lean certificate C07 covers the hats (m = 2) only.",
+      "proof": [
+        "proofs/pencil_bounds_convergence_obstruction.md"
+      ]
+    },
+    {
+      "id": "C32",
+      "article_ref": "Table 2",
+      "statement": "Pencil frequencies on cubic B-splines, computed from the primes only, for (a, h) = (1,1/16), (1,1/32), (2,1/32) and (1/2,1/128).",
+      "status": "MEASURED",
+      "lean": [],
+      "hypotheses": [],
+      "note": "Not certified (neither intervals nor Lean). By C31 the values are upper bounds for the ordinates, under RH. numerics/.",
+      "proof": [
+        "numerics/table2_pinceau_cubique.py"
+      ]
     }
   ],
   "files_sha256": {

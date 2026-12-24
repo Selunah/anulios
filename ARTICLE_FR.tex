@@ -29,8 +29,9 @@ Nous annonçons les résultats suivants, chacun avec son statut :
 
 \begin{itemize}
 \item \textbf{CERTIFIÉ FORMELLEMENT EN LEAN 4 :} le pinceau, la caractérisation de Courant–Fischer, la monotonie des fréquences, la densité des interpolées nodales, l'équivalence de plusieurs critères de positivité avec RH, la minoration $\omega_{2k-1}\ge\gamma_k$ (sous RH), et la convergence des fréquences vers les ordonnées $\gamma_k$ le long de suites emboîtées, le Théorème d'Anulios (sous RH, le reste de Littlewood et notre lemme 3.3).
-\item \textbf{DÉMONTRÉ (sur papier) :} l'obstruction à fenêtre fixe, et l'unicité de l'opérateur spectral à équivalence unitaire près.
+\item \textbf{DÉMONTRÉ (sur papier) :} l'obstruction à fenêtre fixe ; la convergence à pas fixé, par la seule croissance de la fenêtre, hors d'un ensemble dénombrable de pas ; la minoration pour les B-splines de tout ordre ; le critère du flot de chaleur à une seule température ; et l'unicité de l'opérateur spectral à équivalence unitaire près.
 \item \textbf{DÉMONTRÉ (assisté par ordinateur, arithmétique d'intervalles) :} plusieurs régions de positivité qui valent sans utiliser RH.
+\item \textbf{MESURÉ :} sur des B-splines cubiques, avec les nombres premiers jusqu'à $53$, la première fréquence du pinceau est à $1{,}7\cdot10^{-6}$ au-dessus de $\gamma_1$ (Table 2).
 \item \textbf{CONJECTURE :} un énoncé de rigidité pour les poids premiers, que nous appelons la Conjecture d'Anulios. Nous la démontrons sous une hypothèse de sommabilité supplémentaire.
 \end{itemize}
 
@@ -58,7 +59,7 @@ Hilbert et Pólya ont demandé un opérateur auto-adjoint dont le spectre est l'
 \item Ils sont construits à partir des \textbf{seuls nombres premiers}, par la forme explicite de Weil. Le pôle, le terme archimédien et les atomes premiers $\Lambda(n)/\sqrt n$ entrent dans la construction. Aucun zéro de $\zeta$ n'y entre.
 \item Leurs fréquences sont \textbf{monotones} : raffiner la grille ($h\mapsto h/2$) ou doubler la fenêtre ($a\mapsto 2a$) ne peut que faire baisser chaque $\omega_k$.
 \item Leurs fréquences \textbf{descendent sur les ordonnées} le long de toute suite emboîtée avec $h\to0$ et $a\to\infty$. Cette convergence est certifiée formellement en Lean 4, avec RH, le reste de Littlewood et notre lemme 3.3 comme hypothèses nommées (RH n'est pas dans Mathlib) (Théorème 3.2).
-\item Une \textbf{fenêtre fixe ne suffit pas} : à fenêtre fixe, les fréquences restent strictement au-dessus des ordonnées. La fenêtre doit grandir.
+\item Une \textbf{fenêtre fixe ne suffit pas} : à fenêtre fixe, les fréquences restent strictement au-dessus des ordonnées. La fenêtre doit grandir. À pas fixé, en revanche, la fenêtre seule suffit, hors d'un ensemble dénombrable de pas (Proposition 3.5).
 \end{enumerate}
 
 Nous montrons aussi que la positivité à la base de la construction est équivalente à RH, sous plusieurs formes, et nous démontrons (assisté par ordinateur) des régions inconditionnelles où elle vaut. La convergence du point 3 est le \textbf{Théorème d'Anulios} (Théorème 3.2). Enfin, nous démontrons que l'opérateur limite existe et est unique à équivalence unitaire près (§ 5.3), et nous conjecturons que seuls les poids premiers peuvent le porter (Conjecture d'Anulios) (§ 5).
@@ -179,7 +180,27 @@ $$\liminf_{h\to0}\ \omega_{2k-1}(h,a)^2\ \ge\ \gamma_k^2+c_k(a).$$
 
 L'argument utilise les écarts entre ordonnées consécutives, qui tendent vers $0$ [Lit], et le théorème d'échantillonnage de Beurling [Beu, Lan]. Il vaut pour tout $h$ et donne une borne uniforme en $h$.
 
-\textbf{Conséquence.} À fenêtre fixe, le raffinement seul n'atteint pas $\gamma_k$. La fenêtre doit grandir. Les deux limites sont nécessaires, et ensemble elles suffisent pour le Théorème 3.2.
+\textbf{Conséquence.} À fenêtre fixe, le raffinement seul n'atteint pas $\gamma_k$. La fenêtre doit grandir. La situation n'est pas symétrique : à pas fixé, la fenêtre seule suffit, hors d'un ensemble dénombrable de pas (Proposition 3.5). Le Théorème 3.2 fait varier les deux paramètres ; des deux limites, c'est $a\to\infty$ qui est indispensable.
+
+\subsection*{Proposition 3.5 (à pas fixé, la fenêtre suffit)}
+
+\textbf{Proposition 3.5.} Soit $E$ l'ensemble dénombrable des nombres $2\pi n/(\gamma-\gamma')$, où $n\ge1$ est entier et où $\gamma>\gamma'$ sont deux ordonnées de zéros, de signe quelconque. Pour tout pas $h>0$ hors de $E$ et tout $k\ge1$, le long des fenêtres $a_j=2^jh$, le pas $h$ restant fixé,
+
+$$\omega_{2k-1}(h,a_j),\ \omega_{2k}(h,a_j)\ \downarrow\ \gamma_k\qquad(j\to\infty).$$
+
+\emph{Statut : DÉMONTRÉ (sur papier), en utilisant RH (un théorème [Alp]) et [Lit]. Pas de certificat Lean.}
+
+La preuve écrit $M$ et $A$ comme les matrices de Toeplitz de deux mesures positives finies portées par les points $\gamma h$ du cercle, et teste le pinceau sur des noyaux de Fejér centrés en $\pm\gamma_lh$. On ne sait pas décider si un pas donné, par exemple $1/32$, appartient à $E$.
+
+\subsection*{Proposition 3.6 (B-splines de tout ordre)}
+
+\textbf{Proposition 3.6.} Soit $m\ge2$. On remplace les chapeaux par les B-splines cardinales d'ordre $m$ (degré $m-1$) de pas $h$, à support dans $[-a,a]$ ; l'ordre $m=2$ redonne les chapeaux. Alors la matrice $M$ correspondante est définie positive, les fréquences du pinceau vérifient encore
+
+$$\omega_{2k-1}(h,a)\ \ge\ \gamma_k,$$
+
+et la Proposition 3.5 vaut pour ces bases.
+
+\emph{Statut : DÉMONTRÉ (sur papier), en utilisant RH (un théorème [Alp]) ; la preuve est celle du Théorème 3.1. Le certificat Lean du Théorème 3.1 porte sur les chapeaux ($m=2$) seulement. Nous n'affirmons pas le Théorème 3.2 pour $m>2$.}
 
 \section*{4. Positivité, RH et régions inconditionnelles}
 
@@ -248,10 +269,11 @@ Pour tout ensemble fini de premiers $S$, les propriétés suivantes sont équiva
 \begin{enumerate}
 \item RH ;
 \item la fonction $\tau\mapsto G_{S,\tau}(0)$ est complètement monotone sur $]0,\infty[$ ;
-\item pour tout $\tau>0$ et tout $K$, la matrice de Hankel $(m_{i+j}(\tau))_{0\le i,j\le K}$, avec $m_k(\tau)=(-1)^kg^{(k)}(\tau)$ et $g(\tau)=G_{S,\tau}(0)$, est définie positive.
+\item pour tout $\tau>0$ et tout $K$, la matrice de Hankel $(m_{i+j}(\tau))_{0\le i,j\le K}$, avec $m_k(\tau)=(-1)^kg^{(k)}(\tau)$ et $g(\tau)=G_{S,\tau}(0)$, est définie positive ;
+\item il existe un $\tau_0>0$ tel que, pour tout $K$, la matrice de Hankel $(m_{i+j}(\tau_0))_{0\le i,j\le K}$ soit semi-définie positive.
 \end{enumerate}
 
-À $\tau$ fixé, l'implication $\Leftarrow$ est ouverte.
+Une seule température suffit donc : RH équivaut à la positivité de toutes les matrices de Hankel en un seul $\tau_0$. Le sens $(4)\Rightarrow(1)$ utilise le théorème de Landau–Pringsheim–Widder [Wid].
 
 \emph{Statut : DÉMONTRÉ, dans les deux sens. La fonction de flot de chaleur $G_{S,\tau}$ est définie en D7 ci-dessus. Pas encore de certificat Lean.}
 
@@ -487,7 +509,9 @@ Les pinceaux présents partagent avec ces travaux deux traits : l'usage de la fo
 \item la partie finie est certifiée formellement en Lean 4.
 \end{itemize}
 
-L'angle suivi ici tient en quatre points. La discrétisation par chapeaux dyadiques ramène la question à des pinceaux de Toeplitz finis, dont la convergence vers les ordonnées est démontrée (Théorème 3.2). L'obstruction à fenêtre fixe (Théorème 3.4) montre que la fenêtre doit grandir : le raffinement seul n'atteint pas les ordonnées. La rigidité des poids premiers (§ 5.4–5.5) pose la question des poids qui peuvent porter la positivité, et la résout dans le cas sommable ; la partie finie et la convergence sont certifiées formellement en Lean 4, sous des hypothèses nommées (§ 2.3, § 8).
+Que très peu de nombres premiers suffisent à approcher les premières ordonnées avec une grande précision est connu, sous une forme bien plus forte que notre Table 2 : avec les seuls nombres premiers jusqu'à $13$, Connes, Consani et Moscovici approchent les cinquante premiers zéros, le premier avec une erreur de l'ordre de $10^{-55}$ [CCM]. La Table 2 est donc une illustration, non une nouveauté ; ce que le pinceau y ajoute, c'est que ses fréquences sont des majorants des ordonnées.
+
+L'angle suivi ici tient en quatre points. La discrétisation par chapeaux dyadiques ramène la question à des pinceaux de Toeplitz finis, dont la convergence vers les ordonnées est démontrée (Théorème 3.2). L'obstruction à fenêtre fixe (Théorème 3.4) montre que la fenêtre doit grandir : le raffinement seul n'atteint pas les ordonnées ; à pas fixé, au contraire, la fenêtre seule suffit, hors d'un ensemble dénombrable de pas (Proposition 3.5). La rigidité des poids premiers (§ 5.4–5.5) pose la question des poids qui peuvent porter la positivité, et la résout dans le cas sommable ; la partie finie et la convergence sont certifiées formellement en Lean 4, sous des hypothèses nommées (§ 2.3, § 8).
 
 \section*{8. Reproductibilité}
 
@@ -520,11 +544,32 @@ $(2,1/64)$ & 14,16433 (+0,030) & 14,16470 (+0,030) & 21,13201 (+0,110) & 21,1346
 \bottomrule
 \end{tabular}}
 \end{center}
+
+\textbf{Ce que mesurent les écarts de la Table 1.} Ces écarts viennent surtout du maillage, et non de la fenêtre : entre $(2,1/32)$ et $(2,1/64)$, diviser le pas par deux les divise par un facteur compris entre $3$ et $3{,}8$. Une lecture en est la suivante. La transformée de Fourier d'un chapeau ne décroît que comme $\gamma^{-2}$ ; la forme de Weil voit alors les zéros proches des fréquences repliées $\gamma_k+2\pi n/h$. \emph{Statut : MESURÉ ; la lecture par le repliement n'est pas un énoncé démontré.}
+
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.9\linewidth]{figures/figure_feuille_fr.png}
 \caption{Les fréquences du pinceau, calculées à partir des seuls nombres premiers, descendent sur les ordonnées $\gamma_1,\gamma_2,\gamma_3$ le long de la chaîne emboîtée de la Table~1.}
 \end{figure}
+
+\textbf{Table 2. Le même pinceau sur des B-splines cubiques.} Même forme de Weil, mêmes nombres premiers ; seuls les chapeaux sont remplacés par les B-splines cubiques ($m=4$ dans la Proposition 3.6). Entrées : $\omega_k-\gamma_{\lceil k/2\rceil}$. La dernière ligne est une petite fenêtre, où le seul nombre premier présent est $2$. Calcul à 50 et à 80 chiffres (identiques sur les chiffres imprimés). \emph{Statut : calculé (MESURÉ) ; non certifié (ni arithmétique d'intervalles, ni Lean).} Les valeurs sont dans \url{numerics/table2_omega.csv}.
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+$(a,h)$ & $\omega_1-\gamma_1$ & $\omega_2-\gamma_1$ & $\omega_3-\gamma_2$ & $\omega_4-\gamma_2$ & $\omega_5-\gamma_3$ & $\omega_6-\gamma_3$ \\
+\midrule
+$(1,1/16)$ & $1{,}91\cdot10^{-4}$ & $2{,}07\cdot10^{-4}$ & $4{,}37\cdot10^{-3}$ & $4{,}45\cdot10^{-3}$ & $2{,}07\cdot10^{-2}$ & $2{,}24\cdot10^{-2}$ \\
+$(1,1/32)$ & $3{,}96\cdot10^{-6}$ & $4{,}00\cdot10^{-6}$ & $6{,}28\cdot10^{-5}$ & $6{,}47\cdot10^{-5}$ & $2{,}48\cdot10^{-4}$ & $2{,}59\cdot10^{-4}$ \\
+$(2,1/32)$ & $1{,}72\cdot10^{-6}$ & $1{,}80\cdot10^{-6}$ & $3{,}26\cdot10^{-5}$ & $3{,}28\cdot10^{-5}$ & $8{,}71\cdot10^{-5}$ & $9{,}39\cdot10^{-5}$ \\
+$(1/2,1/128)$ & $5{,}03\cdot10^{-5}$ & $6{,}36\cdot10^{-4}$ & $7{,}93\cdot10^{-3}$ & $3{,}72\cdot10^{-2}$ & $7{,}13\cdot10^{-2}$ & $2{,}06\cdot10^{-1}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+À la fenêtre $a=2$, qui ne fait entrer que les nombres premiers jusqu'à $53$, la première fréquence vaut $14{,}1347269$, à $1{,}7\cdot10^{-6}$ au-dessus de $\gamma_1$. D'après la Proposition 3.6, toutes ces valeurs sont des majorants des ordonnées. Elles ne changent rien à la Table 1 : le pinceau que certifie Lean est celui des chapeaux.
 
 \medskip\noindent\rule{\linewidth}{0.4pt}\medskip
 
@@ -541,6 +586,8 @@ $(2,1/64)$ & 14,16433 (+0,030) & 14,16470 (+0,030) & 21,13201 (+0,110) & 21,1346
 \item \textbf{[Beu]} A. Beurling, « Balayage of Fourier–Stieltjes transforms » et « Interpolation for an interval in $\mathbb R^1$ », dans \emph{The Collected Works of Arne Beurling}, vol. 2, \emph{Harmonic Analysis}, éd. L. Carleson, P. Malliavin, J. Neuberger et J. Wermer, Birkhäuser, Boston, 1989, 341–365 [à vérifier : pages].
 \item \textbf{[Lan]} H. J. Landau, « Necessary density conditions for sampling and interpolation of certain entire functions », \emph{Acta Math.} 117 (1967), 37–52.
 \item \textbf{[DH]} H. Davenport et H. Heilbronn, « On the zeros of certain Dirichlet series », \emph{J. London Math. Soc.} 11 (1936), 181–185 et 307–312 [à vérifier : pages].
+\item \textbf{[CCM]} A. Connes, C. Consani et H. Moscovici, « Zeta Spectral Triples », prépublication arXiv:2511.22755, 27 novembre 2025.
+\item \textbf{[Wid]} D. V. Widder, \emph{The Laplace Transform}, Princeton University Press, Princeton, 1941. Chap. II, Th. 5b : pour une mesure positive, le point réel de l'axe de convergence est une singularité.
 \item \textbf{[CC1]} A. Connes et C. Consani, « Weil positivity and trace formula, the archimedean place », \emph{Selecta Math. (N.S.)} 27 (2021), article n° 77 [à vérifier : numéro d'article].
 \item \textbf{[CC2]} A. Connes et C. Consani, « Spectral triples and ζ-cycles », \emph{Enseign. Math.} 69 (2023), 93–148 [à vérifier : c'est l'article que je crois visé par « réalisations spectrales des zéros » ; volume et pages].
 \item \textbf{[CM]} A. Connes et H. Moscovici, « The UV prolate spectrum matches the zeros of zeta », \emph{Proc. Natl. Acad. Sci. USA} 119 (2022), n° 22, e2123174119 [à vérifier : numéro].

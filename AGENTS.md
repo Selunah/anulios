@@ -62,7 +62,7 @@ Lean checks each theorem with exactly the arguments shown in its statement.
 - `PROVEN-ON-PAPER` and `PROVEN-COMPUTER-ASSISTED` results are not formally verified in Lean.
 - `CONJECTURE` lines (the Anulios conjecture) are open.
 - `IN-PROGRESS` lines are not finished. In particular, the Lean formalization of the identification of the spectral points Γ with the zero ordinates (statements E2 and E3 of the paper) is in progress.
-- `MEASURED` values (Table 1, the measured minima of Section 6) are numerical evaluations, not proofs.
+- `MEASURED` values (Table 1, Table 2, the measured minima of Section 6) are numerical evaluations, not proofs.
 
 ## Reading the Lean names
 

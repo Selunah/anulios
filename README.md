@@ -14,6 +14,8 @@ Those frequencies descend onto the Riemann zeros.
 
 They come in pairs. On a narrow window, the first two are 14.857 and 14.891. Tighten the mesh, widen the window, and the vice closes: **14.16433 and 14.16470**, four ten-thousandths apart. The first Riemann ordinate is 14.1347. The next two travel the same way towards the second zero, the two after them towards the third.
 
+Now change one thing: replace the hat functions by cubic splines. Same primes, none beyond 53. The first frequency becomes **14.134727**, less than two millionths above the first zero (measured; Table 2 of the paper). The hats were holding the frequencies back; the window was not.
+
 No zero enters this computation. The horizontal lines on the figure are there to show where we land.
 
 ## What is it made of

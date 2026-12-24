@@ -37,6 +37,9 @@ Lean paths are relative to `lean/`. Expected `#print axioms` output for every `L
 | C27 | Sec. 6, front 2 | `IN-PROGRESS` | — | — |
 | C28 | Table 1 | `MEASURED` | — | — |
 | C29 | Sec. 6, front 2 (table) | `MEASURED` | — | — |
+| C30 | Prop 3.5 (fixed step: the window alone suffices) | `PROVEN-ON-PAPER` | — | — |
+| C31 | Prop 3.6 (B-splines of every order) | `PROVEN-ON-PAPER` | — | — |
+| C32 | Table 2 | `MEASURED` | — | — |
 
 ## Explicit hypotheses
 
@@ -346,7 +349,7 @@ Each line names the file where its proof, certificate script or statement is to 
 | C14 | Thm 3.4 (fixed-window obstruction) | `PROVEN-ON-PAPER` | For every a > 0 and k >= 1 there is c_k(a) > 0 with liminf_{h->0} omega_{2k-1}(h, a)^2 >= gamma_k^2 + c_k(a). Uses RH and the cited results [Lit], [Beu], [Lan]. | `proofs/pencil_bounds_convergence_obstruction.md` |  |
 | C15 | Prop 4.3 (Davenport-Heilbronn) | `PROVEN-ON-PAPER` | The Davenport-Heilbronn function has no real zero in ]0.205, inf[, and is >= 0.299 on [1/2, 1]. | `proofs/one_sided_lock_pole_free.tex` | Theorem B2 of the proof file. |
 | C16 | Thm 4.4 (heat-equation criterion) | `PROVEN-ON-PAPER` | U_S solves the heat equation, has the stated zero expansion, and RH holds iff U_S >= 0 on ]0, inf[ x R. | `proofs/heat_criterion_widder.tex`<br>`proofs/heat_criterion_both_directions.md` |  |
-| C17 | Thm 4.6 (heat flow at one point) | `PROVEN-ON-PAPER` | RH <=> tau -> G_{S,tau}(0) is completely monotone on ]0, inf[ <=> for every tau > 0 and every K, the Hankel matrix (m_{i+j}(tau))_{0<=i,j<=K}, m_k(tau) = (-1)^k g^(k)(tau), g(tau) = G_{S,tau}(0), is positive definite. | `proofs/heat_flow_one_point.md` | At a fixed tau, the implication <= is open. |
+| C17 | Thm 4.6 (heat flow at one point) | `PROVEN-ON-PAPER` | RH <=> tau -> G_{S,tau}(0) is completely monotone on ]0, inf[ <=> for every tau > 0 and every K, the Hankel matrix (m_{i+j}(tau))_{0<=i,j<=K}, m_k(tau) = (-1)^k g^(k)(tau), g(tau) = G_{S,tau}(0), is positive definite <=> there is one tau_0 > 0 such that, for every K, the Hankel matrix (m_{i+j}(tau_0))_{0<=i,j<=K} is positive semidefinite. | `proofs/heat_flow_one_point.md` | One temperature suffices: Hamburger, then the Landau-Pringsheim-Widder theorem [Wid]. |
 | C19 | Sec. 5.2, E1 (triplet) | `PROVEN-ON-PAPER` | A triplet (Hilbert space, self-adjoint H, J) compressing onto the pencils, that is B(f,g) = <Jf,Jg>, B(f',g') = <HJf,HJg>, and HJf = -i J(f') for every C^2 compactly supported f, with J cyclic (dense range), exists iff RH holds. | `ARTICLE_EN.pdf`<br>`ARTICLE_FR.pdf` | Its core is C11 (LEAN-CERTIFIED); the passage to the triplet is on paper. The witness satisfies the intertwining. |
 | C20 | Sec. 5.2, E2 (spectrum) | `PROVEN-ON-PAPER` | For a triplet as in C19, the spectrum of H is the closure of the set of zero ordinates gamma (both signs); its eigenvalues are the ordinates, the weight of gamma being its multiplicity m_gamma. | `ARTICLE_EN.pdf`<br>`ARTICLE_FR.pdf` | Uses RH. The intertwining HJf = -i J(f') is needed: without it only H^2 is determined (|H| and -H compress onto the same pencils). |
 | C21 | Sec. 5.2, E3 (uniqueness up to unitary equivalence) | `PROVEN-ON-PAPER` | Two triplets as in C19 are unitarily equivalent: there is a unitary U with UH = H'U and UJ = J'. | `ARTICLE_EN.pdf`<br>`ARTICLE_FR.pdf` | Uses RH (through C20). |
@@ -358,6 +361,9 @@ Each line names the file where its proof, certificate script or statement is to 
 | C27 | Sec. 6, front 2 | `IN-PROGRESS` | Positivity of U_{2,3} on the strip 0 < beta < 2. | — |  |
 | C28 | Table 1 | `MEASURED` | Pencil frequencies omega_k(h, a) computed from the primes only, along the nested chain (1,1/16) -> (1,1/32) -> (2,1/32) -> (2,1/64). | `numerics/table1_pinceau.py` | Not certified (neither intervals nor Lean). numerics/. |
 | C29 | Sec. 6, front 2 (table) | `MEASURED` | Measured minima of sqrt(pi) U at Omega = 0 for beta = 16.92, 8, 4, 2, 1. | — |  |
+| C30 | Prop 3.5 (fixed step: the window alone suffices) | `PROVEN-ON-PAPER` | For every step h outside the countable set E = {2 pi n / (gamma - gamma') : n >= 1, gamma > gamma' zero ordinates of either sign}, omega_{2k-1}(h, a_j) and omega_{2k}(h, a_j) decrease to gamma_k along the windows a_j = 2^j h, the step h being fixed. Uses RH and [Lit]. | `proofs/pencil_bounds_convergence_obstruction.md` | It is not known whether a given step, for instance 1/32, belongs to E. |
+| C31 | Prop 3.6 (B-splines of every order) | `PROVEN-ON-PAPER` | For the pencil built on the cardinal B-splines of order m >= 2 and step h supported in [-a, a] (m = 2: the hats): M is positive definite, omega_{2k-1}(h, a) >= gamma_k, and C30 holds. Uses RH. | `proofs/pencil_bounds_convergence_obstruction.md` | Same proof as Thm 3.1. The Lean certificate C07 covers the hats (m = 2) only. |
+| C32 | Table 2 | `MEASURED` | Pencil frequencies on cubic B-splines, computed from the primes only, for (a, h) = (1,1/16), (1,1/32), (2,1/32) and (1/2,1/128). | `numerics/table2_pinceau_cubique.py` | Not certified (neither intervals nor Lean). By C31 the values are upper bounds for the ordinates, under RH. numerics/. |
 
 ## What is not claimed as proved
 

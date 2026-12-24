@@ -1,0 +1,3 @@
+# scelle 2026-12-23 15:21:30 avant execution (v1 ; valeurs deja mesurees le meme jour par un premier code, voir la prediction)
+fe449cf3c60a46844c96f139edc608f06c8acb5f779ec0ee3e7fc344ea5a28a6 *PREDICTION_TABLE2_v1.md
+8636b37b4756e8af4072ee15f4d4162b050a22cb29fc66643f9f8df691287699 *table2_pinceau_cubique.py
