@@ -1,0 +1,2 @@
+N = 66 : partie singuliere 0.065880 ; reste 0.304589 (J_Re <= 6.90024, J_Im <= 8.30304) ; sortie 7.25e-10 ; kappa 0.011889 ; B_66 <= 0.382358
+N = 34 : partie singuliere 0.126996 ; reste 0.587152 (J_Re <= 6.90024, J_Im <= 8.30304) ; sortie 7.25e-10 ; kappa 0.011889 ; B_34 <= 0.726036

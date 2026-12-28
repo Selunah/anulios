@@ -1,0 +1,23 @@
+% ============================================================== PAGE 1: the title, the big equation, the funnel
+\maketitle
+\thispagestyle{empty}
+\vspace{-4pt}
+\begin{grande}
+\begin{equation}\label{eq:grosse}
+\int_{\R}\Xi(\xi)^2\,\cP_R(\xi)\dd\mu_c(\xi)
+\;=\;
+\underbrace{W_\Lambda(Y_R)}_{=\,0}
+\;+\;
+2\sum_{n\ge 2}\bigl(\Lambda(n)-c(n)\bigr)\,n^{-1/2}
+\underbrace{\int_{-\pi/6}^{\pi/6}\operatorname{Re}R(\log n+i\theta)\,p_R(\theta)\dd\theta}_{=\,0\ \text{for every}\ n\,\ge\,2}
+\end{equation}
+\end{grande}
+
+\begin{center}
+\captionsetup{font=small}
+\includegraphics[width=0.46\textwidth]{figures/figure_entonnoir_modulaire_3d_dessus_en.png}
+\captionof{figure}{\emph{The modular funnel, seen from above.} Each tile is an image of the fundamental domain $\cF$ under the modular group $SL_2(\Z)$; the cusp $i\infty$ is at the centre, the real line on the circle. The coloured loop is the arc where the density lives, and its colour is the model density, proportional to $\Pmd=2\pi\sqrt{j}/|\eta|^{12}$. The point $\tau$ is placed at angle $2\pi\operatorname{Re}\tau$, like the nome $q=e^{2i\pi\tau}$, and at radius $1/(1+\sqrt{\operatorname{Im}\tau})$.}\label{fig:entonnoir}
+\end{center}
+
+\noindent\textbf{What this identity says.} On the left, the zeros of $\zeta$; on the right, the primes. The witness built in this text kills both terms on the right without the Riemann hypothesis: the measure $\mu_c$ of every admissible weight lives only on the real zeros of $\Xi$ (Theorem~A). With \RH{}, a known result [Alp], $\Lambda$ is then the only admissible weight: only the primes carry the Anulios operator (Corollary). Only one step is not proved on paper: the positivity of the density $p_R$, which is \statutPR. The objects of the identity are defined in the Sheet.
+\newpage

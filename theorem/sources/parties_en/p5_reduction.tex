@@ -1,0 +1,44 @@
+% ============================================================== 5. REDUCTION
+\section{From the witness to the support}\label{sec:reduction}
+
+\subsection{The shifted witnesses}
+
+\noindent On the real line, a witness cannot be blind to all primes (Proposition~\ref{prop:blaschke}). So we shift it into the complex plane. For $0\le\theta<\pi/2$, set
+\[
+f_\theta=\operatorname{Re}\Phi(\cdot+\tfrac{i\theta}2),\qquad
+g_\theta=\operatorname{Im}\Phi(\cdot+\tfrac{i\theta}2),\qquad
+W_c(Y_\theta):=W_c(f_\theta)+W_c(g_\theta).
+\]
+These are two real Schwartz functions. A direct computation gives:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \emph{the spectrum}: $|\widehat{f_\theta}|^2+|\widehat{g_\theta}|^2=\Xi(\xi)^2\bigl(\cosh^2\tfrac{\theta\xi}2+\sinh^2\tfrac{\theta\xi}2\bigr)=\Xi(\xi)^2\cosh(\theta\xi)$;
+\item \emph{the correlation}: $f_\theta*\tilde f_\theta+g_\theta*\tilde g_\theta=\operatorname{Re}R(\cdot+i\theta)$, by a contour shift in $R=\Phi*\Phi$.
+\end{itemize}
+The spectrum keeps a free margin: $\Xi^2\cosh(\theta\xi)\ge\Xi^2$. And $W_\Lambda(Y_\theta)=0$ without \RH, as in Lemma~\ref{lem:temoins}: the spectrum is a multiple of $\Xi^2$, which kills every zero.
+
+\paragraph{Averaging.} For a probability $\nu$ on $[0,r]$, $r<\pi/2$, set $Y_\nu=\int Y_\theta\dd\nu(\theta)$; its correlation is $\varphi_\nu(x)=\int\operatorname{Re}R(x+i\theta)\dd\nu(\theta)$ and its spectrum $\Xi^2\cP_\nu$, with $\cP_\nu(\xi)=\int\cosh(\theta\xi)\dd\nu(\theta)\ge1$.
+
+\subsection{Proof of Theorem A$'$}
+
+\begin{proof}[Proof]
+Since $\mu_c$ is tempered and $T_c=\widehat{\mu_c}$, the identity $W_c(Y_\nu)=\int\Xi^2\cP_\nu\dd\mu_c$ holds for this Schwartz witness: its spectrum decays like $e^{-(\pi/2-r)|\xi|}$, and the series of weights converges absolutely, by temperance and the decay $|R(\log n+i\theta)|\ll n^4e^{-2\pi n\cos r}$. The pole and archimedean terms being common to $W_c$ and $W_\Lambda$,
+\[
+\int_\R\Xi^2\cP_\nu\dd\mu_c\;=\;W_\Lambda(Y_\nu)+2\sum_{n\ge2}\bigl(\Lambda(n)-c(n)\bigr)n^{-1/2}\varphi_\nu(\log n)
+\;=\;2\sum_{n\ge2}\bigl(\Lambda(n)-c(n)\bigr)n^{-1/2}\varphi_\nu(\log n).
+\]
+This is identity~\eqref{eq:grosse} of the Sheet, for an arbitrary probability. By temperance, $2\bigl(|c(n)|+\Lambda(n)\bigr)n^{-1/2}\le4\log n+C_2$. On the left, $\Xi^2\cP_\nu\ge\Xi^2\ge m_I$ on $I\cup-I$, and $\ge0$ elsewhere. Hence
+\[
+m_I\,\mu_c(I\cup-I)\;\le\;\sum_{n\ge2}(4\log n+C_2)\,|\varphi_\nu(\log n)| . \qedhere
+\]
+\end{proof}
+
+\subsection{What remains to be done}
+
+\begin{coro}\label{cor:reduction}
+If there is a probability $\nu$ on $[0,r]$, $r<\pi/2$, such that $\int\operatorname{Re}R(\log n+i\theta)\dd\nu(\theta)=0$ for every $n\ge2$, then Theorem~A is true.
+\end{coro}
+\begin{proof}
+The right-hand side of Theorem~A$'$ vanishes for every compact $I$ where $\Xi\ne0$; hence $\mu_c(\{\Xi\neq0\})=0$.
+\end{proof}
+
+\noindent Everything is thus reduced to a \emph{moment problem}: find a positive measure on an arc that is blind to the values $R(\log n+i\theta)$ for all integers $n\ge2$ at once. An approximate cancellation would even suffice, with no rate. The rest of the text builds an exactly blind measure.

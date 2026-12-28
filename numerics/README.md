@@ -36,3 +36,12 @@ Les dix exécutions du tableau ont été relancées une par une, dans leur forme
 **Un drapeau à expliquer.** `OA_certif_globaux_sortie.txt` se termine par `CONTROLE_POINTS_OK = False`. Ce n'est pas une erreur d'exécution, et cela n'affecte aucune des valeurs certifiées. Ce contrôle demandait deux choses à la fois : que les encadrements calculés en trois points de Ω contiennent les valeurs obtenues par une évaluation flottante indépendante, et que leur largeur soit inférieure à 0,01. La première condition est remplie aux trois points ; la seconde ne l'est pas, les largeurs valant de 0,025 à 0,11. Le drapeau dit donc seulement que ces encadrements ponctuels sont plus larges que prévu. Le certificat, lui, ne s'en sert pas : il procède par bissection sur des intervalles de Ω, et ses marges sont établies indépendamment.
 
 **Note sur `OA_certif_globaux_sortie.txt`.** Sa ligne `CONTROLE_POINTS_OK = False` n'est pas une erreur du certificat. C'est un contrôle de cohérence annexe : en trois points (Ω = 0, 5 et 14,1347), l'évaluation flottante indépendante d'`OA_verif.py` tombe bien DANS l'encadrement par intervalles (« contenu = True » aux trois points), mais ces encadrements ponctuels sont plus larges (0,025 à 0,11) que le seuil de 0,01 fixé dans le script. Le certificat lui-même (`QUEUE_OK = True` et les trois plages) n'utilise pas ce contrôle.
+
+## Ajout du 26/12/2026 : `note_2026-12-26/`
+
+Les certificats de la note du 26 décembre (`NOTE_2026-12-26_FR.md`), un dossier par résultat, chacun avec son `README.md` (commande exacte, dépendances, durée, ce que la sortie certifie) :
+- `stone_ln5/` : positivité de Weil sur la fenêtre ½ log 5, sans RH (§ 1, C33) ;
+- `zero_enclosures/` : encadrement de γ₁, …, γ₆ par les puissances de premiers jusqu'à 11, sous RH (§ 3, C35) ;
+- `signed_rigidity/` : l'inégalité R(log 2) < R(0)/2 de la rigidité signée (§ 4, C36).
+
+Chaque sortie a été produite par le script publié, dans son dossier, le 26/12/2026.

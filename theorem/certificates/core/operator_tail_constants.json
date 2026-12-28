@@ -1,0 +1,6 @@
+{
+ "A": "750",
+ "KQ_queue": "0.382358",
+ "source_A": "../operator_tail/ (constant A of the a posteriori bound, operator route)",
+ "source_KQ_queue": "../operator_tail/ (upper bound of ||K Q_32||, first omitted degree 66)"
+}

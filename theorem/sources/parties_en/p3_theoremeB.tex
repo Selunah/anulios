@@ -1,0 +1,60 @@
+% ============================================================== 3. THEOREM B
+\section{Theorem B: signed rigidity}\label{sec:B}
+
+\noindent Theorem~B says that $\Lambda$ sits on the boundary of $\Cinf$ in a very particular way: one cannot move away from it on one side only. Its proof takes two theta witnesses.
+
+\subsection{The null witnesses}
+
+\begin{lemme}[theta witnesses are null, without \RH]\label{lem:temoins}
+Let $g=\sum_ja_j\delta_{x_j}$ be a finite combination of Dirac masses, with real coefficients $a_j$, and $F=(\Phi*g)*(\Phi*g)^{\sim}$. Then $W_\Lambda(\Phi*g)=0$.
+\end{lemme}
+\begin{proof}
+One has $\widehat F(\xi)=\Xi(\xi)^2\,\widehat g(\xi)\widehat g(-\xi)$, an entire function with exponential decay in the strip $|\operatorname{Im}\xi|\le1$ (Stirling, and convexity for $\zeta$; no zero is used). The explicit formula, established by moving the contour from $\operatorname{Re}s=1+\eps$ to $\operatorname{Re}s=-\eps$, gives $W_\Lambda(\Phi*g)=\sum_\rho\widehat F(\gamma_\rho)$ over \emph{all} non-trivial zeros, complex $\gamma_\rho$ allowed. But $\Xi(\gamma_\rho)=\xi(\rho)=0$: each term vanishes, whatever the multiplicity.
+\end{proof}
+
+\noindent The functional equation thus provides, for free, a family of null vectors for $W_\Lambda$. For an admissible weight $c$, one approximates $\Phi$ by $\chi(\cdot/k)\Phi$, of compact support; temperance (Proposition~\ref{prop:temperance}) ensures convergence of all series, and one gets
+\[
+0\;\le\;W_c(\Phi*g)\;=\;W_\Lambda(\Phi*g)-2\sum_{n\ge2}d_n\,(R*\varphi_g)(\log n)\;=\;-2\sum_{n\ge2}d_n\,(R*\varphi_g)(\log n),
+\]
+with $\varphi_g=g*\tilde g$ and $d_n=(c(n)-\Lambda(n))/\sqrt n$.
+
+\subsection{Two witnesses, two signs}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+\item \textbf{The witness $g=\delta$} gives $\sum_{n\ge2}R(\log n)\,d_n\le0$.
+\item \textbf{The witness $g=\delta_0-\delta_{\log2}$} gives $\sum_{n\ge2}\kappa_n\,d_n\ge0$, with
+\[
+\kappa_n\;=\;R\bigl(\log\tfrac n2\bigr)+R(\log 2n)-2R(\log n).
+\]
+\end{itemize}
+
+\begin{lemme}[signs of the kernels]
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em]
+\item $\Phi>0$, hence $R>0$. \emph{Elementary}: for $u\ge0$, each term of $\Phi$ equals $2\pi n^2e^{5u/2}(2\pi n^2e^{2u}-3)e^{-\pi n^2e^{2u}}>0$, since $2\pi>3$; and $\Phi$ is even.
+\item $\kappa_n>0$ for every $n\ge2$. This follows from the log-concavity of $R$, proved on paper (Lemma~\ref{lem:LC}), and the enclosure $R(\log2)/R(0)=0.0755\ldots<\tfrac12$, established in interval arithmetic. \emph{Computer-assisted, for this single enclosure.}
+\end{enumerate}
+\end{lemme}
+
+\begin{lemme}[log-concavity of theta]\label{lem:LC}
+$\Phi$ is strictly log-concave on the whole line: $\Phi''\Phi-\Phi'^2<0$ on $\R$. Consequently $R=\Phi*\Phi$ is log-concave.
+\end{lemme}
+\begin{proof}
+By parity, take $x\ge0$. Put $y=e^{2x}\ge1$ and $\Phi=\sum_{n\ge1}\varphi_n$, where $\varphi_n>0$ is the term of index~$n$. A direct computation gives $(\log\varphi_n)''<0$, and $(\log\varphi_1)''\le-4\pi y$. Expanding,
+\[
+\Phi''\Phi-\Phi'^2=\sum_n\varphi_n^2(\log\varphi_n)''+\sum_{m<n}\varphi_m\varphi_n\Bigl[(\log\varphi_m)''+(\log\varphi_n)''+\bigl((\log\varphi_m)'-(\log\varphi_n)'\bigr)^2\Bigr].
+\]
+The diagonal terms are negative. For $m<n$, the difference of slopes is at most $2\pi n^2y+1.829$; moreover $\varphi_m\le\varphi_1$ and $\varphi_n/\varphi_1\le1.914\,n^4e^{-\pi(n^2-1)y}$. Hence
+\[
+\frac{\Phi''\Phi-\Phi'^2}{\varphi_1^2}\;\le\;-4\pi y+F(y),\qquad F(y)=2\sum_{n\ge2}(n-1)\,1.914\,n^4e^{-\pi(n^2-1)y}\bigl(2\pi n^2y+1.829\bigr)^2 .
+\]
+Each term of $F$ decreases in $y$, and $F(1)\le3.594$ (the term $n=2$ equals $3.593$, the following ones less than $3\cdot10^{-5}$). So the quotient is at most $-4\pi+3.594<-8.9$ for every $x\ge0$, hence everywhere by parity: the first term of the series dominates all the rest. Finally, the convolution of two integrable log-concave functions on $\R$ is log-concave (classical theorem).
+\end{proof}
+\noindent\emph{Proof of (b).} Since $\log R$ is concave, $x\mapsto R(x+b)/R(x)$ decreases for every $b>0$. With $b=\log2$ and $x=\log(n/2)\ge0$, one gets $R(\log n)/R(\log\frac n2)\le R(\log2)/R(0)<\frac12$, hence $2R(\log n)<R(\log\frac n2)$ and $\kappa_n>R(\log2n)>0$. The proof of Lemma~\ref{lem:LC} is elementary and self-contained; its four numbers are evaluations rounded upwards.
+
+\begin{proof}[Proof of Theorem~B]
+If $d\ge0$ everywhere, the first witness and $R>0$ force $d=0$: this is the ``dominates'' direction, \emph{with no computation at all}. If $d\le0$ everywhere, the second witness and $\kappa_n>0$ force $d=0$: this is the ``dominated'' direction. The sign rule is obtained by isolating $n=2$ in the second witness, then in the first.
+\end{proof}
+
+\paragraph{Certification.} The deduction is \LEAN, with no hypothesis that uses \RH: summability of the series is a theorem (decay of $R$ and temperance), and the hypothesis on the witnesses is replaced by the explicit formula on the two theta witnesses. The ``dominates'' direction uses only $R>0$. The ``dominated'' direction also uses the log-concavity of $R$, a named hypothesis of the module, proved on paper (Lemma~\ref{lem:LC}), and the enclosure $R(\log2)<\frac12R(0)$, its only numerical input.
+
+\paragraph{What it says.} One-sided rigidity does not see the zeros. It rests only on the family of null vectors given by the functional equation, and on two shape properties of theta: its positivity and its log-concavity, which the first term of the series imposes on its own. What remains, for an arbitrary admissible weight, is a deviation of mixed signs; Theorem~A handles it by a completely different route.

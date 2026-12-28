@@ -1,0 +1,36 @@
+% ============================================================== 4. FOUNDATIONS
+\section{The foundations, without \RH}\label{sec:fondations}
+
+\noindent Four facts about $\Cinf$, all proved without \RH. They say what an admissible weight is, how much it can grow, and why the witnesses must leave the real line.
+
+\paragraph{Vocabulary.} A \emph{state} at window $t>0$ is a combination $X=\sum_kD_k\,|F_k\rangle\langle F_k|$, with $D_k\ge0$ and $F_k$ real in $C_c^\infty(]-t,t[)$; its \emph{correlation} is $\varphi_X=\sum_kD_k\,F_k*\tilde F_k$, its \emph{spectrum} $S_X=\sum_kD_k|\widehat{F_k}|^2\ge0$. The \emph{ground terms} $b(X)$ are the part of $W$ common to all weights: the pole and the archimedean place (\S\,\ref{sec:cadre}). Thus $W_c(X)=b(X)-2\sum_{n\ge2}c(n)\,n^{-1/2}\varphi_X(\log n)$. The state is \emph{blind} if $\varphi_X(\log n)=0$ for every $n\ge2$ (only $n<e^{2t}$ matter): then $W_c(X)=b(X)$ for every weight $c$.
+
+\begin{prop}[weights are measures]\label{prop:moments}
+The map $c\mapsto\mu_c$ is a bijection from $\Cinf$ onto the set $\mathcal M_{\mathrm{even}}$ of positive, even, tempered measures that have, against the blind states, the same moments as the ground terms (pole and archimedean place). Uniqueness of $\Lambda$ becomes a question of determinacy of moments: $\Cinf=\{\Lambda\}$ if and only if $\mathcal M_{\mathrm{even}}$ has a single element.
+\end{prop}
+\noindent\DEM{} without \RH.
+
+\begin{prop}[temperance]\label{prop:temperance}
+There is an absolute constant $C$ such that, for every admissible weight $c$ and every $n\ge2$,
+\[
+|c(n)|\;\le\;\sqrt n\,(\log n+C).
+\]
+\end{prop}
+\noindent\DEM{} without \RH. \emph{Idea.} One tests the positivity of $W_c$ against functions concentrated near $0$ and $\pm\log n$; the pole and the archimedean place then bound $c(n)\,n^{-1/2}$. The bound is uniform over $\Cinf$: it is what makes any growth assumption superfluous, in Theorem~B as in the Corollary.
+
+\begin{prop}[obstruction for compact supports]\label{prop:blaschke}
+No non-zero theta witness $\Phi*g$, with $g$ of compact support, is blind to all primes. The reason is arithmetic: $\sum_p1/p=\infty$, and a function of exponential type cannot vanish on so dense a sequence without being zero.
+\end{prop}
+\noindent\DEM; the finite part is \LEAN. This is what forces the witnesses to be shifted into the complex plane: on the real line, complete blindness is impossible.
+
+\begin{prop}[local criticality, and correctors]\label{prop:criticite}
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em]
+\item For every compact interval $I$ and every $t>0$, $\mu_c(I\cup-I)\le\beta_I(t)$, where
+\[
+\beta_I(t)\;=\;\inf\bigl\{\,b(X)\ :\ X\ \text{a blind state at window}\ t,\ S_X\ge1\ \text{on}\ I\,\bigr\}
+\]
+depends only on the ground terms, and decreases in $t$. The measure $\mu_c$ is therefore carried by a closed set defined without the zeros.
+\item For each $n\ge2$, there are two states $e_n^+$ and $e_n^-$ at window $t$ (as soon as $n<e^{2t}$), with correlation $\pm1$ at the point $\log n$ and zero at the other $\log m$, and ground terms at most $2\log n+C$. Only one of them is used at each $n$, according to the sign of the value to be erased.
+\end{enumerate}
+\end{prop}
+\noindent\DEM{} without \RH. A single corrector serves at each $n$: its cost, $2\log n+C$, added to the weight $2\Lambda(n)n^{-1/2}\le2\log n$ of $\Lambda$, gives $2\log n+(2\log n+C)=4\log n+C_2$, the factor of Theorem~A$'$. Temperance also gives it directly (\S\,\ref{sec:reduction}).

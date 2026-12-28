@@ -1,0 +1,69 @@
+% ============================================================== § 8: reproducibility
+\section*{8. Reproducibility}
+\addcontentsline{toc}{section}{8. Reproducibility}
+
+\textbf{Lean.}
+
+\begin{itemize}
+\item Lean \texttt{v4.33.0}, with Mathlib pinned at a given commit, recorded in the lake manifest of the \url{lean/} directory.
+\item Every certified declaration prints its axioms. All of them use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The certified modules contain no \texttt{sorry}.
+\item The statements, their Lean names and their exact Lean text are listed in \texttt{CLAIMS.md} and \texttt{claims.json}.
+\item A single command, \texttt{verify.py}, rebuilds the project and checks them. It prints the axioms and the hashes, and reports whether all the claims are verified.
+\item Theorems that use RH take as explicit hypothesis \texttt{hRH : RiemannHypothesis}, the Mathlib statement, the public proof of RH being cited as [Alp].
+\end{itemize}
+
+\textbf{Statements still in progress.} The identification of $\Gamma$ with the ordinates (see § 5.2) is not yet formalized. The file \texttt{CLAIMS.md} lists its status as in progress.
+
+\textbf{Numerics.} The scripts in the \url{numerics/} folder reproduce the numerical values quoted in the paper: the interval certificates of Theorems 4.2 and 4.5, and the measured values of § 6. The interval certificates use interval arithmetic with outward rounding. Each certificate comes with its predicted output and its recorded output.
+
+\textbf{Table 1. Frequencies of the pencil, computed from the primes alone.} Dyadic hat basis; Weil form made of the pole, the archimedean term and the atoms $\Lambda(n)/\sqrt n$; no zero of $\zeta$ enters it. Entries: $\omega_k(h,a)$, with $\omega_k-\gamma_{\lceil k/2\rceil}$ in parentheses ($\gamma_1=14.1347\ldots$, $\gamma_2=21.0220\ldots$, $\gamma_3=25.0109\ldots$, used only for this comparison). Nested chain $(1,1/16)\to(1,1/32)\to(2,1/32)\to(2,1/64)$. Computed at 60 and at 110 digits (identical on the printed digits). \emph{Status: computed (MEASURED); not certified (neither interval arithmetic nor Lean).} The values are in \url{numerics/table1_omega.csv}.
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+$(a,h)$ & $\omega_1$ & $\omega_2$ & $\omega_3$ & $\omega_4$ & $\omega_5$ & $\omega_6$ \\
+\midrule
+$(1,1/16)$ & 14.85662 (+0.722) & 14.89131 (+0.757) & 23.35433 (+2.332) & 23.43880 (+2.417) & 29.00208 (+3.991) & 29.17750 (+4.167) \\
+$(1,1/32)$ & 14.37735 (+0.243) & 14.37821 (+0.243) & 21.77980 (+0.758) & 21.80852 (+0.786) & 26.34623 (+1.335) & 26.38399 (+1.373) \\
+$(2,1/32)$ & 14.24512 (+0.110) & 14.24848 (+0.114) & 21.40212 (+0.380) & 21.40291 (+0.381) & 25.55822 (+0.547) & 25.57334 (+0.562) \\
+$(2,1/64)$ & 14.16433 (+0.030) & 14.16470 (+0.030) & 21.13201 (+0.110) & 21.13463 (+0.113) & 25.18699 (+0.176) & 25.18880 (+0.178) \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\textbf{What the gaps of Table 1 measure.} These gaps come mostly from the mesh, not from the window: between $(2,1/32)$ and $(2,1/64)$, halving the step divides them by a factor between $3$ and $3.8$. One reading is the following. The Fourier transform of a hat decays only like $\gamma^{-2}$; the Weil form then sees the zeros close to the folded frequencies $\gamma_k+2\pi n/h$. \emph{Status: MEASURED; the reading by folding is not a proved statement.}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/figure_feuille_en.png}
+\caption{The frequencies of the pencil, computed from the primes alone, descend onto the ordinates $\gamma_1,\gamma_2,\gamma_3$ along the nested chain of Table~1.}
+\end{figure}
+
+\textbf{Table 2. The same pencil on cubic B-splines.} Same Weil form, same primes; only the hats are replaced by the cubic B-splines ($m=4$ in Proposition 3.6). Entries: $\omega_k-\gamma_{\lceil k/2\rceil}$. The last row is a small window, where the only prime present is $2$. Computed at 50 and at 80 digits (identical on the printed digits). \emph{Status: computed (MEASURED); not certified (neither interval arithmetic nor Lean).} The values are in \url{numerics/table2_omega.csv}.
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+$(a,h)$ & $\omega_1-\gamma_1$ & $\omega_2-\gamma_1$ & $\omega_3-\gamma_2$ & $\omega_4-\gamma_2$ & $\omega_5-\gamma_3$ & $\omega_6-\gamma_3$ \\
+\midrule
+$(1,1/16)$ & $1.91\cdot10^{-4}$ & $2.07\cdot10^{-4}$ & $4.37\cdot10^{-3}$ & $4.45\cdot10^{-3}$ & $2.07\cdot10^{-2}$ & $2.24\cdot10^{-2}$ \\
+$(1,1/32)$ & $3.96\cdot10^{-6}$ & $4.00\cdot10^{-6}$ & $6.28\cdot10^{-5}$ & $6.47\cdot10^{-5}$ & $2.48\cdot10^{-4}$ & $2.59\cdot10^{-4}$ \\
+$(2,1/32)$ & $1.72\cdot10^{-6}$ & $1.80\cdot10^{-6}$ & $3.26\cdot10^{-5}$ & $3.28\cdot10^{-5}$ & $8.71\cdot10^{-5}$ & $9.39\cdot10^{-5}$ \\
+$(1/2,1/128)$ & $5.03\cdot10^{-5}$ & $6.36\cdot10^{-4}$ & $7.93\cdot10^{-3}$ & $3.72\cdot10^{-2}$ & $7.13\cdot10^{-2}$ & $2.06\cdot10^{-1}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+At the window $a=2$, which lets in only the primes up to $53$, the first frequency is $14.1347269$, which is $1.7\cdot10^{-6}$ above $\gamma_1$. By Proposition 3.6, all these values are upper bounds for the ordinates. They change nothing in Table 1: the pencil certified by Lean is the pencil of hats.
+
+\textbf{The theorem (Part I).}
+
+\begin{itemize}
+\item \textbf{Lean.} The deduction of Theorem~B (§ \ref{sec:B}). The final deduction of Theorem~A, under named hypotheses (module \texttt{KHS.Note.TheoremA}, file \url{lean/KHS/Note/TheoremA.lean}): the almost-everywhere form and the support form of Corollary~\ref{cor:reduction}, Theorem~A$'$, the factor $\cP_\nu\ge1$ and the folding. The witness identity and the existence of the blind density are named hypotheses there: they are not formalized. Same rules as above: no \texttt{sorry}, the three standard axioms, no hypothesis that uses \RH.
+\item \textbf{The certificate.} The scripts of the interval-arithmetic certificate of the positivity of $p_R$ (§ \ref{sec:verrou}) are in the folder \url{theorem/certificates/} of the repository (subfolders \url{core/} and \url{operator_tail/}), with their predicted and recorded outputs; the positivity of $p_R$ is \statutPR.
+\item \textbf{The modular form.} The numerical checks of § \ref{ssec:modulaire} (moments, corner constant, radii of analyticity, multiplier) are reproducible in a few seconds, in multiple precision.
+\item \textbf{Normalization of the scripts.} They use the normalization of the working notes: $\Phi_{\mathrm{scripts}}=\Phi/2$, $R_{\mathrm{scripts}}=R/4$ (hence $B_{\mathrm{scripts}}=B/4$). The quantities $p_R$, $\pmd$, $\cK$, $\eps_R$, the ratios and the radius $\pi/6$ are invariant.
+\end{itemize}
+

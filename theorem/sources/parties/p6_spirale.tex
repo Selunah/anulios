@@ -1,0 +1,154 @@
+% ============================================================== 6. LA SPIRALE
+\section{Le problème de moments sur la spirale}\label{sec:spirale}
+
+\subsection{Le noyau sur les entiers}
+
+\begin{prop}[identité de Bessel]\label{prop:bessel}
+Pour $s>0$,
+\[
+R(\log s)=\sum_{m\ge1}d(m)\,m^{-1/2}\,B(ms),\qquad
+B(s)=\sqrt s\,\Bigl[(2\pi s)^4K_0(2\pi s)-6(2\pi s)^3K_1(2\pi s)+9(2\pi s)^2K_0(2\pi s)\Bigr],
+\]
+où $d(m)$ est le nombre de diviseurs et $K_0,K_1$ les fonctions de Bessel modifiées. L'identité se prolonge à $s=ne^{i\theta}$, $|\theta|<\pi/2$, et
+\[
+R(\log s)=8\pi^4s^4e^{-2\pi s}\Bigl(1-\frac{49}{16\pi s}+\frac{873}{512\pi^2s^2}+O(s^{-3})\Bigr).
+\]
+\end{prop}
+\noindent\DEM. Les diviseurs entrent par le carré de la série thêta : c'est la seule porte de l'arithmétique dans tout le problème.
+
+\begin{prop}[bornes de Cauchy]
+Pour $0<r<\pi/2$ et $|\theta|\le r$, $|R(\log n+i\theta)|\le C_r\,n^4e^{-2\pi n\cos r}$. Sur le cercle $|z-\log n|=r$, le taux devient $2\pi\mu(r)$, avec $\mu(r)=\min_\varphi\operatorname{Re}e^{re^{i\varphi}}>0$ ; pour $0<r\le1$, $\mu(r)=e^{-r}$, atteint en $\varphi=\pi$. Pour $1<r<\pi/2$, ce point n'est plus un minimum et $\mu(r)<e^{-r}$ (par exemple $\mu(1{,}5)=0{,}0670<e^{-1{,}5}$).
+\end{prop}
+\noindent\DEM{} sans \RH.
+
+\subsection{La spirale, sa fermeture, et pourquoi $\zeta$ seule}
+
+D'après la Proposition~\ref{prop:bessel}, $R(\log n+i\theta)=8\pi^4n^4\,e^{4i\theta}z(\theta)^n\,(1+O(1/n))$, avec
+\[
+z(\theta)=e^{-2\pi e^{i\theta}} .
+\]
+Annuler tous les moments revient donc, au premier ordre, à annuler les $\int e^{4i\theta}z(\theta)^np(\theta)\dd\theta$ : un problème de moments sur la courbe $\theta\mapsto z(\theta)$.
+
+\begin{prop}[la fermeture]\label{prop:fermeture}
+Pour $\beta>0$, la courbe $z_\beta(\theta)=e^{-\beta e^{i\theta}}$, $|\theta|<\pi/2$, se referme ($z_\beta(\theta_1)=z_\beta(-\theta_1)$ pour un $\theta_1\in(0,\pi/2)$) si et seulement si $\beta>\pi$, et alors $\sin\theta_1=\pi/\beta$. Pour $\zeta$, $\beta=2\pi$ : la courbe se referme en $\theta_1=\pi/6$, au point $z_*=-e^{-\pi\sqrt3}$, avec un coin d'angle intérieur $2\pi/3$. On note $\Gamma=z([-\pi/6,\pi/6])$ et $\Omega$ son intérieur.
+\end{prop}
+\begin{proof}
+$\arg z_\beta(\theta)=-\beta\sin\theta$ et $|z_\beta(\theta)|=e^{-\beta\cos\theta}$ est pair ; la courbe se referme dès que $\beta\sin\theta_1=\pi$.
+\end{proof}
+
+\noindent Pour une fonction $L$ de Dirichlet de conducteur $q$, le même calcul donne $\beta=2\pi/q\le\pi$ dès que $q\ge2$ : la spirale ne se referme pas. Ce n'est pas un détail.
+
+\begin{prop}[garde-fou]\label{prop:gardefou}
+Soit $\chi$ un caractère primitif réel et pair de conducteur $q\ge229$. Le symbole archimédien de $L(s,\chi)$ est strictement positif sur $\R$ ; le poids nul est admissible pour $L(s,\chi)$, et sa mesure a pour support $\R$ tout entier. L'analogue du Théorème~A est donc \emph{faux} pour ces fonctions.
+\end{prop}
+\noindent\DEM{} sans hypothèse de Riemann généralisée. Toute preuve du Théorème~A doit donc se servir de $\beta=2\pi>\pi$, c'est-à-dire du conducteur~1.
+
+\begin{thm}[le rayon critique]
+Le rayon $\pi/6$ est critique : sur un arc $[-r,r]$ avec $r<\pi/6$, aucune mesure positive n'annule tous les moments du modèle (par approximation de Runge) ; à partir de $\pi/6$, la densité modèle du \S\,\ref{ssec:modulaire} existe.
+\end{thm}
+\noindent\DEM{} sur le modèle.
+
+\subsection{Le modèle est modulaire}\label{ssec:modulaire}
+
+\noindent Posons $\tau=ie^{i\theta}$. Alors $z(\theta)=e^{2i\pi\tau}=q$, le nome.
+
+\begin{prop}[le dictionnaire]\label{prop:dico}
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item L'arc $[-\pi/6,\pi/6]$ devient l'arc $\cA=\{e^{i\varphi}:\pi/3\le\varphi\le2\pi/3\}$, bas du domaine fondamental $\cF$ de $SL_2(\Z)$ ; $\theta=0$ correspond à $\tau=i$, $\theta=-\pi/6$ à $\rho+1$, et $\theta=+\pi/6$ à $\rho=e^{2i\pi/3}$. Quand $\theta$ croît, $\tau$ parcourt l'arc de droite à gauche et $\Gamma$ est parcourue dans le sens horaire, la pointe $q=0$ étant intérieure.
+\item $\Omega=q(\cF)\cup\{0\}$ : la pointe $i\infty$ va en $q=0$ ; les deux côtés verticaux $\operatorname{Re}\tau=\pm\frac12$, recollés par $\tau\mapsto\tau+1$, vont sur le segment $(z_*,0)$, la \emph{couture} : $\Omega$ est $q(\cF)$ recousu le long de ce segment.
+\item Le coin $z_*=q(\rho)$ est l'image du point elliptique d'ordre~3 ; son angle $2\pi/3$ est la somme des angles $\pi/3$ de $\cF$ en $\rho$ et en $\rho+1$.
+\item $\theta\mapsto-\theta$ est l'involution $S:\tau\mapsto-1/\tau$ restreinte à l'arc ; $e^{4i\theta}=\tau^4$ ; $\dd\theta=\dd\tau/(i\tau)$.
+\end{enumerate}
+\end{prop}
+
+\begin{thm}[le modèle est le théorème de Cauchy sur le domaine fondamental]\label{thm:M}
+Soit $G=E_4^{3/2}/\Delta$, la branche de $E_4^{1/2}$ valant $1$ à la pointe.
+\begin{enumerate}[label=(\roman*),leftmargin=1.6em,itemsep=2pt]
+\item $qG=E_4^{3/2}/\prod_{n\ge1}(1-q^n)^{24}$ est holomorphe et bornée sur $\Omega$, continue sur $\overline\Omega$, nulle seulement au coin, où elle se comporte comme $(q-z_*)^{3/2}$.
+\item $\displaystyle\int_\rho^{\rho+1}q(\tau)^n\,G(\tau)\dd\tau=\delta_{n,1}$ pour tout $n\ge1$, l'arc étant parcouru de $\rho$ à $\rho+1$.
+\item Sur l'arc, $\Pmd(\theta)\dd\theta:=-2\pi\,\tau^{-4}G(\tau)\dd\tau$ est réelle et strictement positive, et
+\[
+\Pmd(\theta)=2\pi\,\frac{|E_4(\tau)|^{3/2}}{|\Delta(\tau)|}=\frac{2\pi\sqrt{j(\tau)}}{|\eta(\tau)|^{12}} .
+\]
+\item $\int_{-\pi/6}^{\pi/6}e^{4i\theta}z(\theta)^n\,\Pmd(\theta)\dd\theta=2\pi\,\delta_{n,1}$ : $\Pmd$ annule tous les moments d'ordre $n\ge2$, et c'est, à un facteur près, la seule densité de $L^2$ qui le fasse.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+(i) $E_4$ et $\Delta$ sont $1$-périodiques ; $\Delta$ ne s'annule pas sur $\Hp$ et $q/\Delta$ est holomorphe non nulle en $q=0$. Dans $\overline\cF$, $E_4$ ne s'annule qu'en $\rho$ et $\rho+1$, avec un zéro simple ; $\Omega$ est simplement connexe et $E_4\ne0$ dedans, d'où la branche. Comme $q'(\rho)\ne0$, $E_4^{3/2}\sim c\,(q-z_*)^{3/2}$.
+
+(ii) On intègre $q^{n-1}\cdot(qG)$ sur le bord de $\cF\cap\{\operatorname{Im}\tau<Y\}$, parcouru dans le sens direct : l'arc de $\rho$ à $\rho+1$, puis les côtés et le haut. La fonction est holomorphe à l'intérieur et continue jusqu'aux coins ; les côtés verticaux se compensent par périodicité ; le segment du haut, parcouru de droite à gauche, donne l'opposé du coefficient constant de $q^{n-1}\cdot qG$, c'est-à-dire $-\delta_{n,1}$, puisque $qG=1+O(q)$. L'intégrale sur l'arc vaut donc $\delta_{n,1}$.
+
+(iii) Pour une forme $f$ de poids $k$ à coefficients réels, $f(-1/\tau)=\tau^kf(\tau)$ et $f(-\bar\tau)=\overline{f(\tau)}$ ; sur $|\tau|=1$, $\tau^{k/2}f(\tau)$ est donc réel. Avec $E_4(i)>0$ et $\Delta(i)>0$, on trouve, pour $\tau=e^{i\varphi}$ sur l'arc ouvert, $\arg E_4=\pi-2\varphi$, $\arg E_4^{1/2}=\pi/2-\varphi$ et $\arg\Delta=\pi-6\varphi$. Donc $\arg\bigl(-2\pi i\,\tau^{-3}E_4^{3/2}/\Delta\bigr)=0$. La forme en $\sqrt j$ vient de $|E_4|^3=j\,|\Delta|$.
+
+(iv) $e^{4i\theta}z^n\Pmd\dd\theta=-2\pi\,q^nG\dd\tau$, et $\theta$ croissant parcourt l'arc de $\rho+1$ à $\rho$ ; par (ii), l'intégrale vaut $-2\pi\int_{\rho+1}^{\rho}q^nG\dd\tau=2\pi\,\delta_{n,1}$. L'unicité est celle du noyau de $T_0$ (Théorème~\ref{thm:fredholm}).
+\end{proof}
+
+\paragraph{Normalisations.} $\Pmd$ est la forme \emph{brute} ; son intégrale vaut
+\[
+\cmod=\int_{-\pi/6}^{\pi/6}\Pmd(\theta)\dd\theta=3297{,}0461598149057555\ldots,
+\]
+et la densité modèle \emph{normalisée} est la probabilité $\pmd=\cmod^{-1}\Pmd$. La densité aveugle $p_R$ est, elle aussi, une probabilité ; le facteur $1+\eps_R$ est normalisé par $\int\eps_R\dd\theta=0$ (Théorème~\ref{thm:reduction}). Toutes les valeurs numériques de densité sont données pour $\pmd$ et $p_R$.
+
+\noindent\emph{Contrôle numérique.} Les moments $n=2,\dots,10$ sont nuls à $10^{-34}$ près (à $10^{-67}$ pour $n=2,3$), et le premier vaut $2\pi$. La constante de coin vaut $\pmd/\eps^{3/2}\to5{,}879956189544796$ (avec $\eps=\pi/6-|\theta|$), en accord avec deux calculs indépendants.
+
+\begin{coro}[ce que dit la forme modulaire]\label{cor:modulaire}
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=2pt]
+\item \emph{L'exposant $3/2$ est imposé.} Le facteur $\tau^4$ et $\dd\theta=\dd\tau/(i\tau)$ imposent le poids $-6$. La forme $G=E_4^{3/2}/\Delta$ porte le système de multiplicateurs $\chi(T)=+1$, $\chi(S)=-1$ : $G(\tau+1)=G(\tau)$ et $G(-1/\tau)=-\tau^{-6}G(\tau)$, et $G^2=E_4^3/\Delta^2$ est une forme usuelle de poids $-12$. Ce signe est nécessaire : avec $\chi(S)=+1$, le poids $-6$ forcerait $G(i)=-G(i)=0$. La formule des valences (celle de $G^2$, divisée par~2) donne $-\tfrac12=\operatorname{ord}_\infty G+\tfrac13\operatorname{ord}_\rho G+\tfrac12\operatorname{ord}_iG+\sum_p\operatorname{ord}_pG$, la somme portant sur les points intérieurs de $\cF$. Comme $G$ est holomorphe et univaluée sur $\Omega$, chaque $\operatorname{ord}_pG$ est un entier $\ge0$. La positivité interdit tout zéro sur l'arc ouvert, qui contient $i$ ; la normalisation impose $\operatorname{ord}_\infty G=-1$. Il reste $\tfrac13\operatorname{ord}_\rho G+\sum_p\operatorname{ord}_pG=\tfrac12$ : un zéro intérieur coûterait au moins~$1$, d'où $\operatorname{ord}_\rho G=3/2$, la moitié de l'ordre~3 du zéro de $j$ en $\rho$.
+\item \emph{La représentation conforme est explicite.} $j$ envoie $\Omega$ sur $\widehat\C\setminus[0,1728]$, et
+\[
+\phi_\Omega=\frac{E_6-E_4^{3/2}}{E_6+E_4^{3/2}}
+\]
+envoie $\Omega$ sur le disque, avec $\phi_\Omega(0)=0$, $\phi_\Omega(z_*)=1$ et $\phi_\Omega(q(i))=-1$. Sur l'arc, $\phi_\Omega=e^{i\alpha}$, avec $\sin(\alpha/2)=\sqrt{j/1728}$.
+\item \emph{La mesure harmonique vue de la pointe est $|E_4|^{1/2}\dd\theta$.} Comme $\Gamma$ est parcourue dans le sens horaire, $\alpha$ décroît de $2\pi$ à $0$ quand $\theta$ croît : $\dd\alpha/\dd\theta=-2\pi|E_4(ie^{i\theta})|^{1/2}<0$, et $\int_{-\pi/6}^{\pi/6}|E_4|^{1/2}\dd\theta=1$. Donc $\Pmd\dd\theta=|E_4/\Delta|\,|\dd\alpha|$.
+\item \emph{Analyticité au coin.} $\pmd/(1-\hat x^2)^{3/2}$, avec $\hat x=6\theta/\pi$, est analytique sur $|\theta\mp\pi/6|<0{,}7588$ : les zéros suivants de $E_4\circ\tau$ sont en $\theta=\pm\pi/3\pm i\ln\sqrt3$, à la distance $\sqrt{(\pi/6)^2+(\frac12\ln3)^2}=0{,}758876\ldots$ de $\pm\pi/6$. Au coin, elle vaut $0{,}787638670088593$. Et $F_0:=qG=(q-z_*)^{3/2}h(q)$, avec $h$ analytique et non nulle sur $|q-z_*|<0{,}1587$, le zéro suivant de $E_4$ étant en $q=-e^{-\pi/\sqrt3}$.
+\item \emph{Le poids orbifold.} En la variable $x=\pm\sqrt{j/1728}$ (signe de $\theta$), $\dd\theta=|x|^{-1/3}(1-x^2)^{-1/2}g(x)\dd x$, avec $g(x)=(2\pi\sqrt3\,|\eta(\tau)|^4)^{-1}>0$. La fonction $g$ est continue et höldérienne, mais \emph{n'est pas analytique en $x=0$} : $g(x)=g(0)+c_1|x|^{2/3}+O(|x|^{4/3})$ avec $c_1\ne0$, car $\frac{\dd}{\dd\theta}\log|\Delta(ie^{i\theta})|$ vaut $2\sqrt3\ne0$ en $\theta=\pi/6$ ($E_2(\rho)=2\sqrt3/\pi$). L'analyticité de (d) vaut en $\theta$, non en $x$.
+\end{enumerate}
+\end{coro}
+\noindent\DEM{} ; (a), (c), (d) et (e) sont aussi contrôlés numériquement. Tout ce qui sert au certificat (le $F_0$, le $\phi_\Omega$, le poids du coin) est donc une série en $q$, avec $|q|\le e^{-\pi\sqrt3}\approx4{,}3\cdot10^{-3}$ sur $\overline\Omega$.
+
+\subsection{Du modèle au vrai noyau : Fredholm}
+
+On pose, pour $p$ réelle paire de $L^2([-\pi/6,\pi/6])$ et $w$ hors de $\overline\Omega$,
+\[
+(T_0p)(w)=\int_{-\pi/6}^{\pi/6}\frac{e^{4i\theta}z(\theta)^2}{w-z(\theta)}\,p(\theta)\dd\theta,
+\qquad
+(T_Rp)(w)=\sum_{n\ge2}w^{1-n}\int_{-\pi/6}^{\pi/6}\frac{R(\log n+i\theta)}{8\pi^4n^4}\,p(\theta)\dd\theta ,
+\]
+et $T_\Delta=T_R-T_0$. La fonction $T_Rp$ est nulle si et seulement si $p$ est aveugle à tous les entiers $n\ge2$.
+
+\begin{lemme}[les points intérieurs]
+Les points $e^{-2\pi ms\,e^{i\theta}}$ qui apparaissent dans la représentation de Bessel, pour $m\ge2$ ou $s>1$, sont strictement intérieurs à $\Omega$.
+\end{lemme}
+\noindent\DEM{} (inégalités élémentaires ; cible naturelle pour une certification en Lean).
+
+\begin{prop}[$T_\Delta$ est compact]\label{prop:TDelta}
+Le noyau $\Delta K(w,\theta)$ de $T_\Delta$ vérifie $|\Delta K(w,\theta)|\le C\bigl(1+|\log|w-z(\theta)||\bigr)$. Sa seule singularité sur $\Gamma$ vient du premier terme correctif :
+\[
+\Delta K(w,\theta)\;\ni\;\frac{49}{16\pi}\,e^{3i\theta}\,w\Bigl[\log\Bigl(1-\frac{z(\theta)}w\Bigr)+\frac{z(\theta)}w\Bigr].
+\]
+Donc $T_\Delta$ est de Hilbert--Schmidt, donc compact.
+\end{prop}
+\noindent\DEM{} sans \RH.
+
+\begin{thm}[Fredholm d'indice $+1$]\label{thm:fredholm}
+$T_0$ est surjectif sur l'espace des fonctions holomorphes hors de $\overline\Omega$, nulles à l'infini et réelles-symétriques, de trace $L^2$ ; son noyau est exactement $\R\cdot\pmd$. Donc $T_0$, et avec lui $T_R=T_0+T_\Delta$, est de Fredholm d'indice $+1$. En particulier, \textbf{sans \RH, il existe une fonction réelle paire $p_R\ne0$ telle que}
+\[
+\int_{-\pi/6}^{\pi/6}\operatorname{Re}R(\log n+i\theta)\,p_R(\theta)\dd\theta=0\qquad\text{pour tout }n\ge2 .
+\]
+\end{thm}
+\begin{proof}[Idée]
+Par Plemelj, $T_0p=-2\pi i\,\mathcal P_-(\sigma_0p)$, avec $\sigma_0=\frac i{2\pi}e^{3i\theta}z$ et $\sigma_0\Pmd=iF_0$. On transporte sur le disque par la transformée de Cayley explicite $\phi_\Omega=(u-1)/(u+1)$, $u=E_6/E_4^{3/2}$ ; la symétrie réelle (réflexion de Schwarz $z\mapsto\bar z$, qui échange les deux moitiés de l'arc, $\theta\mapsto-\theta$) ramène le problème à l'intervalle $[-1,1]$ de la variable $x=\pm\sqrt{j/1728}$. Le noyau correspond aux fonctions entières, paires et réelles qui ont une croissance permise par le poids du coin : ce sont les constantes. La surjectivité s'obtient par une formule explicite, où apparaît la transformée de Hilbert sur $[-1,1]$, avec le poids $|x|^{-1/3}(1-x^2)^{-1/2}g(x)$ du Corollaire~\ref{cor:modulaire}\,(e). Les exposants $-1/3$ et $-1/2$ sont ceux des points elliptiques d'ordre~3 et~2 ; ils sont dans $(-1,1)$, et $g$ est continue, minorée et höldérienne, donc la transformée est bornée. Enfin, une perturbation compacte ne change pas l'indice.
+\end{proof}
+
+\begin{thm}[réduction au micro-verrou]\label{thm:reduction}
+\begin{enumerate}[label=(\roman*),leftmargin=1.6em]
+\item Si $p_R\ge0$, le Théorème~A est vrai (Corollaire~\ref{cor:reduction}). On replie la densité paire sur $[0,\pi/6]$ : comme $\operatorname{Re}R(x+i\theta)$ est paire en $\theta$, on prend $\nu=2p_R(\theta)\dd\theta$ sur $[0,\pi/6]$, une probabilité, et $r=\pi/6<\pi/2$.
+\item Soit $X_0$ l'espace des fonctions paires de $L^2([-\pi/6,\pi/6],\dd\theta)$ d'intégrale nulle, $S$ l'inverse à droite de $T_0$ donné par la formule explicite, normalisé par $\int(S\psi)/\Pmd\dd\theta=0$, et $\cK=\Pmd^{-1}\,S\,T_\Delta\,\Pmd$, qui ne dépend pas de la normalisation de $\Pmd$ et envoie $L^2$ dans $X_0$. Si $I+\cK$ est inversible sur $X_0$, la densité aveugle est
+\[
+p_R=\frac{(1+\eps_R)\,\pmd}{\lambda_R},\qquad \eps_R=-(I+\cK)^{-1}\cK\,1\in X_0,\qquad \lambda_R=\int(1+\eps_R)\,\pmd\dd\theta,
+\]
+et $p_R>0$ dès que $\|\eps_R\|_\infty<1$.
+\end{enumerate}
+\end{thm}
+\noindent\DEM. \emph{Mesuré} : la plus petite valeur propre de $I+\cK$ vaut $0{,}6168$ (comme $\cK$ n'est pas normal, sa plus petite valeur singulière, $\approx0{,}548$, est plus petite ; c'est elle qui donne la norme $1{,}826$ de l'inverse au \S\,\ref{sec:verrou}), et $1+\eps_R$ reste entre $0{,}873$ et $1{,}284$ sur tout l'arc ; avec $\int p_R=\int\pmd=1$, le rapport $p_R/\pmd=(1+\eps_R)/\lambda_R$ est entre $0{,}946$ et $1{,}392$, le maximum étant au coin ($1/\lambda_R\approx1{,}0839$). Mesuré par trois méthodes indépendantes.

@@ -1,0 +1,13 @@
+R1 : 27 cellules + coin ; sup|psi_res| <= [2.662e-15 +/- 9.96e-20] ; sup|d_s psi| <= [1.348e-11 +/- 3.59e-15] ; sup|d_s^2 psi| <= [1.586e-6 +/- 4.11e-10] ; [d_s psi]_0,9 <= [5.290e-7 +/- 2.60e-11] ; ||psi_res||_Y <= [5.290e-7 +/- 1.25e-11]
+  cellules qui dominent sup|d_s^2 psi| : [(0, '[1.59e-6 +/- 3.60e-9]'), (1, '[1.55e-6 +/- 2.20e-9]'), (12, '[1.48e-6 +/- 2.02e-9]')]
+MANQUE :
+  - constante C_S absente de constantes_certificat.json
+  - constante C_S2 absente de constantes_certificat.json
+  - constante A absente de constantes_certificat.json
+  - constante M absente de constantes_certificat.json
+  - constante inf_ptilde_sur_pmod absente de constantes_certificat.json
+  (indicatif) cible ||psi_res||_Y < 0,946/(C_S + C_S2 A M) = [0.000533 +/- 2.17e-7] pour A = 5, M = 1,8256 : tenue
+  (indicatif) cible ||psi_res||_Y < 0,946/(C_S + C_S2 A M) = [0.000280 +/- 7.38e-8] pour A = 10, M = 1,8256 : tenue
+  (indicatif) cible ||psi_res||_Y < 0,946/(C_S + C_S2 A M) = [2.93e-5 +/- 3.40e-8] pour A = 100, M = 1,8256 : tenue
+  (indicatif) cible ||psi_res||_Y < 0,946/(C_S + C_S2 A M) = [2.95e-7 +/- 1.07e-10] pour A = 10000, M = 1,8256 : NON tenue
+VERDICT : non conclu (ingredients manquants).

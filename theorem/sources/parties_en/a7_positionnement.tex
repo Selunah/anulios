@@ -1,0 +1,22 @@
+% ============================================================== § 7: positioning
+\section*{7. Positioning}
+\addcontentsline{toc}{section}{7. Positioning}
+
+Connes and Consani have studied Weil positivity, including the archimedean place and the trace formula [CC1], and the spectral realizations of the zeros of $\zeta$ [CC2]. Connes and Moscovici have studied the prolate wave operator and the zeros of $\zeta$ [CM].
+
+The present pencils share two features with these works: the use of Weil's explicit form on functions supported in a finite window, and the role of the window size. They differ from them in three concrete respects:
+
+\begin{itemize}
+\item the operators here are finite Gram pencils of hat functions and of their derivatives (step functions), built from the primes;
+\item their frequencies bound the ordinates from above, and are monotone under refinement and enlargement;
+\item the finite part is formally certified in Lean 4.
+\end{itemize}
+
+That very few primes are enough to approach the first ordinates to high accuracy is known, in a much stronger form than our Table 2: with the primes up to $13$ alone, Connes, Consani and Moscovici approximate the first fifty zeros, the first one with an error of the order of $10^{-55}$ [CCM]. Table 2 is therefore an illustration, not a novelty; what the pencil adds is that its frequencies are upper bounds for the ordinates.
+
+M. Suzuki has studied, by a different route, objects very close to ours. On the completion of the Weil form, he realizes the ordinates as the spectrum of differentiation [Suz1, Suz2]: our statements E1 and E2 recover this realization, and E3 gives its uniqueness; we see in this agreement, reached along two paths, support for both. On a finite window, he shows under RH that the eigenvalues of a first-order differentiation operator, equipped with a boundary condition, bound the ordinates from above and decrease to them as the window grows [Suz2, Th. 1.1]; our Theorems 3.1 and 3.2 establish the corresponding statement for finite, computable matrices, with different proofs. The results of the present text were obtained without relying on these works. Our construction chooses no boundary condition: the pencil is the single ratio $W(f')/W(f)$, it carries both parities at once, and each of its finite matrices already gives an upper bound.
+
+The angle taken here comes down to four points. The discretization by dyadic hat functions reduces the question to finite Toeplitz pencils, whose convergence to the ordinates is proved (Theorem 3.2). The obstruction at a fixed window (Theorem 3.4) shows that the window must grow: refinement alone does not reach the ordinates; at a fixed step, by contrast, the window alone is enough, outside a countable set of steps (Proposition 3.5). The rigidity of the prime weights (§ 5.4–5.5) raises the question of which weights can carry the positivity, and settles it in the summable case; the Corollary (Part I) settles it in general, under the sole dependence on the positivity of $p_R$; the finite part and the convergence are formally certified in Lean 4, under named hypotheses (§ 2.3, § 8).
+
+\textbf{For Part I.} Classical tools are cited by name when they predate 1950: Fredholm, Plemelj, Carathéodory, Runge, Hamburger, Hecke, Eisenstein, Dedekind. For recent work, a short reference. The positivity criterion of the explicit formula (\RH{} is equivalent to the positivity of $W_\Lambda$) is classical. The results of Part I were obtained without relying on the works cited in this section. The comparisons with Connes--Consani, Connes--Moscovici, Connes--Consani--Moscovici and Suzuki that appeared in the separate text of the theorem are the ones above: we keep here the wording of the paper, which is more precise.
+

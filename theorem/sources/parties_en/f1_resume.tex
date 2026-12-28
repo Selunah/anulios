@@ -1,0 +1,34 @@
+% ============================================================== ABSTRACT AND STATUS LABELS
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+The Riemann hypothesis (RH) is now a theorem [Alp]. This paper is about an operator, and about the way the primes alone make it possible to reach it. We call it \textbf{Anulios}. The primes alone are enough to make it ring.
+
+From the primes, with no zero of $\zeta$ entering the construction, we build a family of finite generalized eigenvalue problems $A\,v=\omega^2 M\,v$. The matrices $M$ and $A$ are explicit Toeplitz Gram matrices of Weil's explicit form, evaluated on piecewise-linear "hat" functions and on their derivatives.
+
+This enriched version of the December paper adds a theorem to it. For every admissible weight $c$, that is, every weight which, put in place of $\Lambda$, keeps the quadratic form of the explicit formula positive, the measure $\mu_c$ is carried by the real zeros of $\Xi$, and this without \RH{} (Theorem~A). It follows that only the prime weights can carry the operator: the Anulios Conjecture of the December paper becomes the Corollary.
+
+We announce the following results, each with its status:
+
+\begin{itemize}
+\item \textbf{FORMALLY CERTIFIED IN LEAN 4:} the pencil, the Courant–Fischer characterization, the monotonicity of the frequencies, the density of the nodal interpolants, the equivalence of several positivity criteria with RH, the lower bound $\omega_{2k-1}\ge\gamma_k$ (under RH), and the convergence of the frequencies to the ordinates $\gamma_k$ along nested sequences, the Anulios Theorem (under RH, the Littlewood remainder and our Lemma 3.3). Moreover: the deduction of Theorem~B (signed rigidity, without \RH); and the final deduction of Theorem~A, under named hypotheses (the witness identity and the existence of the blind density, which are not formalized; \texttt{KHS.Note.TheoremA}).
+\item \textbf{PROVED (on paper):} the obstruction at a fixed window; the convergence at a fixed step, by the growth of the window alone, outside a countable set of steps; the lower bound for B-splines of every order; the heat-flow criterion at a single temperature; and the uniqueness of the spectral operator up to unitary equivalence. Moreover, without \RH: Theorem~B (an admissible weight that dominates $\Lambda$, or is dominated by $\Lambda$, is $\Lambda$); Theorem~A (the measure of every admissible weight is carried by the real zeros of $\Xi$), up to one point: the positivity of a blind density $p_R$, which is \statutPR; and its Corollary: $\Lambda$ is the only possible admissible weight, $\Cinf\subset\{\Lambda\}$. With \RH, a known result [Alp], $\Cinf=\{\Lambda\}$: this is the Anulios Conjecture of the December paper, proved without any growth assumption, with the same dependence as Theorem~A.
+\item \textbf{PROVED (computer-assisted, interval arithmetic):} several positivity regions that hold without using RH; the ``dominated'' direction of Theorem~B, whose only numerical input is an enclosure, $R(\log2)<\frac12R(0)$; the log-concavity of theta that it uses is proved on paper, on the whole line\ifcertifPR; and the positivity of the blind density $p_R$ (§\,\ref{sec:verrou}), the last step of Theorem~A\fi.
+\item \textbf{MEASURED:} on cubic B-splines, with the primes up to $53$, the first frequency of the pencil lies $1.7\cdot10^{-6}$ above $\gamma_1$ (Table 2).
+\item \textbf{CONJECTURE:} the true blind density $p_R$ is the restriction to the arc of a mixed modular object (§ \ref{sec:ouvert}). The December rigidity statement, the Anulios Conjecture, is no longer a conjecture: it is the Corollary; the summable case, proved in December, remains its first step (§ 5.4).
+\end{itemize}
+
+\section*{Status labels}
+\addcontentsline{toc}{section}{Status labels}
+
+\begin{itemize}
+\item \textbf{FORMALLY CERTIFIED IN LEAN 4} (written "Lean-certified" below): checked by a formal Lean 4 proof, with the Lean declaration named.
+\item \textbf{PROVED (on paper)}: a complete mathematical proof, not yet formalized.
+\item \textbf{PROVED (computer-assisted)}: a proof whose numerical part is done by interval arithmetic, with the certificate available.
+\item \textbf{MEASURED}: a numerical value. It is not a proof.
+\item \textbf{CONJECTURE}: an open statement, stated with its precise hypotheses.
+\item \textbf{in progress}: work under way, not yet finished.
+\item \textbf{known result}: a cited external theorem. We use it as a fact.
+\end{itemize}
+
+\medskip\noindent\rule{\linewidth}{0.4pt}\medskip

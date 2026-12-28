@@ -1,0 +1,99 @@
+% ============================================================== 8. THE WELD, WITHOUT RH
+\section{The weld with Anulios, without \RH}\label{sec:soudure}
+
+\noindent Theorem~A says that no admissible weight puts mass outside the real zeros of $\Xi$. It remains to see that a weight whose measure lives on these zeros, with arbitrary positive masses, is $\Lambda$. This is proved without \RH{}: the possible zeros off the critical line enter nowhere. This is again a matter of the modular group: that of Jacobi's theta series.
+
+\paragraph{Notation.} $\Lambda_\zeta(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)$ and $\xi(s)=\tfrac12s(s-1)\Lambda_\zeta(s)$; $\xi$ is entire, $\xi(1-s)=\xi(s)$ and $\xi(1)=\tfrac12$. Write $Z_\R=\{\xi\in\R:\ \Xi(\xi)=0\}$, the ordinates of the zeros lying on the critical line, and, for $c\in\Cinf$, $\mu_c^{\circ}$ for the restriction of $\mu_c$ to $\R\setminus Z_\R$. Finally $\Theta(\xi)=\operatorname{Re}\psi(\tfrac14+\tfrac{i\xi}2)-\log\pi$ and
+\[
+\Phi_c(w)\;=\;\int_\R\frac{w}{w^2+\xi^2}\dd\mu_c(\xi).
+\]
+
+\subsection{Two lemmas on the measure of a weight}
+
+\begin{lemme}[local density]\label{lem:densite}
+There is an absolute constant $C_0$ such that, for every $c\in\Cinf$ and every $\xi_0\in\R$,
+\[
+\mu_c([\xi_0-1,\xi_0+1])\;\le\;C_0\bigl(1+\log(2+|\xi_0|)\bigr).
+\]
+\end{lemme}
+\begin{proof}
+Let $\eta\in C_c^\infty((-0.3,0.3))$ be even, non-negative, with integral $1$; then $\widehat\eta\ge\cos0.3>0.95$ on $[-1,1]$. With $u=\cos(\xi_0x)\,\eta$ and $v=\sin(\xi_0x)\,\eta$, the function $u*\tilde u+v*\tilde v=\cos(\xi_0x)\,(\eta*\tilde\eta)$ is supported in $[-0.6,0.6]\subset(-\log2,\log2)$: no term in $\log n$ enters, and $W_c(u)+W_c(v)$ reduces to the ground terms. On the one hand, by evenness of $\mu_c$, $W_c(u)+W_c(v)=\int|\widehat\eta(\xi-\xi_0)|^2\dd\mu_c(\xi)\ge0.9\,\mu_c([\xi_0-1,\xi_0+1])$. On the other hand, the pole is bounded by $2\cosh0.3$, and the archimedean term equals $\frac1{2\pi}\int|\widehat\eta(\xi-\xi_0)|^2\,\Theta(\xi)\dd\xi\le C\bigl(1+\log(2+|\xi_0|)\bigr)$, since $|\Theta(\xi)|\le\log(2+|\xi|)+C$.
+\end{proof}
+\noindent Neither the zeros nor \RH{} enter: the ground terms alone bound the local mass. In particular $\int\dd\mu_c/(1+\xi^2)<\infty$; $\Phi_c$ is holomorphic on $\operatorname{Re}w>0$, real on the real axis, and $\operatorname{Re}\Phi_c(\eps+i\xi_0)=\int\frac{\eps}{\eps^2+(\xi-\xi_0)^2}\dd\mu_c(\xi)$.
+
+\begin{lemme}[the Dirichlet series of the defect]\label{lem:carath}
+For $c\in\Cinf$ and $\operatorname{Re}w>1$, the series $\mathfrak D(w)=\sum_{n\ge2}\bigl(c(n)-\Lambda(n)\bigr)\,n^{-1/2-w}$ converges absolutely, and
+\[
+\mathfrak D(w)\;=\;\frac{\xi'}{\xi}\Bigl(\frac12+w\Bigr)-\Phi_c(w).
+\]
+\end{lemme}
+\begin{proof}
+Convergence comes from temperance (Proposition~\ref{prop:temperance}); one needs $\operatorname{Re}w>1$. Let $w=\eps+i\xi_0$, $\eps>1$, and $\varphi(x)=\frac1{2\pi}e^{-\eps|x|}\cos(\xi_0x)$, real and even, with transform $\frac1{2\pi}\bigl[\frac{\eps}{\eps^2+(\xi-\xi_0)^2}+\frac{\eps}{\eps^2+(\xi+\xi_0)^2}\bigr]$. Approximate it by $\varphi_k=(\varphi\,\theta_k)*\eta_k\in C_c^\infty(\R)$, real and even ($\theta_k$ a plateau of width $k$, $\eta_k$ an even approximate unit), bounded by $\frac{e^\eps}{2\pi}e^{-\eps|x|}$ and whose transforms are bounded by $C/(1+\xi^2)$ uniformly in $k$ (two integrations by parts; the jump of the derivative at $0$ does not depend on $k$). Lemma~\ref{lem:densite} and temperance allow passing to the limit in $\langle T_c,\varphi_k\rangle=\int\widehat{\varphi_k}\dd\mu_c$. By evenness, the right-hand side tends to $\frac1\pi\operatorname{Re}\Phi_c(w)$. On the left, term by term:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item the pole gives $\frac1\pi\operatorname{Re}\bigl[\frac1{w-1/2}+\frac1{w+1/2}\bigr]$;
+\item the archimedean term is the Poisson integral of the harmonic function $\operatorname{Re}\bigl[\tfrac12\psi(\tfrac14+\tfrac z2)-\tfrac12\log\pi\bigr]$, of logarithmic growth: it equals $\frac1\pi\operatorname{Re}\bigl[\tfrac12\psi(\tfrac14+\tfrac w2)-\tfrac12\log\pi\bigr]$;
+\item the integers give $-\frac1\pi\operatorname{Re}\sum_{n\ge2}c(n)\,n^{-1/2-w}$.
+\end{itemize}
+Since $\frac{\xi'}{\xi}(s)=\frac1s+\frac1{s-1}-\frac12\log\pi+\frac12\psi(\frac s2)+\frac{\zeta'}{\zeta}(s)$ and $\frac{\zeta'}{\zeta}(\frac12+w)=-\sum\Lambda(n)\,n^{-1/2-w}$, the sum equals $\frac1\pi\operatorname{Re}\bigl[\frac{\xi'}{\xi}(\frac12+w)-\mathfrak D(w)\bigr]$. The holomorphic function $\frac{\xi'}{\xi}(\frac12+w)-\mathfrak D(w)-\Phi_c(w)$ therefore has zero real part on $\operatorname{Re}w>1$; it is real on the real axis: it vanishes.
+\end{proof}
+\noindent The right-hand side continues $\mathfrak D$ to a meromorphic function on $\operatorname{Re}w>0$, holomorphic at $w=\tfrac12$ since $\xi(1)\neq0$. Its value at this point is the real number
+\[
+\mathfrak D(\tfrac12)\;=\;\frac{\xi'}{\xi}(1)-\Phi_c(\tfrac12),
+\]
+which we take as the definition of $\mathfrak D(\frac12)$. What follows uses only the identity on $\operatorname{Re}w>1$ and this number: the continuation of $\mathfrak D$, which has a pole at each possible zero off the line, is never shifted. \emph{In passing:} if $\Lambda\in\Cinf$, then $\mathfrak D\equiv0$ and $\frac{\xi'}{\xi}(\frac12+w)=\Phi_\Lambda(w)$ is holomorphic on $\operatorname{Re}w>0$; no zero has real part $>\frac12$, and this is \RH{} (the classical direction of the positivity criterion).
+
+\subsection{The theta identity with defect}
+
+For $c\in\Cinf$, set $h_n=\sum_{k\mid n}\bigl(c(k)-\Lambda(k)\bigr)$, so that $c=\Lambda+\mu*h$, $h_1=0$ and $|h_n|\ll n^{1/2+\delta}$ (temperance). Set $\vartheta(y)=\sum_{n\ge2}h_ne^{-\pi n^2y}$ and, for $\operatorname{Re}t>0$,
+\[
+V(t)=\frac1\pi\sum_{n\ge2}h_n\Bigl[\frac1{t-in}+\frac1{t+in}\Bigr],\qquad U(t)=2\sum_{n\ge2}h_ne^{-2\pi nt},\qquad
+\mathcal A(t)=\int_\R\frac{\zeta(\tfrac12+i\xi)\,t^{i\xi}}{\sin(\frac\pi4+\frac{i\pi\xi}2)}\dd\mu_c^{\circ}(\xi).
+\]
+
+\begin{thm}[the theta identity with defect]\label{thm:hecke}
+For every admissible weight $c$ and every $y>0$,
+\[
+2\vartheta(y)+2y^{-1/2}\vartheta(1/y)\;=\;\mathfrak D(\tfrac12)\,(1+y^{-1/2})\;-\;y^{-1/4}\int_\R\Lambda_\zeta(\tfrac12+i\xi)\cos\bigl(\tfrac\xi2\log y\bigr)\dd\mu_c^{\circ}(\xi),
+\]
+and, for every $t$ with $\operatorname{Re}t>0$,
+\[
+V(t)+U(t)\;=\;\mathfrak D(\tfrac12)\Bigl(1+\frac1{\pi t}\Bigr)-t^{-1/2}\,\mathcal A(t).
+\]
+\end{thm}
+\noindent\DEM{} without \RH.
+\begin{proof}
+\emph{Mellin.} We have $2\vartheta(y)=\frac1{2\pi i}\int_{(3)}\Lambda_\zeta(s)\,\mathfrak D(s-\tfrac12)\,y^{-s/2}\dd s$. On $\operatorname{Re}s=3$, Lemma~\ref{lem:carath} splits the integrand: $\Lambda_\zeta(s)\mathfrak D(s-\frac12)=F_1(s)-\Lambda_\zeta(s)\Phi_c(s-\frac12)$, with $F_1=\Lambda_\zeta\,\xi'/\xi$. Both pieces are absolutely integrable on this line; hence $2\vartheta=J_1-J_2$. \emph{One splits before any shift of the line}: neither $\mathfrak D$ nor $\Phi_c$ is ever shifted.
+
+\emph{The term without the measure.} Since $\Lambda_\zeta(s)=2\xi(s)/(s(s-1))$, we have $F_1(s)=2\xi'(s)/(s(s-1))$: the pole of $\xi'/\xi$ at each zero is killed by the zero of $\Lambda_\zeta$, whatever its place in the strip and whatever its multiplicity. So $F_1$ has poles only at $0$ and $1$, with the same residue $2\xi'(1)=\frac{\xi'}{\xi}(1)$; it satisfies $F_1(1-s)=-F_1(s)$ and decays exponentially on $-2\le\operatorname{Re}s\le3$ (Stirling, the convexity bound, Cauchy's formula for $\xi'$). On the line $\operatorname{Re}s=-2$, the pole of $\Gamma(s/2)$ at $-2$ is compensated by the trivial zero $\zeta(-2)=0$: $\Lambda_\zeta$ and $F_1$ are holomorphic there. Shift the line to $\operatorname{Re}s=-2$ and set $s=1-u$:
+\[
+J_1(y)+y^{-1/2}J_1(1/y)\;=\;\frac{\xi'}{\xi}(1)\,(1+y^{-1/2}).
+\]
+
+\emph{The term with the measure.} $\Phi_c(s-\frac12)$ is not meromorphic across $\operatorname{Re}s=\frac12$: $J_2$ is not shifted as a whole. Let $R_\xi(s)=\frac{s-1/2}{(s-1/2)^2+\xi^2}$. By Lemma~\ref{lem:densite}, $\int|R_\xi(3+i\tau)|\dd\mu_c(\xi)\ll(1+|\tau|)^2\log(2+|\tau|)$; Fubini gives $J_2(y)=\int I(\xi,y)\dd\mu_c(\xi)$, with $I(\xi,y)=\frac1{2\pi i}\int_{(3)}\Lambda_\zeta(s)R_\xi(s)\,y^{-s/2}\dd s$. For real $\xi$, shifting the line meets only the poles of $\Lambda_\zeta$ (at $0$ and $1$) and those of $R_\xi$ (at $\frac12\pm i\xi$, on the critical line); no zero of $\zeta$ is a pole of this integrand. One obtains, with no assumption,
+\[
+I(\xi,y)+y^{-1/2}I(\xi,1/y)\;=\;\frac{1/2}{1/4+\xi^2}\,(1+y^{-1/2})+\Lambda_\zeta(\tfrac12+i\xi)\,y^{-1/4}\cos\bigl(\tfrac\xi2\log y\bigr).
+\]
+Integrate against $\mu_c$; everything converges absolutely. On the one hand $\int\frac{1/2}{1/4+\xi^2}\dd\mu_c=\Phi_c(\frac12)$. On the other hand $\Lambda_\zeta(\frac12+i\xi)=-2\,\Xi(\xi)/(\frac14+\xi^2)$ vanishes exactly on $Z_\R$, so that $\mu_c$ may be replaced there by $\mu_c^{\circ}$. The difference of the two terms gives the first identity.
+
+\emph{Laplace.} Multiply by $t\,e^{-\pi t^2y}$ and integrate over $y>0$. The first three terms give $V(t)$, $U(t)$ and $\mathfrak D(\frac12)(1+1/(\pi t))$; the last one gives $t^{-1/2}\mathcal A(t)$ by the reflection formula, $\Gamma_\R(\frac12+i\xi)\,\Gamma_\R(\frac32-i\xi)=1/\sin(\frac\pi4+\frac{i\pi\xi}2)$, where $\Gamma_\R(z)=\pi^{-z/2}\Gamma(z/2)$. The interchanges are legitimate, and the identity extends to $\operatorname{Re}t>0$.
+\end{proof}
+\noindent The defect of modularity of the theta series of $h$ is carried exactly by $\mu_c^{\circ}$, the mass of $\mu_c$ off the real zeros, weighted by $\zeta$. The possible zeros off the critical line appear nowhere: they are poles of $\mathfrak D$, but $\mathfrak D$ is never shifted; after the splitting, $\xi'/\xi$ appears only multiplied by $\Lambda_\zeta$, and $\Phi_c$ appears only point by point. The identity is checked on a closed-form family, and on models equipped with a quartet of zeros off the line or with a double zero.
+
+\subsection{The weld}
+
+\begin{defi}
+For $t>0$, $\mathcal C_t$ is the set of real sequences $c=(c(n))_{n\ge2}$ such that $W_c(f)\ge0$ for every real $f$ in $C_c^\infty((-t,t))$. Only the $c(n)$ with $n<e^{2t}$ enter; $\mathcal C_t$ decreases as $t$ increases, and $\Cinf=\bigcap_{t>0}\mathcal C_t$.
+\end{defi}
+
+\begin{proof}[Proof of Corollary~\ref{cor:anulios}]
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \emph{The hypotheses.} ``$W_c\ge0$'' is exactly $c\in\Cinf$. No growth needs to be assumed: temperance (Proposition~\ref{prop:temperance}) gives $|c(n)|\le\sqrt n(\log n+C)$ on all of $\Cinf$, without \RH.
+\item \emph{Theorem~A gives $\mu_c^{\circ}=0$}: $\mu_c$ is carried by $Z_\R$.
+\item \emph{$\mu_c^{\circ}=0$ gives $c=\Lambda$.} Then $\mathcal A\equiv0$, and the identity becomes $V(t)+U(t)=\mathfrak D(\frac12)(1+1/(\pi t))$. At $t=ik+\eps$, $k\ge1$ an integer, $V$ has a simple pole with residue $h_k/\pi$ (the other pairs $2t/(t^2+n^2)$ form a normally convergent series near $ik$, since $|h_n|\ll n^{1/2+\delta}$), while $U$, of period $i$, behaves as at $t=\eps$, where the identity forces $U(\eps)=\mathfrak D(\frac12)/(\pi\eps)+O(1)$. Matching the poles: $(h_k+\mathfrak D(\frac12))/\pi=0$ for every $k\ge1$. Since $h_1=0$, $\mathfrak D(\frac12)=0$, then $h_k=0$ for every $k$, and $c=\Lambda+\mu*h=\Lambda$.
+\item \emph{The equivalences.} Under \RH, the explicit formula gives $W_\Lambda(f)=\sum_\gamma m_\gamma|\widehat f(\gamma)|^2\ge0$, so $\Lambda\in\Cinf$; conversely, $\Lambda\in\Cinf$ implies \RH{} (remark following Lemma~\ref{lem:carath}). With point~3: \RH{} $\iff\Lambda\in\Cinf\iff\Cinf\neq\emptyset$. Finally, if $\mathcal C_t\neq\emptyset$ for every $t$, choose $c^{(k)}\in\mathcal C_k$ for each integer $k$. The two test functions of temperance are supported in $[-\frac12\log n-\frac1{8(n+1)},\,\frac12\log n+\frac1{8(n+1)}]$: the bound $|c^{(k)}(n)|\le\sqrt n(\log n+C)$ therefore holds as soon as $k>\frac12\log n+\frac1{8(n+1)}$. A diagonal extraction gives a pointwise limit $c$; and $W_c(f)\ge0$ for every real compactly supported $f$, since $W_c(f)$ involves only finitely many $c(n)$. Hence $c\in\Cinf$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\paragraph{Where \RH{} is used, exactly.} Nowhere in the weld. It appears only in the positivity criterion, which is classical: \RH{} $\iff\Lambda\in\Cinf$. The Corollary says that there is at most one admissible weight, $\Lambda$, and that $\Lambda$ is admissible exactly under \RH. Theorem~A and temperance are without \RH. Of the three equivalences, the first (\RH{} $\iff\Lambda\in\Cinf$) and the last ($\Cinf\neq\emptyset\iff\mathcal C_t\neq\emptyset$ for every $t$) are unconditional; the middle one ($\Lambda\in\Cinf\iff\Cinf\neq\emptyset$) rests on Theorem~A, hence on the positivity of $p_R$, which is \statutPR.
+
+\paragraph{Reading.} The statement contains the classical theorem of uniqueness of $\zeta$ by its functional equation (integer masses at the zeros), but does not reduce to it: the masses at the zeros are here arbitrary positive reals. And it does not use the pole of $\zeta$: it concludes under the sole condition that $\mu_c^{\circ}$ vanish. It is Theorem~A, hence the closed spiral of $\zeta$, that provides this condition.

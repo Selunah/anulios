@@ -1,0 +1,71 @@
+% ============================================================== § 5.5 verbatim (remark completed)
+\subsection*{5.5 Proof of the proposition}
+
+\textbf{Step 1: $D_c$ as the transform of a signed measure.}
+
+\begin{itemize}
+\item Put $E:=\sum_n d_n(\delta_{\ln n}+\delta_{-\ln n})$. This is a finite measure, of total variation $2\sum|d_n|$. We have $D_c=D_\zeta+E$, since $D_c-D_\zeta=\sum_n(c^\ast_n-c_n)(\delta_{\ln n}+\delta_{-\ln n})$.
+\item For $\varphi$ in the Schwartz class $\mathcal S$, the inversion formula $\varphi(u)=\frac1{2\pi}\int\hat\varphi(\gamma)e^{-i\gamma u}\,d\gamma$, together with Fubini's theorem (licit, since $\sum|d_n|\int|\hat\varphi|<\infty$), gives
+\end{itemize}
+
+$$\langle E,\varphi\rangle=\sum_n d_n\big(\varphi(\ln n)+\varphi(-\ln n)\big)=\frac1{2\pi}\int\hat\varphi(\gamma)\,g(\gamma)\,d\gamma,\qquad g(\gamma):=2\sum_{n\ge2}d_n\cos(\gamma\ln n).$$
+
+\begin{itemize}
+\item The series converges \textbf{uniformly}. Hence $g$ is continuous, bounded by $2\sum|d_n|$, and almost periodic in the sense of Bohr, as a uniform limit of trigonometric polynomials.
+\item Put $\sigma:=\nu+\frac{g}{2\pi}\,d\gamma$. This is a signed measure, locally finite and tempered, by (F3) and because $g$ is bounded.
+\item By (F2), $\langle D_c,\varphi\rangle=\int\hat\varphi\,d\sigma$ for $\varphi\in C_c^\infty$. $D_c$ extends continuously to $\mathcal S$ (on $C_c^\infty$, $D_\zeta$ coincides with the Fourier transform of the tempered measure $\nu$, and $E$ is finite). By density of $C_c^\infty$ in $\mathcal S$, the equality holds on $\mathcal S$.
+\end{itemize}
+
+\textbf{Step 2: positive type implies $\sigma\ge0$.}
+
+\begin{itemize}
+\item The map $\varphi\mapsto\varphi*\tilde\varphi$ is continuous from $\mathcal S$ to $\mathcal S$. By density, $\langle D_c,\varphi*\tilde\varphi\rangle\ge0$ for every $\varphi\in\mathcal S$. Hence $\int|\chi|^2\,d\sigma\ge0$ for every $\chi=\hat\varphi\in\mathcal S$, since the Fourier transform is a bijection of $\mathcal S$.
+\item Let $\psi\in C_c^\infty$ with $\psi\ge0$. Take $\theta\in C_c^\infty$ equal to $1$ on $\operatorname{supp}\psi$, and $\varepsilon>0$. Then $\chi_\varepsilon:=(\psi+\varepsilon)^{1/2}\theta$ lies in $C_c^\infty$, because $\psi+\varepsilon>0$ is smooth, and $|\chi_\varepsilon|^2=\psi+\varepsilon\theta^2$.
+\item Hence $\int\psi\,d\sigma\ge-\varepsilon\int\theta^2\,d|\sigma|$. Letting $\varepsilon\to0$, we obtain $\int\psi\,d\sigma\ge0$.
+\item By density of $C_c^\infty$ in $C_c$ (positivity is preserved by regularization) and by (F4), \textbf{$\sigma$ is a positive measure.}
+\end{itemize}
+
+\textbf{Step 3: $g\ge0$ everywhere.}
+
+\begin{itemize}
+\item Let $I$ be an open interval that does not meet $Z$. On $I$, $\nu=0$ and $\sigma|_I=\frac{g}{2\pi}\,d\gamma\ge0$. Hence $\int_I\psi\,g\ge0$ for every $\psi\ge0$ in $C_c(I)$, and, since $g$ is continuous, $g\ge0$ on $I$.
+\item $Z$ is \textbf{locally finite} ((F3): $N(T)<\infty$ for every $T$), hence closed with empty interior. Its complement is a dense open set, a union of such intervals.
+\item Thus $g\ge0$ on a dense set, and hence \textbf{everywhere}, by continuity.
+\end{itemize}
+
+\textbf{Step 4: an almost periodic function that is $\ge0$ and has mean zero vanishes (Bohr).}
+
+Let $h:=g$. We have $h\ge0$, $h$ is almost periodic, and its mean is
+
+$$M(h)=\lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}h=0.$$
+
+\begin{itemize}
+\item The mean is zero, because each $\cos(\gamma\ln n)$ has mean zero (since $\ln n\ne0$), and because uniform convergence allows the limit and the sum to be interchanged.
+\item \textbf{Suppose $h$ is not identically zero.} Then there exist $\gamma_0$ and $\eta>0$ with $h(\gamma_0)=\eta$. By continuity, $h\ge\eta/2$ on $[\gamma_0-\delta,\gamma_0+\delta]$ for some $\delta>0$.
+\item By almost periodicity, the set of $\tau$ such that $\sup_\gamma|h(\gamma+\tau)-h(\gamma)|\le\eta/4$ is relatively dense: there exists $L>0$ such that every interval of length $L$ contains one of them.
+\item For each such $\tau$, $h\ge\eta/4$ on $[\gamma_0+\tau-\delta,\gamma_0+\tau+\delta]$. One can choose in $[-T,T]$ at least $\lfloor 2T/(L+2\delta)\rfloor-2$ of these intervals, pairwise disjoint, by taking one $\tau$ per window of length $L+2\delta$.
+\item Since $h\ge0$,
+\end{itemize}
+
+$$\frac1{2T}\int_{-T}^{T}h\ \ge\ \frac{\eta}{4}\cdot2\delta\cdot\frac{\lfloor 2T/(L+2\delta)\rfloor-2}{2T}\ \longrightarrow\ \frac{\eta\,\delta}{2(L+2\delta)}>0,$$
+
+which contradicts $M(h)=0$.
+\begin{itemize}
+\item \textbf{Hence $h\equiv0$, that is, $g\equiv0$.}
+\end{itemize}
+
+\textbf{Step 5: uniqueness of the Bohr coefficients.}
+
+\begin{itemize}
+\item For $m\ge2$, put $a(\ln m):=\lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}g(\gamma)\,e^{-i\gamma\ln m}\,d\gamma$.
+\item By uniform convergence and $\lim_{T}\frac1{2T}\int_{-T}^{T}e^{i\gamma\lambda}\,d\gamma=\mathbf 1_{\lambda=0}$, we obtain $a(\ln m)=\sum_n d_n\big(\mathbf 1_{\ln n=\ln m}+\mathbf 1_{-\ln n=\ln m}\big)=d_m$, because the frequencies $\pm\ln n$ ($n\ge2$) are pairwise distinct and nonzero.
+\item Since $g\equiv0$, $a(\ln m)=0$, hence $d_m=0$ for every $m\ge2$. $\blacksquare$
+\end{itemize}
+
+\textbf{Remarks.}
+
+\begin{itemize}
+\item \textbf{Where RH is used.} RH enters only in Step 1, to make $\nu$ supported on $\mathbb R$ and positive. RH is a known result [Alp].
+\item \textbf{What the proof does not cover.} If $\sum|d_n|=\infty$ (the strong form), $g$ is no longer a continuous almost periodic function: at most it is a distribution, and Step 3 fails. See § 6, Front 1. The strong form is now Corollary~\ref{cor:anulios}, proved by another route (§ \ref{sec:soudure}).
+\item \textbf{A by-product.} In the strong form, positivity already forces $E=D_\zeta-D_c$ to be \textbf{tempered} (Bochner–Schwartz: every distribution of positive type is tempered).
+\end{itemize}

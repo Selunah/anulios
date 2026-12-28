@@ -1,0 +1,2 @@
+N = 30, MX = 50, MS = 50 : max |T - (NF - K - sum 2c O)| = 2.037e-64 (rayon max 2.394e-65) ; relatif a NF 2.988e-63
+diagonale (pour memoire) : T_00 + K_00 + sum 2c O_00 = [-1.89097772664 +/- 2.02e-12]

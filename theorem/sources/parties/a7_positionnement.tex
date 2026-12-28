@@ -1,0 +1,22 @@
+% ============================================================== § 7 : positionnement
+\section*{7. Positionnement}
+\addcontentsline{toc}{section}{7. Positionnement}
+
+Connes et Consani ont étudié la positivité de Weil, y compris la place archimédienne et la formule des traces [CC1], et les réalisations spectrales des zéros de $\zeta$ [CC2]. Connes et Moscovici ont étudié l'opérateur d'onde allongé (prolate) et les zéros de $\zeta$ [CM].
+
+Les pinceaux présents partagent avec ces travaux deux traits : l'usage de la forme explicite de Weil sur des fonctions supportées dans une fenêtre finie, et le rôle de la taille de la fenêtre. Ils en diffèrent sur trois points concrets :
+
+\begin{itemize}
+\item les opérateurs ici sont des pinceaux de Gram finis de fonctions chapeaux et de leurs dérivées (fonctions en escalier), construits à partir des nombres premiers ;
+\item leurs fréquences majorent les ordonnées, et sont monotones par raffinement et par agrandissement ;
+\item la partie finie est certifiée formellement en Lean 4.
+\end{itemize}
+
+Que très peu de nombres premiers suffisent à approcher les premières ordonnées avec une grande précision est connu, sous une forme bien plus forte que notre Table 2 : avec les seuls nombres premiers jusqu'à $13$, Connes, Consani et Moscovici approchent les cinquante premiers zéros, le premier avec une erreur de l'ordre de $10^{-55}$ [CCM]. La Table 2 est donc une illustration, non une nouveauté ; ce que le pinceau y ajoute, c'est que ses fréquences sont des majorants des ordonnées.
+
+M. Suzuki a étudié, par une autre voie, des objets très proches des nôtres. Sur le complété de la forme de Weil, il réalise les ordonnées comme le spectre de la dérivation [Suz1, Suz2] : nos énoncés E1 et E2 retrouvent cette réalisation, et E3 en donne l'unicité ; nous voyons dans cette concordance, obtenue par deux chemins, un appui pour les deux. Sur une fenêtre finie, il montre sous RH que les valeurs propres d'un opérateur de dérivation du premier ordre, muni d'une condition de bord, majorent les ordonnées et y décroissent quand la fenêtre grandit [Suz2, Th. 1.1] ; nos Théorèmes 3.1 et 3.2 établissent l'énoncé correspondant pour des matrices finies et calculables, par des preuves différentes. Les résultats du présent texte ont été obtenus sans s'appuyer sur ces travaux. Notre construction ne choisit aucune condition de bord : le pinceau est le seul rapport $W(f')/W(f)$, il porte les deux parités à la fois, et chacune de ses matrices finies donne déjà un majorant.
+
+L'angle suivi ici tient en quatre points. La discrétisation par chapeaux dyadiques ramène la question à des pinceaux de Toeplitz finis, dont la convergence vers les ordonnées est démontrée (Théorème 3.2). L'obstruction à fenêtre fixe (Théorème 3.4) montre que la fenêtre doit grandir : le raffinement seul n'atteint pas les ordonnées ; à pas fixé, au contraire, la fenêtre seule suffit, hors d'un ensemble dénombrable de pas (Proposition 3.5). La rigidité des poids premiers (§ 5.4–5.5) pose la question des poids qui peuvent porter la positivité, et la résout dans le cas sommable ; le Corollaire (Partie I) la résout en général, sous la seule dépendance de la positivité de $p_R$ ; la partie finie et la convergence sont certifiées formellement en Lean 4, sous des hypothèses nommées (§ 2.3, § 8).
+
+\textbf{Pour la Partie I.} Les outils classiques sont cités par leur nom quand ils sont antérieurs à 1950 : Fredholm, Plemelj, Carathéodory, Runge, Hamburger, Hecke, Eisenstein, Dedekind. Pour les travaux récents, un renvoi court. Le critère de positivité de la formule explicite (\RH{} équivaut à la positivité de $W_\Lambda$) est classique. Les résultats de la Partie I ont été obtenus sans s'appuyer sur les travaux cités dans cette section. Les rapprochements avec Connes--Consani, Connes--Moscovici, Connes--Consani--Moscovici et Suzuki qui figuraient dans le texte séparé du théorème sont ceux ci-dessus : nous gardons ici la formulation de l'article, plus précise.
+

@@ -1,0 +1,8 @@
+[     0 s] z* = [-0.00433342050998313 +/- 7.81e-19] + [+/- 2.70e-40]j ; P0[0] = [-9.9832459676e-5 +/- 4.50e-16] + [+/- 1.19e-16]j ; P1[0] = [-0.033309909536 +/- 3.99e-13] + [+/- 3.40e-13]j ; reste |R| <= [1.19e-16 +/- 4.26e-19]
+[     0 s] coin : panneau 0, nq = 65
+[     2 s] coin : panneau 8, nq = 33
+[     3 s] coin : panneau 16, nq = 12
+[     4 s] coin : panneau 24, nq = 8
+[     5 s] coin : panneau 32, nq = 8
+[     6 s] coin : panneau 40, nq = 8
+[     6 s] coin : 772 points, nq max 65

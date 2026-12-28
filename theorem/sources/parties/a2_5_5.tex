@@ -1,0 +1,71 @@
+% ============================================================== § 5.5 tel quel (remarque complétée)
+\subsection*{5.5 Preuve de la proposition}
+
+\textbf{Étape 1 : $D_c$ comme transformée d'une mesure signée.}
+
+\begin{itemize}
+\item Posons $E:=\sum_n d_n(\delta_{\ln n}+\delta_{-\ln n})$. C'est une mesure finie, de variation totale $2\sum|d_n|$. On a $D_c=D_\zeta+E$, puisque $D_c-D_\zeta=\sum_n(c^\ast_n-c_n)(\delta_{\ln n}+\delta_{-\ln n})$.
+\item Pour $\varphi$ dans la classe de Schwartz $\mathcal S$, la formule d'inversion $\varphi(u)=\frac1{2\pi}\int\hat\varphi(\gamma)e^{-i\gamma u}\,d\gamma$, jointe au théorème de Fubini (licite, puisque $\sum|d_n|\int|\hat\varphi|<\infty$), donne
+\end{itemize}
+
+$$\langle E,\varphi\rangle=\sum_n d_n\big(\varphi(\ln n)+\varphi(-\ln n)\big)=\frac1{2\pi}\int\hat\varphi(\gamma)\,g(\gamma)\,d\gamma,\qquad g(\gamma):=2\sum_{n\ge2}d_n\cos(\gamma\ln n).$$
+
+\begin{itemize}
+\item La série converge \textbf{uniformément}. D'où $g$ est continue, bornée par $2\sum|d_n|$, et presque périodique au sens de Bohr, comme limite uniforme de polynômes trigonométriques.
+\item Posons $\sigma:=\nu+\frac{g}{2\pi}\,d\gamma$. C'est une mesure signée, localement finie et tempérée, par (F3) et parce que $g$ est bornée.
+\item Par (F2), $\langle D_c,\varphi\rangle=\int\hat\varphi\,d\sigma$ pour $\varphi\in C_c^\infty$. $D_c$ se prolonge continûment à $\mathcal S$ (sur $C_c^\infty$, $D_\zeta$ coïncide avec la transformée de Fourier de la mesure tempérée $\nu$, et $E$ est finie). Par densité de $C_c^\infty$ dans $\mathcal S$, l'égalité vaut sur $\mathcal S$.
+\end{itemize}
+
+\textbf{Étape 2 : le type positif implique $\sigma\ge0$.}
+
+\begin{itemize}
+\item L'application $\varphi\mapsto\varphi*\tilde\varphi$ est continue de $\mathcal S$ dans $\mathcal S$. Par densité, $\langle D_c,\varphi*\tilde\varphi\rangle\ge0$ pour toute $\varphi\in\mathcal S$. D'où $\int|\chi|^2\,d\sigma\ge0$ pour tout $\chi=\hat\varphi\in\mathcal S$, puisque la transformée de Fourier est une bijection de $\mathcal S$.
+\item Soit $\psi\in C_c^\infty$ avec $\psi\ge0$. Prenons $\theta\in C_c^\infty$ égale à $1$ sur $\operatorname{supp}\psi$, et $\varepsilon>0$. Alors $\chi_\varepsilon:=(\psi+\varepsilon)^{1/2}\theta$ est dans $C_c^\infty$, car $\psi+\varepsilon>0$ est lisse, et $|\chi_\varepsilon|^2=\psi+\varepsilon\theta^2$.
+\item D'où $\int\psi\,d\sigma\ge-\varepsilon\int\theta^2\,d|\sigma|$. Faisant $\varepsilon\to0$, on obtient $\int\psi\,d\sigma\ge0$.
+\item Par densité de $C_c^\infty$ dans $C_c$ (la positivité est préservée par régularisation) et par (F4), \textbf{$\sigma$ est une mesure positive.}
+\end{itemize}
+
+\textbf{Étape 3 : $g\ge0$ partout.}
+
+\begin{itemize}
+\item Soit $I$ un intervalle ouvert qui ne rencontre pas $Z$. Sur $I$, $\nu=0$ et $\sigma|_I=\frac{g}{2\pi}\,d\gamma\ge0$. Donc $\int_I\psi\,g\ge0$ pour toute $\psi\ge0$ de $C_c(I)$, et, $g$ étant continue, $g\ge0$ sur $I$.
+\item $Z$ est \textbf{localement fini} ((F3) : $N(T)<\infty$ pour tout $T$), donc fermé et d'intérieur vide. Son complémentaire est un ouvert dense, réunion de tels intervalles.
+\item Ainsi $g\ge0$ sur un ensemble dense, et donc \textbf{partout}, par continuité.
+\end{itemize}
+
+\textbf{Étape 4 : une fonction presque périodique qui est $\ge0$ et de moyenne nulle s'annule (Bohr).}
+
+Soit $h:=g$. On a $h\ge0$, $h$ est presque périodique, et de moyenne
+
+$$M(h)=\lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}h=0.$$
+
+\begin{itemize}
+\item La moyenne est nulle, car chaque $\cos(\gamma\ln n)$ est de moyenne nulle (puisque $\ln n\ne0$), et parce que la convergence uniforme permet d'intervertir la limite et la somme.
+\item \textbf{Supposons $h$ non identiquement nulle.} Il existe alors $\gamma_0$ et $\eta>0$ avec $h(\gamma_0)=\eta$. Par continuité, $h\ge\eta/2$ sur $[\gamma_0-\delta,\gamma_0+\delta]$ pour un $\delta>0$.
+\item Par presque-périodicité, l'ensemble des $\tau$ tels que $\sup_\gamma|h(\gamma+\tau)-h(\gamma)|\le\eta/4$ est relativement dense : il existe $L>0$ tel que tout intervalle de longueur $L$ en contienne un.
+\item Pour chacun de ces $\tau$, $h\ge\eta/4$ sur $[\gamma_0+\tau-\delta,\gamma_0+\tau+\delta]$. On peut choisir dans $[-T,T]$ au moins $\lfloor 2T/(L+2\delta)\rfloor-2$ de ces intervalles, deux à deux disjoints, en prenant un $\tau$ par fenêtre de longueur $L+2\delta$.
+\item Comme $h\ge0$,
+\end{itemize}
+
+$$\frac1{2T}\int_{-T}^{T}h\ \ge\ \frac{\eta}{4}\cdot2\delta\cdot\frac{\lfloor 2T/(L+2\delta)\rfloor-2}{2T}\ \longrightarrow\ \frac{\eta\,\delta}{2(L+2\delta)}>0,$$
+
+ce qui contredit $M(h)=0$.
+\begin{itemize}
+\item \textbf{Donc $h\equiv0$, c'est-à-dire $g\equiv0$.}
+\end{itemize}
+
+\textbf{Étape 5 : unicité des coefficients de Bohr.}
+
+\begin{itemize}
+\item Pour $m\ge2$, posons $a(\ln m):=\lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}g(\gamma)\,e^{-i\gamma\ln m}\,d\gamma$.
+\item Par convergence uniforme et $\lim_{T}\frac1{2T}\int_{-T}^{T}e^{i\gamma\lambda}\,d\gamma=\mathbf 1_{\lambda=0}$, on obtient $a(\ln m)=\sum_n d_n\big(\mathbf 1_{\ln n=\ln m}+\mathbf 1_{-\ln n=\ln m}\big)=d_m$, car les fréquences $\pm\ln n$ ($n\ge2$) sont deux à deux distinctes et non nulles.
+\item Comme $g\equiv0$, $a(\ln m)=0$, donc $d_m=0$ pour tout $m\ge2$. $\blacksquare$
+\end{itemize}
+
+\textbf{Remarques.}
+
+\begin{itemize}
+\item \textbf{Où RH est utilisée.} RH n'intervient qu'à l'étape 1, pour rendre $\nu$ supportée sur $\mathbb R$ et positive. RH est un résultat connu [Alp].
+\item \textbf{Ce que la preuve ne couvre pas.} Si $\sum|d_n|=\infty$ (la forme forte), $g$ n'est plus une fonction continue presque périodique : tout au plus c'est une distribution, et l'étape 3 échoue. Voir § 6, Front 1. La forme forte est désormais le Corollaire~\ref{cor:anulios}, démontré par une autre voie (§ \ref{sec:soudure}).
+\item \textbf{Un sous-produit.} Dans la forme forte, la positivité impose déjà à $E=D_\zeta-D_c$ d'être \textbf{tempérée} (Bochner–Schwartz : toute distribution de type positif est tempérée).
+\end{itemize}

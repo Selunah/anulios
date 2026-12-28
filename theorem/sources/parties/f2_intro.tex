@@ -1,0 +1,37 @@
+% ============================================================== INTRODUCTION (celle de l'article, puis l'annonce du théorème)
+\section*{1. Introduction}
+\addcontentsline{toc}{section}{1. Introduction}
+
+L'hypothèse de Riemann a été démontrée par Alpöge en novembre 2026 [Alp], avec une formalisation Lean complète dont l'énoncé et la preuve ont été certifiés par la Lean FRO et la Mathlib Initiative [LFRO]. En décembre 2026, OpenAI a publié une preuve formelle de l'hypothèse de Riemann étendue (ERH) pour les fonctions zêta de Dedekind [OAI], qui a été revérifiée de façon indépendante [Rub, Suth]. \textbf{RH est un résultat connu, et nous l'utilisons comme tel.} Chaque fois qu'un énoncé en dépend, nous le disons.
+
+Hilbert et Pólya ont demandé un opérateur auto-adjoint dont le spectre est l'ensemble des ordonnées $\gamma$ des zéros non triviaux de $\zeta$. Maintenant que RH est connue, la question devient concrète : quel opérateur, et construit à partir de quoi ? Notre réponse est une suite de pinceaux finis $A_{h,a}\,v=\omega^2 M_{h,a}\,v$ ayant les propriétés suivantes.
+
+\begin{enumerate}
+\item Ils sont construits à partir des \textbf{seuls nombres premiers}, par la forme explicite de Weil. Le pôle, le terme archimédien et les atomes premiers $\Lambda(n)/\sqrt n$ entrent dans la construction. Aucun zéro de $\zeta$ n'y entre.
+\item Leurs fréquences sont \textbf{monotones} : raffiner la grille ($h\mapsto h/2$) ou doubler la fenêtre ($a\mapsto 2a$) ne peut que faire baisser chaque $\omega_k$.
+\item Leurs fréquences \textbf{descendent sur les ordonnées} le long de toute suite emboîtée avec $h\to0$ et $a\to\infty$. Cette convergence est certifiée formellement en Lean 4, avec RH, le reste de Littlewood et notre lemme 3.3 comme hypothèses nommées (RH n'est pas dans Mathlib) (Théorème 3.2).
+\item Une \textbf{fenêtre fixe ne suffit pas} : à fenêtre fixe, les fréquences restent strictement au-dessus des ordonnées. La fenêtre doit grandir. À pas fixé, en revanche, la fenêtre seule suffit, hors d'un ensemble dénombrable de pas (Proposition 3.5).
+\end{enumerate}
+
+Nous montrons aussi que la positivité à la base de la construction est équivalente à RH, sous plusieurs formes, et nous démontrons (assisté par ordinateur) des régions inconditionnelles où elle vaut. La convergence du point 3 est le \textbf{Théorème d'Anulios} (Théorème 3.2). Enfin, nous démontrons que l'opérateur limite existe et est unique à équivalence unitaire près (§ 5.3), et que seuls les poids premiers peuvent le porter : c'est la Conjecture d'Anulios de l'article de décembre, devenue le Corollaire (§ 5.4, Corollaire~\ref{cor:anulios}), sous la seule dépendance de la positivité d'une densité (Partie I).
+
+Ce texte présente l'architecture des résultats, leurs certifications Lean et les fronts ouverts ; les preuves complètes des énoncés démontrés sur papier figurent dans le dossier \url{proofs/} du dépôt.
+
+\subsection*{Les objets de la route}
+
+\begin{itemize}
+\item \textbf{Le pinceau.} Le problème de valeurs propres fini $A\,v=\omega^2M\,v$, construit avec les premiers (§ 2).
+\item \textbf{La loi de trois.} L'opérateur de roue $\mathcal L_S$ effondre la tour $\{p^k\}_{k\ge1}$ d'un premier $p\in S$ en trois masses, $\tfrac2p\,\delta_0-p^{-1/2}(\delta_{\ln p}+\delta_{-\ln p})$, et efface les deux pôles de $\zeta$ : c'est l'\textbf{équation sans pôle} (§ 4).
+\item \textbf{La Pierre.} La positivité de la forme de Weil sur chaque fenêtre ; elle entraîne RH. Le Lean en certifie une forme de Hodge, c'est-à-dire un indice de Hodge et deux conditions scalaires sur chaque fenêtre, dont il tire RH (\texttt{khs\_\allowbreak{}pierre\_\allowbreak{}implique\_\allowbreak{}RH}). La forme « $W\ge0$ sur chaque fenêtre » entraîne RH par le Théorème 4.1, par restriction aux chapeaux. Sa forme stricte, sur les espaces de chapeaux, est la Positivité d'Anulios (§ 5.1).
+\item \textbf{Anulios.} L'opérateur dont les pinceaux sont les compressions : il existe, ses valeurs propres sont les ordonnées $\gamma$, et il est unique (§ 5).
+\item \textbf{Le Théorème d'Anulios.} Les fréquences des pinceaux, faites des seuls premiers, descendent sur les ordonnées (Théorème 3.2).
+\item \textbf{Le Théorème A.} La mesure de tout poids admissible vit sur les zéros réels de $\Xi$, sans \RH. Le témoin qui le montre vit sur l'arc du bas du domaine fondamental de $SL_2(\Z)$ (Partie I).
+\item \textbf{La route vers Anulios.} Le programme : ce qui est acquis, ce qui est conjecturé, et où nous en sommes (§ 6).
+\end{itemize}
+
+\subsection*{Ce que cette version ajoute}
+
+L'article de décembre posait une question précise de rigidité : quels poids, mis à la place de $\Lambda$ dans la formule explicite, peuvent porter sa positivité ? Il y répondait dans le cas sommable. La Partie I y répond en général. Pour tout poids admissible $c$, la mesure $\mu_c$ qu'il porte vit sur les zéros réels de $\Xi$, sans \RH{} (Théorème~A). La preuve construit une densité positive sur un arc, aveugle à tous les entiers à la fois ; cet arc est le bas du domaine fondamental du groupe modulaire, et la densité modèle est une racine, $2\pi\sqrt j/|\eta|^{12}$. La soudure, de niveau~1, en déduit sans \RH{} que $\Lambda$ est le seul poids admissible possible. Avec \RH{} [Alp], c'est la Conjecture d'Anulios. Une seule étape n'est pas démontrée sur papier : la positivité de la densité $p_R$, qui est \statutPR.
+
+\textbf{Comment lire ce texte.} La Feuille, qui suit, dit le théorème en deux pages. La Partie I le démontre. La Partie II reprend, sans changer ni un énoncé ni un statut, le pinceau et l'opérateur d'Anulios de l'article de décembre ; seul son § 5.4 change de titre, puisque la conjecture est devenue le Corollaire. La Partie III met la route à jour. Les numéros de la Partie I sont préfixés par I (Théorème~I.5.7, § I.4) ; ceux des Parties II et III sont ceux de l'article de décembre.
+

@@ -1,0 +1,2 @@
+I_D <= 3.560261e-09 ; I_P <= 1.567276e+06 ; sup S2m <= 3.4049e+00
+||Psi_kappa||_HS <= 5.944342e-03  (hors segments [0, 1e-15] des coins) ; 1 s

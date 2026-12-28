@@ -1,0 +1,52 @@
+% ============================================================== PARTIE III : § 6 de l'article, mis à jour
+\section*{6. La route vers Anulios : où nous en sommes}
+\addcontentsline{toc}{section}{6. La route vers Anulios : où nous en sommes}
+
+Le programme est vivant, et certains de ses chiffres bougent encore. RH est un résultat connu [Alp]. L'opérateur d'Anulios est la route depuis le début : les pinceaux en sont les compressions finies (§ 5.2). Les deux fronts ci-dessous sont les \textbf{voies vers lui qui n'emploient que les nombres premiers} : la rigidité des poids (Front 1) et la positivité par le flot de chaleur (Front 2).
+
+\subsection*{Front 1 : rigidité (la Conjecture d'Anulios), résolu par le Corollaire}
+
+\begin{itemize}
+\item \textbf{Ce qui est acquis.} La forme forte est le Corollaire~\ref{cor:anulios} (preuve au § \ref{sec:soudure}) : sans hypothèse de croissance ; sans \RH{} pour l'inclusion $\Cinf\subset\{\Lambda\}$ ; avec \RH{} [Alp] pour $\Cinf=\{\Lambda\}$. Même dépendance que le Théorème~A : la positivité de $p_R$, qui est \statutPR.
+\item \textbf{La première étape.} La proposition du § 5.5 : la conclusion vaut dès que $\sum_n|c_n-\Lambda(n)/\sqrt n|<\infty$. Il n'y a pas de valeur numérique ici : c'est une preuve.
+\item \textbf{Pourquoi la méthode de décembre ne suffisait pas.} Sans sommabilité, la différence $g=2\sum d_n\cos(\gamma\ln n)$ n'est plus une fonction continue presque périodique, mais une distribution. La positivité de $\nu+\frac{g}{2\pi}$ ne force plus $g\ge0$, car $g$ peut porter des masses sur l'ensemble $Z$ des ordonnées, que les atomes de $\nu$ compensent. L'argument de moyenne de l'étape 4 ne contrôle plus cette partie, portée par $Z$.
+\item \textbf{Comment le Corollaire la contourne.} Il ne passe pas par la presque-périodicité de $g$. Le Théorème~A localise d'abord la mesure : $\mu_c$ est portée par les zéros réels de $\Xi$, c'est-à-dire exactement par cette partie portée par $Z$. Puis l'argument de Hecke de niveau~1, appliqué à la série thêta du défaut, force $c=\Lambda$ (§ \ref{sec:soudure}).
+\item \textbf{La méthode qui était en cours en décembre.} Une version de l'étape 4 pour les distributions presque périodiques de type Schwartz telles que $g/2\pi\ge-\nu$ (soit $g\ge-2\pi\nu$). Elle n'est plus nécessaire.
+\end{itemize}
+
+
+\subsection*{Front 2 : positivité à partir des seuls nombres premiers, par le flot de chaleur (reste ouvert)}
+
+\begin{itemize}
+\item \textbf{L'énoncé.} RH est vraie si et seulement si $U_S\ge0$ sur $]0,\infty[\times\mathbb R$ (Théorème 4.4, démontré). Une bande aussi mince qu'on veut suffit : pour tout $\beta_1>0$, RH équivaut à $U_S\ge0$ sur $]0,\beta_1]\times\mathbb R$ (\url{proofs/heat_criterion_both_directions.md}). Une minoration démontrée de $U_S$ sur un demi-plan $\beta\ge\beta_0$ s'étend à tout $\beta\ge\beta_0$ par le semi-groupe de la chaleur.
+\item \textbf{Ce qui est établi sans RH, pour $S=\{2,3\}$.} Les valeurs ci-dessous sont assistées par ordinateur (démontrées par arithmétique d'intervalles) :
+\begin{itemize}
+\item pour $\beta\ge16{,}92$ : $\sqrt\pi\,U\ge0{,}2604$ pour tout $\Omega$ (Théorème 4.5 ; recoupé par un second certificat indépendant, qui garde les phases : $\ge0{,}2968$) ;
+\item pour $\beta\ge8$ : $\sqrt\pi\,U_{\{2,3\}}(8,\Omega)\ge0{,}01685$ pour tout $\Omega$ (arithmétique d'intervalles avec phases exactes ; \emph{démontré, assisté par ordinateur}) ;
+\item pour $\beta\ge4$ : $\sqrt\pi\,U_{\{2,3\}}(4,\Omega)\ge2{,}51\cdot10^{-5}$ pour tout $\Omega$ (arithmétique d'intervalles, phases exactes ; la queue $\Omega\ge26$ passe par les phases, sur le tore des $(\Omega\ln2,\Omega\ln3)$, avec une marge de 0,2898, là où la majoration $|\cos|\le1$ échoue ).
+\item pour $\beta\ge2$ : $\sqrt\pi\,U_{\{2,3\}}(2,\Omega)\ge2{,}4805\cdot10^{-10}$ pour tout $\Omega$ (arithmétique d'intervalles ; la queue $|\Omega|\ge37$ par les phases, marge $0{,}0126$).
+\end{itemize}
+\item \textbf{Ce qui reste.} La bande $0<\beta<2$.
+\item \textbf{Méthode} : la majoration qui \textbf{garde les phases} de la somme sur les puissances de premiers $n$ étrangères à $Q_S=\prod_{p\in S}p$, sur le tore des $(\Omega\ln2,\Omega\ln3)$ ; elle est \textbf{employée} depuis $\beta=4$. L'étape $\beta=2$ est faite ; \textbf{en cours} : sous $\beta\approx1{,}5$, avec des boîtes plus fines.
+\item \textbf{La difficulté.} Le minimum, atteint en $\Omega=0$, s'effondre quand $\beta$ diminue. Les valeurs suivantes sont \textbf{mesurées} (numériquement, non démontrées). Le côté premiers et le côté zéros s'accordent.
+\end{itemize}
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+$\beta$ & 16,92 & 8 & 4 & 2 & 1 \\
+\midrule
+$\sqrt\pi\,U$ (mesuré) & 0,3183 & 0,01695 & $4{,}66\cdot10^{-5}$ & $2{,}49\cdot10^{-10}$ & $5{,}0\cdot10^{-21}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+Un certificat demande que la \textbf{largeur absolue} des encadrements reste sous ce minimum. C'est faisable par arithmétique d'intervalles en haute précision, mais le coût croît quand $\beta\downarrow0$.
+
+Ce minimum suit $\beta^{-1/2}e^{-\gamma_1^2/(4\beta)}$ : la pente de $\ln(\sqrt\beta\,\sqrt\pi\,U)$ en fonction de $1/\beta$ vaut $-49{,}9476$ sur $1\le\beta\le4$, soit $-\gamma_1^2/4=-49{,}9476$ à $10^{-4}$ près (MESURÉ). Atteindre $\beta\to0$ demande donc un argument analytique, en plus des intervalles.
+
+\subsection*{L'ouvert sans RH : $\Lambda\in\Cinf$ par les seuls premiers}
+
+Sans \RH, le Corollaire donne $\Cinf\subset\{\Lambda\}$. Par le critère de positivité, \RH{} équivaut alors à $\Lambda\in\Cinf$, c'est-à-dire à la positivité de la forme de Weil pour les seuls poids premiers, et même, par compacité, à cette positivité à chaque fenêtre finie (§ \ref{sec:soudure} ; même dépendance que le Théorème~A). Une preuve de cette positivité qui n'emploie que les nombres premiers serait une preuve de \RH{} indépendante de [Alp]. Le Front 2 en est une voie, par le flot de chaleur ; le Théorème 4.1 et la Positivité d'Anulios (§ 5.1) en sont des formes discrètes.
+

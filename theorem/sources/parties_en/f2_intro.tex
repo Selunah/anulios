@@ -1,0 +1,37 @@
+% ============================================================== INTRODUCTION (that of the paper, then the announcement of the theorem)
+\section*{1. Introduction}
+\addcontentsline{toc}{section}{1. Introduction}
+
+The Riemann hypothesis was proved by Alpöge in November 2026 [Alp], with a complete Lean formalization whose statement and proof were certified by the Lean FRO and the Mathlib Initiative [LFRO]. In December 2026, OpenAI published a formal proof of the extended Riemann hypothesis (ERH) for Dedekind zeta functions [OAI], which has been independently rechecked [Rub, Suth]. \textbf{RH is a known result, and we use it as one.} Whenever a statement depends on it, we say so.
+
+Hilbert and Pólya asked for a self-adjoint operator whose spectrum is the set of ordinates $\gamma$ of the non-trivial zeros of $\zeta$. Now that RH is known, the question becomes concrete: which operator, and built from what? Our answer is a sequence of finite pencils $A_{h,a}\,v=\omega^2 M_{h,a}\,v$ with the following properties.
+
+\begin{enumerate}
+\item They are built from the \textbf{primes alone}, through Weil's explicit form. The pole, the archimedean term and the prime atoms $\Lambda(n)/\sqrt n$ enter the construction. No zero of $\zeta$ enters it.
+\item Their frequencies are \textbf{monotone}: refining the grid ($h\mapsto h/2$) or doubling the window ($a\mapsto 2a$) can only lower each $\omega_k$.
+\item Their frequencies \textbf{descend onto the ordinates} along every nested sequence with $h\to0$ and $a\to\infty$. This convergence is formally certified in Lean 4, with RH, the Littlewood remainder and our Lemma 3.3 as named hypotheses (RH is not in Mathlib) (Theorem 3.2).
+\item A \textbf{fixed window is not enough}: at a fixed window, the frequencies stay strictly above the ordinates. The window must grow. At a fixed step, on the other hand, the window alone is enough, outside a countable set of steps (Proposition 3.5).
+\end{enumerate}
+
+We also show that the positivity underlying the construction is equivalent to RH, in several forms, and we prove (computer-assisted) unconditional regions where it holds. The convergence in point 3 is the \textbf{Anulios Theorem} (Theorem 3.2). Finally, we prove that the limiting operator exists and is unique up to unitary equivalence (§ 5.3), and that only the prime weights can carry it: this is the Anulios Conjecture of the December paper, now the Corollary (§ 5.4, Corollary~\ref{cor:anulios}), under the sole dependence on the positivity of a density (Part I).
+
+This text presents the architecture of the results, their Lean certifications and the open fronts; the complete proofs of the statements proved on paper are in the \url{proofs/} folder of the repository.
+
+\subsection*{The objects of the road}
+
+\begin{itemize}
+\item \textbf{The pencil.} The finite eigenvalue problem $A\,v=\omega^2M\,v$, built with the primes (§ 2).
+\item \textbf{The law of three.} The wheel operator $\mathcal L_S$ collapses the tower $\{p^k\}_{k\ge1}$ of a prime $p\in S$ into three masses, $\tfrac2p\,\delta_0-p^{-1/2}(\delta_{\ln p}+\delta_{-\ln p})$, and erases the two poles of $\zeta$: this is the \textbf{pole-free equation} (§ 4).
+\item \textbf{The Stone.} The positivity of the Weil form on every window; it implies RH. Lean certifies a Hodge form of it, that is, a Hodge index and two scalar conditions on every window, from which it derives RH (\texttt{khs\_\allowbreak{}pierre\_\allowbreak{}implique\_\allowbreak{}RH}). The form "$W\ge0$ on every window" implies RH by Theorem 4.1, by restriction to hat functions. Its strict form, on the spaces of hat functions, is the Anulios Positivity (§ 5.1).
+\item \textbf{Anulios.} The operator whose compressions are the pencils: it exists, its eigenvalues are the ordinates $\gamma$, and it is unique (§ 5).
+\item \textbf{The Anulios Theorem.} The frequencies of the pencils, made from the primes alone, descend onto the ordinates (Theorem 3.2).
+\item \textbf{Theorem A.} The measure of every admissible weight lives on the real zeros of $\Xi$, without \RH. The witness that shows it lives on the bottom arc of the fundamental domain of $SL_2(\Z)$ (Part I).
+\item \textbf{The road to Anulios.} The programme: what is acquired, what is conjectured, and where we stand (§ 6).
+\end{itemize}
+
+\subsection*{What this version adds}
+
+The December paper raised a precise rigidity question: which weights, put in place of $\Lambda$ in the explicit formula, can carry its positivity? It answered it in the summable case. Part I answers it in general. For every admissible weight $c$, the measure $\mu_c$ it carries lives on the real zeros of $\Xi$, without \RH{} (Theorem~A). The proof builds a positive density on an arc, blind to all integers at once; this arc is the bottom of the fundamental domain of the modular group, and the model density is a root, $2\pi\sqrt j/|\eta|^{12}$. The weld, of level~1, deduces from it without \RH{} that $\Lambda$ is the only possible admissible weight. With \RH{} [Alp], this is the Anulios Conjecture. Only one step is not proved on paper: the positivity of the density $p_R$, which is \statutPR.
+
+\textbf{How to read this text.} The Sheet, which follows, states the theorem in two pages. Part I proves it. Part II takes up, without changing a single statement or status, the pencil and the Anulios operator of the December paper; only its § 5.4 changes title, since the conjecture has become the Corollary. Part III updates the road. The numbers of Part I are prefixed by I (Theorem~I.5.7, § I.4); those of Parts II and III are those of the December paper.
+

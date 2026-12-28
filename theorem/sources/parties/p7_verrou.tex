@@ -1,0 +1,83 @@
+% ============================================================== 7. LE MICRO-VERROU
+\section{Le micro-verrou : $p_R>0$}\label{sec:verrou}
+
+\noindent Il reste à montrer que la densité aveugle est positive. Sa positivité est \statutPR. Cette section décrit l'opérateur, son coin, son noyau, et le certificat.
+
+\subsection{L'opérateur en une formule}
+
+\begin{prop}[formule fermée]\label{prop:Fprime}
+Pour une donnée $\psi$ sur $\Gamma$, trace extérieure holomorphe, soit $P$ son polynôme de Taylor d'ordre~1 au coin $z_*$ et
+\[
+\Psi'=-\frac{i}{2\pi}\,\frac{\psi-P}{F_0}\qquad\text{sur }\Gamma .
+\]
+Alors la solution de $T_0p=\psi$, normalisée par $\int p/\Pmd\dd\theta=0$, vérifie, en variable du disque,
+\[
+\frac{p}{\Pmd}\;=\;H\bigl[\operatorname{Re}\Psi'\bigr]-\operatorname{Im}\Psi'+\kappa,
+\]
+où $H$ est la fonction conjuguée du cercle ($H[\cos\alpha]=\sin\alpha$), $F_0=qG$ et $\kappa$ une constante. En particulier
+\[
+\cK\eta=(H\circ\operatorname{Re}-\operatorname{Im})\Bigl[-\frac i{2\pi}\,\frac{\psi_\eta-P_\eta}{F_0}\Bigr]+\kappa_\eta,\qquad\psi_\eta=T_\Delta(\Pmd\eta).
+\]
+Pour la densité normalisée, $p/\pmd=\cmod\,p/\Pmd$ : on remplace $F_0$ par $F_0/\cmod$.
+\end{prop}
+\noindent\DEM. On multiplie par $\Pmd$, on applique $T_\Delta$, on retire au coin le polynôme de Taylor d'ordre~1, on divise par $F_0$, puis on prend « transformée de Hilbert de la partie réelle, moins la partie imaginaire ». On ne divise jamais par zéro : le Taylor est retiré avant la division. Toutes les coordonnées sont modulaires et explicites (Corollaire~\ref{cor:modulaire}).
+
+\subsection{Le coin}
+
+\begin{lemme}[uniforme au coin]\label{lem:coin}
+Pour $\eta$ bornée (ou seulement de carré intégrable), $\psi_\eta-P_\eta=O(\delta^2\log^{1/2}(1/\delta))$, avec $\delta=|w-z_*|$ et des constantes explicites. Donc $\cK$ envoie $L^2$ dans les fonctions continues jusqu'au coin, avec un module de continuité en $\eps^{1/2-0}$.
+\end{lemme}
+\noindent\DEM{}, sous des bornes explicites du noyau près du coin, établies. Avec $\delta_0=|z_*|/10$ et $|w-z_*|\le\delta_0$ : $|\partial_w\Delta K|\le C_1/|w-z|$ et $|\partial_w^2\Delta K|\le C_2/|w-z|^2$, avec $C_1\le1{,}1\cdot10^{-2}$ et $C_2\le1{,}2\cdot10^{-2}$, quand $|z(\theta)-z_*|\le\delta_0$ ou que la coupure $[0,z(\theta)]$ passe à moins de $2{,}8\,\delta_0$ de $z_*$ ; pour les autres $\theta$, $|\partial_w^2\Delta K|\le3{,}32\cdot10^5$ (inégalités de Cauchy), ce qui suffit, car $\pmd$ est de masse finie. La clé est l'ordre $3/2$ de $\pmd$ au coin : $\eps^{3/2}/\eps^2$ est intégrable.
+
+\noindent Pour une densité de la forme $\pmd\times(\text{fonction analytique})$, la structure au coin est plus précise : sur chaque branche, la donnée s'écrit $a(\eps)+\eps^{5/2}b(\eps)$, avec $a$ et $b$ analytiques, et \emph{sans logarithme}. En effet, les exposants $5/2+k$ sont demi-entiers, et une transformée de Cauchy ne crée de logarithme qu'aux exposants entiers.
+
+\subsection{Le noyau de $\cK$}
+
+\begin{prop}[partie singulière]\label{prop:noyau}
+Le noyau de $\cK$ s'écrit
+\[
+k(\theta',\theta)=\frac{49}{8\pi}\,\log|\theta'-\theta|+k_\natural(\theta',\theta),
+\]
+où $k_\natural$ est continu près de la diagonale, en $O(|\theta'-\theta|\log|\theta'-\theta|)$.
+\end{prop}
+\begin{proof}
+On part de la formule fermée (Proposition~\ref{prop:Fprime}). Près de la diagonale, $\psi_\eta=T_\Delta(\Pmd\eta)$ ne garde de singulier que le terme correctif de la Proposition~\ref{prop:TDelta} ; au point $z(\theta)$ du bord, en valeur extérieure, il vaut
+\[
+\frac{49}{16\pi}\int e^{3i\theta'}z(\theta)\,\log\bigl(z(\theta)-z(\theta')\bigr)\,\Pmd(\theta')\eta(\theta')\dd\theta',
+\]
+à une fonction lisse près. On le divise par $F_0$ et on le multiplie par $-\frac i{2\pi}$. Comme $\sigma_0\Pmd=iF_0$, avec $\sigma_0=\frac i{2\pi}e^{3i\theta}z$, on a $e^{3i\theta}z\,\Pmd/F_0=2\pi$, et le coefficient diagonal vaut
+\[
+-\frac i{2\pi}\cdot\frac{49}{16\pi}\cdot2\pi\;=\;-\frac{49\,i}{16\pi}.
+\]
+La partie singulière de $\Psi'$ est donc $-\frac{49\,i}{16\pi}\bigl(\log|\theta-\theta'|+i\,A(\theta,\theta')\bigr)$, où $A$ est l'argument de $z(\theta)-z(\theta')$.
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item Le module passe dans la partie imaginaire : $-\operatorname{Im}\Psi'$ donne $+\frac{49}{16\pi}\log|\theta-\theta'|$.
+\item L'argument passe dans la partie réelle : $\operatorname{Re}\Psi'$ contient $\frac{49}{16\pi}A$. En valeur extérieure, $A$ perd $\pi$ quand $\theta$ franchit $\theta'$ en croissant ; comme $\dd\alpha/\dd\theta<0$ (Corollaire~\ref{cor:modulaire}), c'est une marche de hauteur $+\frac{49}{16}$ dans la variable $\alpha$ du disque. La fonction conjuguée d'une marche de hauteur $h$ vaut $\frac h\pi\log|\alpha-\alpha'|$ à une fonction continue près : $H[\operatorname{Re}\Psi']$ donne encore $+\frac{49}{16\pi}\log|\theta-\theta'|$.
+\end{itemize}
+Les deux moitiés s'ajoutent : $a=\frac{49}{8\pi}$.
+\end{proof}
+\noindent Pour la queue d'une section finie, tout se fait dans $L^2([-\pi/6,\pi/6],\dd\theta)$, la mesure dans laquelle $\cK$ est écrit et dans laquelle sont prises les normes $\|s\|_2$ et $M$ ci-dessous. On travaille dans $X_0$, sur la base des trente-deux modes pairs de Legendre $P_2,P_4,\dots,P_{64}$ en $\hat x=6\theta/\pi$, d'intégrale nulle ; $\Pi$ est le projecteur sur ces modes et $Q=I-\Pi$. Comme $\cK$ envoie $X_0$ dans $X_0$, le premier degré omis est~$N=66$. Avec le facteur $a=\frac{49}{8\pi}$ et l'orthogonalité des images, la partie logarithmique du noyau contribue à la queue pour au plus $(\sqrt3+1)\,a\pi c/\bigl(2\sqrt{N(N+1)}\bigr)=0{,}0659$, avec $c=\pi/6$ : c'est une formule close. Le reste du noyau se borne par une intégrale de Dirichlet, calculée en arithmétique d'intervalles. Au total, $\|\cK Q\|\le0{,}3824$.
+
+\subsection{Le certificat a posteriori}
+
+\noindent Soit $\tilde p>0$ une densité de probabilité \emph{explicite}, de la forme $\tilde p=(1-\hat x^2)^{3/2}\sum_{k<20}c_kT_k(2\hat x^2-1)$ avec $\hat x=6\theta/\pi$, et
+\[
+\psi_{\mathrm{res}}=T_R\tilde p,\qquad S_R=\pmd(I+\cK)^{-1}\pmd^{-1}S,\qquad p_R=\tilde p-S_R\,\psi_{\mathrm{res}} .
+\]
+Alors $T_Rp_R=0$ exactement, et, avec $s=\pmd^{-1}S\psi_{\mathrm{res}}$,
+\[
+p_R\;\ge\;\tilde p-\pmd\,E,\qquad E=\|s\|_\infty+A\,M\,\|s\|_2,
+\]
+où $A\ge\|\cK\|_{L^2\to L^\infty}$ et $M\ge\|(I+\cK)^{-1}\|$. Si $\inf\tilde p/\pmd>E$, alors $p_R>0$, et le Théorème~A suit.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item $\inf\tilde p/\pmd\ge0{,}94604$, avec $\int\tilde p=\int\pmd=1$ : la marge est d'ordre~1.
+\item Le résidu est minuscule : pour la norme $Y=C^{1,0{,}9}$ par branche, $\|\psi_{\mathrm{res}}\|_Y\le5{,}29\cdot10^{-7}$ sur tout $\Gamma$, coin compris.
+\item La formule fermée et les coordonnées modulaires donnent $\|s\|_\infty\le171{,}95\,\|\psi\|_Y$ et $\|s\|_2\le175{,}96\,\|\psi\|_Y$ ; ces constantes sont prises pour $s=\pmd^{-1}S\psi$, avec la densité normalisée.
+\item \emph{La queue, par la route opérateur} : $\|\cK Q\|\le0{,}3824$ (ci-dessus).
+\item \emph{La section finie, par la route $L^2$} : $m_n=\|(I+\Pi\cK\Pi)^{-1}\|\le1{,}9013$ sur les trente-deux modes, et $\|Q\cK\Pi\|\le0{,}0312$. La fonction conjuguée y est appliquée exactement, sur des approximants explicites dans la variable du disque (polynômes trigonométriques, complétés de fonctions de coin $(1-\zeta)^{j/3}$) ; les erreurs $L^2$ sont bornées cellule par cellule. La valeur mesurée par Nyström, $1{,}826$, est sous cette borne.
+\item D'où $\tau=\|Q\cK\Pi\|+\|\cK Q\|\le0{,}4135$, et $M=m_n/(1-m_n\tau)\le8{,}890$ majore $\|(I+\cK)^{-1}\|$.
+\item $A\le750$, par l'inégalité de Privalov et une intégrale de Dirichlet en arithmétique d'intervalles ; la valeur estimée est voisine de~$1$.
+\item Assemblage : $A\,M\le6\,667{,}5$, et $E\le0{,}6208<0{,}94604$ : $E$ vaut environ les deux tiers du seuil (marge $0{,}325$).
+\end{itemize}
+\noindent Toutes ces bornes sont calculées en arithmétique d'intervalles ; leur vérification croisée, par un calcul indépendant, fait partie du certificat. Statut de la positivité de $p_R$ : \statutPR.

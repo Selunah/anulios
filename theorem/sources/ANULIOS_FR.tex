@@ -1,0 +1,126 @@
+% ANULIOS_FR.tex : version enrichie de l'article public de décembre 2026, fusionné avec le texte du théorème (Selunah).
+% Toutes les phrases de statut passent par les macros de l'en-tête (\statutPR, \ouvertPR, \statutVersion).
+% Quand le certificat en boules tombe, on remplace \certifPRfalse par \certifPRtrue, et rien d'autre.
+% Le titre est porté par \titreDoc et \soustitreDoc (choisis par l'auteur le 28/12/2026 ; date : 27 décembre 2026).
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{xcolor}
+\usepackage[hidelinks,pdfauthor={Selunah},pdfcreator={},pdfproducer={}]{hyperref}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{tcolorbox}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+% ---------------------------------------------------------------- LE TITRE (à trancher)
+\newcommand{\titreDoc}{Un pinceau de Hilbert--Pólya construit à partir des seuls nombres premiers, et pourquoi seuls les premiers le portent}
+\newcommand{\soustitreDoc}{{\normalsize\itshape Théorème. Sans l'hypothèse de Riemann, $\Lambda$ est le seul poids qui garde positive la forme de Weil : aucune autre suite que les nombres premiers ne peut porter cet opérateur.}}
+
+% ---------------------------------------------------------------- LE STATUT DU MICRO-VERROU
+% UN SEUL interrupteur : \certifPRfalse tant que le certificat en boules n'est pas achevé, \certifPRtrue ensuite.
+\newif\ifcertifPR
+\certifPRtrue
+\newcommand{\statutPR}{\ifcertifPR démontrée, assistée par ordinateur (certificat en arithmétique d'intervalles)\else mesurée avec marge par trois méthodes indépendantes ; son certificat en arithmétique d'intervalles est en cours\fi}
+\newcommand{\ouvertPR}{\ifcertifPR\else\item \textbf{La positivité de $p_R$} : elle est \statutPR.\fi}
+% ---------------------------------------------------------------- LA VERSION
+\newcommand{\statutVersion}{Version après le croisement des vérifications}
+
+% ---------------------------------------------------------------- notations
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Hp}{\mathbb{H}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\Cinf}{\mathcal{C}_\infty}
+\newcommand{\pmd}{p_{\mathrm{mod}}}   % densité modèle normalisée : \int\pmd=1
+\newcommand{\Pmd}{P_{\mathrm{mod}}}   % forme modulaire brute : \int\Pmd=\cmod
+\newcommand{\cmod}{c_{\mathrm{mod}}}  % constante de normalisation (c_0 de l'article est la constante archimédienne)
+\newcommand{\Rmod}{R_{\mathrm{mod}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\RH}{\mbox{RH}}
+\DeclareMathOperator{\supp}{supp}
+
+% statuts
+\newcommand{\st}[1]{\textsc{\MakeLowercase{#1}}}
+\newcommand{\DEM}{\st{Démontré}}
+\newcommand{\MES}{\st{Mesuré}}
+\newcommand{\CAND}{\st{Candidat}}
+\newcommand{\OUV}{\st{Ouvert}}
+\newcommand{\LEAN}{\st{Certifié en Lean}}
+
+\theoremstyle{plain}
+\newtheorem*{thmB}{Théorème B}
+\newtheorem*{thmA}{Théorème A}
+\newtheorem*{thmAp}{Théorème A$'$}
+\newtheorem{thm}{Théorème}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemme}[thm]{Lemme}
+\newtheorem{coro}[thm]{Corollaire}
+\theoremstyle{definition}
+\newtheorem{defi}[thm]{Définition}
+\theoremstyle{remark}
+\newtheorem*{remarque}{Remarque}
+
+\tcbuselibrary{skins}
+\newtcolorbox{grande}{colback=black!3,colframe=black!55,boxrule=0.5pt,arc=2pt,left=8pt,right=8pt,top=6pt,bottom=6pt}
+
+\title{\vspace*{-12mm}\textbf{\titreDoc}\ifx\soustitreDoc\empty\else\\[4pt]\large \soustitreDoc\fi}
+\author{Selunah}
+\date{27 décembre 2026}
+
+\begin{document}
+\input{parties/f0_page1}
+\input{parties/f1_resume}
+\input{parties/f2_intro}
+\input{parties/p1_feuille}
+
+{\small\tableofcontents}
+\newpage
+
+% ================================================================ PARTIE I
+\part*{Partie I. Le théorème : où vit la mesure d'un poids admissible}
+\addcontentsline{toc}{part}{Partie I. Le théorème : où vit la mesure d'un poids admissible}
+\setcounter{section}{0}
+\renewcommand{\thesection}{I.\arabic{section}}
+\input{parties/p2_cadre}
+\input{parties/p3_theoremeB}
+\input{parties/p4_fondations}
+\input{parties/p5_reduction}
+\input{parties/p6_spirale}
+\input{parties/p7_verrou}
+\input{parties/p8_soudure}
+\input{parties/p9_ouvert}
+
+% ================================================================ PARTIE II
+\part*{Partie II. L'opérateur d'Anulios et le pinceau}
+\addcontentsline{toc}{part}{Partie II. L'opérateur d'Anulios et le pinceau}
+\input{parties/a2_conventions}
+\input{parties/a2_article_2_a_5_3}
+\input{parties/a2_5_4}
+\input{parties/a2_5_5}
+
+% ================================================================ PARTIE III
+\part*{Partie III. La route}
+\addcontentsline{toc}{part}{Partie III. La route}
+\input{parties/a3_route}
+
+\input{parties/a7_positionnement}
+\input{parties/a8_reproductibilite}
+\input{parties/a9_annexe_statuts}
+\input{parties/a10_references}
+\end{document}

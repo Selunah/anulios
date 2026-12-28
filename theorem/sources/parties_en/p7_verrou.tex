@@ -1,0 +1,83 @@
+% ============================================================== 7. THE FINAL LOCK
+\section{The final lock: $p_R>0$}\label{sec:verrou}
+
+\noindent It remains to show that the blind density is positive. Its positivity is \statutPR. This section describes the operator, its corner, its kernel, and the certificate.
+
+\subsection{The operator in one formula}
+
+\begin{prop}[closed formula]\label{prop:Fprime}
+For a datum $\psi$ on $\Gamma$, an exterior holomorphic trace, let $P$ be its Taylor polynomial of order~1 at the corner $z_*$ and
+\[
+\Psi'=-\frac{i}{2\pi}\,\frac{\psi-P}{F_0}\qquad\text{on }\Gamma .
+\]
+Then the solution of $T_0p=\psi$, normalized by $\int p/\Pmd\dd\theta=0$, satisfies, in the disc variable,
+\[
+\frac{p}{\Pmd}\;=\;H\bigl[\operatorname{Re}\Psi'\bigr]-\operatorname{Im}\Psi'+\kappa,
+\]
+where $H$ is the conjugate function on the circle ($H[\cos\alpha]=\sin\alpha$), $F_0=qG$ and $\kappa$ a constant. In particular
+\[
+\cK\eta=(H\circ\operatorname{Re}-\operatorname{Im})\Bigl[-\frac i{2\pi}\,\frac{\psi_\eta-P_\eta}{F_0}\Bigr]+\kappa_\eta,\qquad\psi_\eta=T_\Delta(\Pmd\eta).
+\]
+For the normalized density, $p/\pmd=\cmod\,p/\Pmd$: replace $F_0$ by $F_0/\cmod$.
+\end{prop}
+\noindent\DEM. Multiply by $\Pmd$, apply $T_\Delta$, remove the Taylor polynomial of order~1 at the corner, divide by $F_0$, then take ``Hilbert transform of the real part, minus the imaginary part''. One never divides by zero: the Taylor polynomial is removed before the division. All coordinates are modular and explicit (Corollary~\ref{cor:modulaire}).
+
+\subsection{The corner}
+
+\begin{lemme}[uniform at the corner]\label{lem:coin}
+For bounded $\eta$ (or only square-integrable), $\psi_\eta-P_\eta=O(\delta^2\log^{1/2}(1/\delta))$, with $\delta=|w-z_*|$ and explicit constants. Hence $\cK$ maps $L^2$ into functions continuous up to the corner, with a modulus of continuity in $\eps^{1/2-0}$.
+\end{lemme}
+\noindent\DEM, under explicit bounds on the kernel near the corner, which are established. With $\delta_0=|z_*|/10$ and $|w-z_*|\le\delta_0$: $|\partial_w\Delta K|\le C_1/|w-z|$ and $|\partial_w^2\Delta K|\le C_2/|w-z|^2$, with $C_1\le1.1\cdot10^{-2}$ and $C_2\le1.2\cdot10^{-2}$, when $|z(\theta)-z_*|\le\delta_0$ or the cut $[0,z(\theta)]$ passes within $2.8\,\delta_0$ of $z_*$; for the other $\theta$, $|\partial_w^2\Delta K|\le3.32\cdot10^5$ (Cauchy inequalities), which suffices, since $\pmd$ has finite mass. The key is the order $3/2$ of $\pmd$ at the corner: $\eps^{3/2}/\eps^2$ is integrable.
+
+\noindent For a density of the form $\pmd\times(\text{analytic function})$, the structure at the corner is more precise: on each branch, the datum is $a(\eps)+\eps^{5/2}b(\eps)$, with $a$ and $b$ analytic, and \emph{without logarithm}. Indeed the exponents $5/2+k$ are half-integers, and a Cauchy transform creates a logarithm only at integer exponents.
+
+\subsection{The kernel of $\cK$}
+
+\begin{prop}[singular part]\label{prop:noyau}
+The kernel of $\cK$ is
+\[
+k(\theta',\theta)=\frac{49}{8\pi}\,\log|\theta'-\theta|+k_\natural(\theta',\theta),
+\]
+where $k_\natural$ is continuous near the diagonal, of order $O(|\theta'-\theta|\log|\theta'-\theta|)$.
+\end{prop}
+\begin{proof}
+Start from the closed formula (Proposition~\ref{prop:Fprime}). Near the diagonal, $\psi_\eta=T_\Delta(\Pmd\eta)$ keeps only one singular piece, the correction term of Proposition~\ref{prop:TDelta}; at the boundary point $z(\theta)$, as an exterior value, it equals
+\[
+\frac{49}{16\pi}\int e^{3i\theta'}z(\theta)\,\log\bigl(z(\theta)-z(\theta')\bigr)\,\Pmd(\theta')\eta(\theta')\dd\theta',
+\]
+up to a smooth function. Divide it by $F_0$ and multiply it by $-\frac i{2\pi}$. Since $\sigma_0\Pmd=iF_0$, with $\sigma_0=\frac i{2\pi}e^{3i\theta}z$, we have $e^{3i\theta}z\,\Pmd/F_0=2\pi$, and the diagonal coefficient is
+\[
+-\frac i{2\pi}\cdot\frac{49}{16\pi}\cdot2\pi\;=\;-\frac{49\,i}{16\pi}.
+\]
+The singular part of $\Psi'$ is therefore $-\frac{49\,i}{16\pi}\bigl(\log|\theta-\theta'|+i\,A(\theta,\theta')\bigr)$, where $A$ is the argument of $z(\theta)-z(\theta')$.
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item The modulus goes into the imaginary part: $-\operatorname{Im}\Psi'$ gives $+\frac{49}{16\pi}\log|\theta-\theta'|$.
+\item The argument goes into the real part: $\operatorname{Re}\Psi'$ contains $\frac{49}{16\pi}A$. As an exterior value, $A$ loses $\pi$ when $\theta$ crosses $\theta'$ increasingly; since $\dd\alpha/\dd\theta<0$ (Corollary~\ref{cor:modulaire}), this is a step of height $+\frac{49}{16}$ in the disc variable $\alpha$. The conjugate function of a step of height $h$ is $\frac h\pi\log|\alpha-\alpha'|$ up to a continuous function: $H[\operatorname{Re}\Psi']$ gives another $+\frac{49}{16\pi}\log|\theta-\theta'|$.
+\end{itemize}
+The two halves add up: $a=\frac{49}{8\pi}$.
+\end{proof}
+\noindent For the tail of a finite section, everything is done in $L^2([-\pi/6,\pi/6],\dd\theta)$, the measure in which $\cK$ is written and in which the norms $\|s\|_2$ and $M$ below are taken. One works in $X_0$, on the basis of the thirty-two even Legendre modes $P_2,P_4,\dots,P_{64}$ in $\hat x=6\theta/\pi$, with zero integral; $\Pi$ is the projection onto these modes and $Q=I-\Pi$. Since $\cK$ maps $X_0$ into $X_0$, the first omitted degree is~$N=66$. With the factor $a=\frac{49}{8\pi}$ and the orthogonality of the images, the logarithmic part of the kernel contributes at most $(\sqrt3+1)\,a\pi c/\bigl(2\sqrt{N(N+1)}\bigr)=0.0659$ to the tail, with $c=\pi/6$: a closed formula. The rest of the kernel is bounded by a Dirichlet integral, computed in interval arithmetic. In total, $\|\cK Q\|\le0.3824$.
+
+\subsection{The a posteriori certificate}
+
+\noindent Let $\tilde p>0$ be an \emph{explicit} probability density of the form $\tilde p=(1-\hat x^2)^{3/2}\sum_{k<20}c_kT_k(2\hat x^2-1)$ with $\hat x=6\theta/\pi$, and
+\[
+\psi_{\mathrm{res}}=T_R\tilde p,\qquad S_R=\pmd(I+\cK)^{-1}\pmd^{-1}S,\qquad p_R=\tilde p-S_R\,\psi_{\mathrm{res}} .
+\]
+Then $T_Rp_R=0$ exactly, and, with $s=\pmd^{-1}S\psi_{\mathrm{res}}$,
+\[
+p_R\;\ge\;\tilde p-\pmd\,E,\qquad E=\|s\|_\infty+A\,M\,\|s\|_2,
+\]
+where $A\ge\|\cK\|_{L^2\to L^\infty}$ and $M\ge\|(I+\cK)^{-1}\|$. If $\inf\tilde p/\pmd>E$, then $p_R>0$, and Theorem~A follows.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item $\inf\tilde p/\pmd\ge0.94604$, with $\int\tilde p=\int\pmd=1$: the margin is of order~1.
+\item The residual is tiny: for the norm $Y=C^{1,0.9}$ on each branch, $\|\psi_{\mathrm{res}}\|_Y\le5.29\cdot10^{-7}$ on all of $\Gamma$, corner included.
+\item The closed formula and the modular coordinates give $\|s\|_\infty\le171.95\,\|\psi\|_Y$ and $\|s\|_2\le175.96\,\|\psi\|_Y$; these constants are taken for $s=\pmd^{-1}S\psi$, with the normalized density.
+\item \emph{The tail, by the operator route}: $\|\cK Q\|\le0.3824$ (above).
+\item \emph{The finite section, by the $L^2$ route}: $m_n=\|(I+\Pi\cK\Pi)^{-1}\|\le1.9013$ on the thirty-two modes, and $\|Q\cK\Pi\|\le0.0312$. The conjugate function is applied exactly there, to explicit approximants in the disc variable (trigonometric polynomials, completed by corner functions $(1-\zeta)^{j/3}$); the $L^2$ errors are bounded cell by cell. The value measured by Nyström, $1.826$, lies below this bound.
+\item Hence $\tau=\|Q\cK\Pi\|+\|\cK Q\|\le0.4135$, and $M=m_n/(1-m_n\tau)\le8.890$ bounds $\|(I+\cK)^{-1}\|$.
+\item $A\le750$, by Privalov's inequality and a Dirichlet integral in interval arithmetic; the estimated value is close to~$1$.
+\item Assembly: $A\,M\le6\,667.5$, and $E\le0.6208<0.94604$: $E$ is about two thirds of the threshold (margin $0.325$).
+\end{itemize}
+\noindent All these bounds are computed in interval arithmetic; their cross-check, by an independent computation, is part of the certificate. Status of the positivity of $p_R$: \statutPR.

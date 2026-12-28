@@ -1,0 +1,28 @@
+lemmeS_joint_ln5 v3 (S_tot joint, Legendre stable, LSEG = 32) : N = 280  |  N = 280, N' = 2240, xi_0 = 250, precision 256 bits (lignes O : 256 bits), a = (1/2) log 5, atomes 2, 3, 4
+controle O_rect / phi_matrix_at (12 x 12) : ecart max 2.16e-78
+T_N construit (archimedien 1450 s)
+translation log 2 : 2 c_n = [0.9802581435 +/- 3.15e-11] ; recouvrement : True ; lignes O jusqu'a k = 2240 (74 s)
+translation log 3 : 2 c_n = [1.268568201 +/- 1.96e-10] ; recouvrement : False ; lignes O jusqu'a k = 2240 (55 s)
+translation log 4 : 2 c_n = [0.6931471806 +/- 4.01e-11] ; recouvrement : False ; lignes O jusqu'a k = 2240 (55 s)
+Gram croise des translations calcule (84 s) ; controle n = m contre (1/2) delta - (1/2) I + (1/4)(X + X^T) : ecart max 5.58e-75
+lemme Q : mu_0 = [0.7416096596 +/- 3.93e-11] ; r(N+1) < 1/2 : True ; eta pair [5.643e-12 +/- 3.48e-16], impair [4.452e-11 +/- 8.82e-16] ; mu_N pair [0.7416096595 +/- 9.65e-12], impair [0.7416096592 +/- 4.25e-11]
+pair : gamma_N = [-0.50000000000000000324 +/- 3.29e-21] ; inertie LDL : 1 negatif(s), 140 positif(s), 0 incertain(s)
+pair : rayon max des lignes exactes B_1 : 5.61e-62
+pair : 980 lignes exactes (N < k <= 2240) ; queues k > 2240 : diagonale min 9.952e-08 (doit etre >= 0)
+pair : controle G_log(k > N) = queue(k > N') + lignes : ecart max 6.27e-75
+pair : residu joint : ||P^perp c|| <= [7.8736e-38 +/- 1.28e-43] ; ||B_1 w|| = [2.1570e-10 +/- 1.41e-15] ; queues [5.8864e-11 +/- 1.93e-16] ; reg [6.5918e-14 +/- 2.66e-19] ; ||r_N|| <= [2.2365232e-10 +/- 2.08e-18]
+pair : valeurs propres : 1 negative(s), 140 positive(s), 0 incertaine(s) ; plus petite positive [3.108127429e-12 +/- 1.94e-22]
+pair : lemme S joint : lambda_1 (lignes exactes seules) [0.271200 +/- 2.63e-7] ; queues log [0.0004684 +/- 1.27e-10] ; S_tot [0.1099 +/- 2.79e-5] ; lambda_L (joint) [0.311170 +/- 2.49e-7] ; reg [0.0008527 +/- 2.10e-8] ; kappa = [0.34460157 +/- 4.83e-9] ; mu_N = [0.74160966 +/- 4.91e-10] ; s_0 = [0.39700808 +/- 4.69e-9]
+pair : inegalite finale 1 + 2(gamma_N + ||r||^2/s_0) = [-6.221448067e-18 +/- 4.03e-28] < 0 : VRAIE (certifiee)
+pair : duree du secteur 26 s
+impair : gamma_N = [0.49999999999983395905 +/- 5.71e-22] ; inertie LDL : 0 negatif(s), 140 positif(s), 0 incertain(s)
+impair : rayon max des lignes exactes B_1 : 1.42e-61
+impair : 980 lignes exactes (N < k <= 2240) ; queues k > 2240 : diagonale min 2.988e-07 (doit etre >= 0)
+impair : controle G_log(k > N) = queue(k > N') + lignes : ecart max 6.26e-75
+impair : residu joint : ||P^perp c|| <= [1.9041e-38 +/- 1.80e-44] ; ||B_1 w|| = [5.0083e-8 +/- 3.16e-14] ; queues [1.6773e-8 +/- 5.24e-14] ; reg [8.8977e-11 +/- 1.57e-16] ; ||r_N|| <= [5.2906011e-8 +/- 4.56e-16]
+impair : valeurs propres : 0 negative(s), 140 positive(s), 0 incertaine(s) ; plus petite positive [6.241494367e-10 +/- 1.83e-21]
+impair : lemme S joint : lambda_1 (lignes exactes seules) [0.265002 +/- 4.76e-7] ; queues log [0.0004671 +/- 6.50e-9] ; S_tot [0.1099 +/- 3.58e-5] ; lambda_L (joint) [0.309045 +/- 1.20e-7] ; reg [0.0008502 +/- 3.73e-8] ; kappa = [0.34231371 +/- 1.52e-9] ; mu_N = [0.74160966 +/- 8.43e-10] ; s_0 = [0.39929595 +/- 2.37e-9]
+impair : inegalite finale 2(gamma_s + ||r_s||^2/s_0) = [1.000000000 +/- 3.21e-13] < 1 : VRAIE (certifiee)
+impair : duree du secteur 25 s
+BILAN : pair True ; impair True ; duree totale 1791 s
+ecrit : sortie_lemmeS_joint_ln5_v4_N280_Np2240_xi250_p256.txt

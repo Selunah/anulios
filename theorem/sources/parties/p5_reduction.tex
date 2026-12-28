@@ -1,0 +1,44 @@
+% ============================================================== 5. RÉDUCTION
+\section{Du témoin au support}\label{sec:reduction}
+
+\subsection{Les témoins décalés}
+
+\noindent Sur la droite réelle, un témoin ne peut pas être aveugle à tous les premiers (Proposition~\ref{prop:blaschke}). On le décale donc dans le plan complexe. Pour $0\le\theta<\pi/2$, posons
+\[
+f_\theta=\operatorname{Re}\Phi(\cdot+\tfrac{i\theta}2),\qquad
+g_\theta=\operatorname{Im}\Phi(\cdot+\tfrac{i\theta}2),\qquad
+W_c(Y_\theta):=W_c(f_\theta)+W_c(g_\theta).
+\]
+Ce sont deux fonctions réelles de la classe de Schwartz. Un calcul direct donne :
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \emph{le spectre} : $|\widehat{f_\theta}|^2+|\widehat{g_\theta}|^2=\Xi(\xi)^2\bigl(\cosh^2\tfrac{\theta\xi}2+\sinh^2\tfrac{\theta\xi}2\bigr)=\Xi(\xi)^2\cosh(\theta\xi)$ ;
+\item \emph{la corrélation} : $f_\theta*\tilde f_\theta+g_\theta*\tilde g_\theta=\operatorname{Re}R(\cdot+i\theta)$, par déplacement de contour dans $R=\Phi*\Phi$.
+\end{itemize}
+Le spectre garde une marge gratuite : $\Xi^2\cosh(\theta\xi)\ge\Xi^2$. Et $W_\Lambda(Y_\theta)=0$ sans \RH, comme au Lemme~\ref{lem:temoins} : le spectre est un multiple de $\Xi^2$, qui tue chaque zéro.
+
+\paragraph{Moyenner.} Pour une probabilité $\nu$ sur $[0,r]$, $r<\pi/2$, on pose $Y_\nu=\int Y_\theta\dd\nu(\theta)$ ; sa corrélation est $\varphi_\nu(x)=\int\operatorname{Re}R(x+i\theta)\dd\nu(\theta)$ et son spectre $\Xi^2\cP_\nu$, avec $\cP_\nu(\xi)=\int\cosh(\theta\xi)\dd\nu(\theta)\ge1$.
+
+\subsection{La preuve du Théorème A$'$}
+
+\begin{proof}[Preuve]
+Comme $\mu_c$ est tempérée et $T_c=\widehat{\mu_c}$, l'identité $W_c(Y_\nu)=\int\Xi^2\cP_\nu\dd\mu_c$ vaut pour ce témoin de Schwartz : son spectre décroît comme $e^{-(\pi/2-r)|\xi|}$, et la série des poids converge absolument, par la tempérance et la décroissance $|R(\log n+i\theta)|\ll n^4e^{-2\pi n\cos r}$. Les termes du pôle et de la place archimédienne étant communs à $W_c$ et $W_\Lambda$,
+\[
+\int_\R\Xi^2\cP_\nu\dd\mu_c\;=\;W_\Lambda(Y_\nu)+2\sum_{n\ge2}\bigl(\Lambda(n)-c(n)\bigr)n^{-1/2}\varphi_\nu(\log n)
+\;=\;2\sum_{n\ge2}\bigl(\Lambda(n)-c(n)\bigr)n^{-1/2}\varphi_\nu(\log n).
+\]
+C'est l'identité~\eqref{eq:grosse} de la Feuille, pour une probabilité quelconque. Par la tempérance, $2\bigl(|c(n)|+\Lambda(n)\bigr)n^{-1/2}\le4\log n+C_2$. À gauche, $\Xi^2\cP_\nu\ge\Xi^2\ge m_I$ sur $I\cup-I$, et $\ge0$ ailleurs. D'où
+\[
+m_I\,\mu_c(I\cup-I)\;\le\;\sum_{n\ge2}(4\log n+C_2)\,|\varphi_\nu(\log n)| . \qedhere
+\]
+\end{proof}
+
+\subsection{Ce qu'il reste à faire}
+
+\begin{coro}\label{cor:reduction}
+S'il existe une probabilité $\nu$ sur $[0,r]$, $r<\pi/2$, telle que $\int\operatorname{Re}R(\log n+i\theta)\dd\nu(\theta)=0$ pour tout $n\ge2$, alors le Théorème~A est vrai.
+\end{coro}
+\begin{proof}
+Le membre de droite du Théorème~A$'$ est nul pour tout $I$ compact où $\Xi\ne0$ ; donc $\mu_c(\{\Xi\neq0\})=0$.
+\end{proof}
+
+\noindent Tout est donc ramené à un \emph{problème de moments} : trouver une mesure positive sur un arc, aveugle aux valeurs $R(\log n+i\theta)$ pour tous les entiers $n\ge2$ à la fois. Une annulation approchée suffirait même, sans aucun taux. La suite du texte construit une mesure exactement aveugle.

@@ -1,0 +1,23 @@
+% ============================================================== PAGE 1 : le titre, la grosse équation, l'entonnoir
+\maketitle
+\thispagestyle{empty}
+\vspace{-4pt}
+\begin{grande}
+\begin{equation}\label{eq:grosse}
+\int_{\R}\Xi(\xi)^2\,\cP_R(\xi)\dd\mu_c(\xi)
+\;=\;
+\underbrace{W_\Lambda(Y_R)}_{=\,0}
+\;+\;
+2\sum_{n\ge 2}\bigl(\Lambda(n)-c(n)\bigr)\,n^{-1/2}
+\underbrace{\int_{-\pi/6}^{\pi/6}\operatorname{Re}R(\log n+i\theta)\,p_R(\theta)\dd\theta}_{=\,0\ \text{pour tout}\ n\,\ge\,2}
+\end{equation}
+\end{grande}
+
+\begin{center}
+\captionsetup{font=small}
+\includegraphics[width=0.46\textwidth]{figures/figure_entonnoir_modulaire_3d_dessus.png}
+\captionof{figure}{\emph{L'entonnoir modulaire, vu du dessus.} Chaque tuile est une image du domaine fondamental $\cF$ par le groupe modulaire $SL_2(\Z)$ ; la pointe $i\infty$ est au centre, la droite réelle sur le cercle. La boucle colorée est l'arc où vit la densité, et sa couleur est la densité modèle, proportionnelle à $\Pmd=2\pi\sqrt{j}/|\eta|^{12}$. Le point $\tau$ est placé à l'angle $2\pi\operatorname{Re}\tau$, comme le nome $q=e^{2i\pi\tau}$, et au rayon $1/(1+\sqrt{\operatorname{Im}\tau})$.}\label{fig:entonnoir}
+\end{center}
+
+\noindent\textbf{Ce que dit cette identité.} À gauche, les zéros de $\zeta$ ; à droite, les nombres premiers. Le témoin construit dans ce texte annule les deux termes de droite sans hypothèse de Riemann : la mesure $\mu_c$ de tout poids admissible ne vit que sur les zéros réels de $\Xi$ (Théorème~A). Avec \RH{}, résultat connu [Alp], $\Lambda$ est alors le seul poids admissible : seuls les nombres premiers portent l'opérateur d'Anulios (Corollaire). Une seule étape n'est pas démontrée sur papier : la positivité de la densité $p_R$, qui est \statutPR. Les objets de l'identité sont définis dans la Feuille.
+\newpage

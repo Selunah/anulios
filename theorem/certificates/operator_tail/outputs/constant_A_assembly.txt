@@ -1,0 +1,4 @@
+J'^2 <= 870.229 (cellules) + 1.440e-07 (bande d'entree) + 0.8227 (micro-zone) ; J' <= 29.5136
+kappa : G_kappa(theta') <= 6.3676e-02/sqrt(eps') (eps' <= 0,016, coin compris) ; <= 5.1433e-01 au-dela
+h~max <= 0.16622 ; longueur en theta d'un arc alpha de longueur t <= 0.3652 t^(2/3)
+J' <= 29.513584797142023 ; S_C <= 325.356 ; M_Psi <= 48.784 ; A <= 748.28

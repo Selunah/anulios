@@ -1,0 +1,91 @@
+% ============================================================== 2. CADRE ET ÉNONCÉS
+\section{Cadre et énoncés}\label{sec:cadre}
+
+\subsection{La forme de la formule explicite, et ses poids}
+
+\paragraph{Fonctions-tests.} Pour $f$ réelle de $C_c^\infty(\R)$, on pose $\tilde f(x)=f(-x)$, $F=f*\tilde f$ et $\widehat F(\xi)=\int F(x)e^{ix\xi}\dd x$ ; ainsi $\widehat F=|\widehat f|^2\ge0$ sur $\R$.
+
+\paragraph{La forme.} Pour une suite réelle $c=(c(n))_{n\ge2}$,
+\[
+W_c(f)\;=\;\widehat F(\tfrac i2)+\widehat F(-\tfrac i2)
+\;+\;\frac1{2\pi}\int_\R\widehat F(\xi)\Bigl(\operatorname{Re}\psi\bigl(\tfrac14+\tfrac{i\xi}2\bigr)-\log\pi\Bigr)\dd\xi
+\;-\;\sum_{n\ge2}c(n)\,n^{-1/2}\bigl(F(\log n)+F(-\log n)\bigr).
+\]
+Les deux premiers termes viennent du pôle de $\zeta$, l'intégrale de la place archimédienne ($\psi=\Gamma'/\Gamma$) ; ils sont fixés une fois pour toutes. Seuls les poids changent. Pour $c=\Lambda$, la formule explicite donne $W_\Lambda(f)=\sum_\rho\widehat F(\gamma_\rho)$, la somme portant sur tous les zéros non triviaux $\rho=\tfrac12+i\gamma_\rho$, avec multiplicité et où qu'ils soient dans la bande.
+
+\begin{defi}
+Le poids $c$ est \emph{admissible}, et l'on écrit $c\in\Cinf$, si $W_c(f)\ge0$ pour toute $f$ réelle de $C_c^\infty(\R)$.
+\end{defi}
+
+\paragraph{La mesure d'un poids.} Si $c$ est admissible, la distribution
+\[
+T_c\;=\;(\text{pôle})+(\text{archimédien})-\sum_{n\ge2}c(n)\,n^{-1/2}\bigl(\delta_{\log n}+\delta_{-\log n}\bigr)
+\]
+est de type positif. Par le théorème des distributions de type positif, elle est tempérée et s'écrit $T_c=\widehat{\mu_c}$ pour une unique mesure positive, paire et tempérée $\mu_c$ :
+\[
+W_c(f)\;=\;\int_\R|\widehat f(\xi)|^2\dd\mu_c(\xi).
+\]
+La relation se prolonge par continuité à toute $F$ de la classe de Schwartz dont la transformée est intégrable contre $\mu_c$.
+
+\paragraph{Critère de positivité (classique).} \RH{} équivaut à $\Lambda\in\Cinf$ ; alors $\mu_\Lambda=\sum_\gamma m_\gamma\,\delta_\gamma$ est la mesure des zéros. Sans \RH, on ne sait pas d'avance si $\Cinf$ contient $\Lambda$, ni même s'il est non vide. Ce texte décrit $\Cinf$ sans le supposer, et montre qu'il contient au plus $\Lambda$ (Corollaire~\ref{cor:anulios}).
+
+\paragraph{Thêta.} Soit $\xi(s)=\tfrac12 s(s-1)\pi^{-s/2}\Gamma(\tfrac s2)\zeta(s)$ et $\Xi(\xi)=\xi(\tfrac12+i\xi)$ : fonction entière, paire, réelle sur $\R$, dont les zéros sont les $\gamma_\rho$. Soit
+\[
+\Phi(x)\;=\;2\sum_{n\ge1}\bigl(2\pi^2n^4e^{9x/2}-3\pi n^2e^{5x/2}\bigr)\exp\bigl(-\pi n^2e^{2x}\bigr).
+\]
+C'est une fonction paire (par l'équation fonctionnelle de thêta), strictement positive, de décroissance super-exponentielle, holomorphe dans la bande $|\operatorname{Im}x|<\pi/4$, et $\widehat\Phi=\Xi$. On pose
+\[
+R=\Phi*\Phi,\qquad \widehat R=\Xi^2 .
+\]
+$R$ est holomorphe dans la bande $|\operatorname{Im}z|<\pi/2$, et $R(\log s)\sim 8\pi^4s^4e^{-2\pi s}$ quand $s\to\infty$ dans un secteur $|\arg s|<\pi/2$.
+
+\subsection{Les énoncés}
+
+\begin{thmB}[rigidité signée]
+Soit $c$ admissible. Si $c(n)\ge\Lambda(n)$ pour tout $n\ge2$, ou si $c(n)\le\Lambda(n)$ pour tout $n\ge2$, alors $c=\Lambda$. De plus, avec $d_n=(c(n)-\Lambda(n))/\sqrt n$ : si $d_n\le0$ pour tout $n\ge3$, alors $d_2\ge0$, et inversement.
+\end{thmB}
+\noindent\emph{Sans \RH, sans hypothèse de croissance.} \DEM{} ; le sens « dominé » est assisté par ordinateur pour une seule boule, $R(\log2)<\frac12R(0)$ (la log-concavité qu'il utilise est démontrée sur papier) ; la déduction est \LEAN.
+
+\begin{thmA}[où vit la mesure]
+Pour tout poids admissible $c$,
+\[
+\supp\mu_c\;\subset\;\{\xi\in\R:\ \Xi(\xi)=0\}.
+\]
+\end{thmA}
+\noindent\emph{Sans \RH.} Toute la chaîne est démontrée sur papier, sauf un point : la positivité de la densité $p_R$, qui est \statutPR.
+
+\begin{coro}[forme forte de la conjecture d'Anulios]\label{cor:anulios}
+$\Lambda$ est le seul poids admissible possible : si $W_c\ge0$, alors $c(n)=\Lambda(n)$ pour tout $n\ge2$, sans aucune hypothèse de croissance sur $c$. Autrement dit $\Cinf\subset\{\Lambda\}$. Par conséquent, avec $\mathcal C_t$ l'ensemble des poids admissibles à la fenêtre $t$ (§\,\ref{sec:soudure}),
+\[
+\RH\iff\Lambda\in\Cinf\iff\Cinf\neq\emptyset\iff\mathcal C_t\neq\emptyset\ \text{pour tout}\ t>0 .
+\]
+\end{coro}
+\noindent\emph{Sans \RH,} à partir du Théorème~A ; même dépendance que lui (positivité de $p_R$ : \statutPR). Sous \RH, $\Cinf=\{\Lambda\}$.
+
+\begin{thmAp}[forme quantitative]
+Il existe une constante absolue $C_2$ telle que, pour tout poids admissible $c$, tout intervalle compact $I\subset(0,\infty)$ où $\Xi$ ne s'annule pas, tout $r<\pi/2$ et toute probabilité $\nu$ sur $[0,r]$,
+\[
+\mu_c(I\cup-I)\;\le\;\frac1{m_I}\sum_{n\ge2}\Bigl|\int\operatorname{Re}R(\log n+i\theta)\dd\nu(\theta)\Bigr|\,\bigl(4\log n+C_2\bigr),
+\qquad m_I=\min_I\Xi^2 .
+\]
+\end{thmAp}
+\noindent\emph{Sans \RH.} \DEM. La marge $m_I$ ne dépend de rien : une annulation approchée suffit, sans aucun taux.
+
+\subsection{La carte de la preuve}
+
+\begin{center}
+\begin{tabular}{@{}l@{\quad}l@{}}
+\toprule
+Fondations (§\,\ref{sec:fondations}) & tempérance, criticité locale, correcteurs \\
+$\Downarrow$ & \\
+Réduction (§\,\ref{sec:reduction}) & témoins décalés, Théorème A$'$ \\
+$\Downarrow$ & \\
+Spirale (§\,\ref{sec:spirale}) & moments, forme modulaire, Fredholm : $p_R$ existe et est aveugle \\
+$\Downarrow$ & \\
+Micro-verrou (§\,\ref{sec:verrou}) & $p_R\ge0$ \\
+$\Downarrow$ & \\
+Théorème A & puis le Corollaire, sans \RH{} : $\Cinf\subset\{\Lambda\}$ (§\,\ref{sec:soudure}) \\
+\bottomrule
+\end{tabular}
+\end{center}
+Le Théorème~B (§\,\ref{sec:B}) n'est pas sur ce chemin. Il ouvre le texte parce qu'il est le socle le plus simple : une seule inégalité de signe, deux témoins, et rien d'autre.

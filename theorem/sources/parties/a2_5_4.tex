@@ -1,0 +1,35 @@
+% ============================================================== § 5.4 réécrit
+\subsection*{5.4 La Conjecture d'Anulios est désormais le Corollaire}
+
+\textbf{Convention.} Dans cette section, nous écrivons $\hat\varphi(\gamma)=\int\varphi(u)e^{i\gamma u}\,du$ et $\tilde\varphi(u)=\overline{\varphi(-u)}$, de sorte que $\widehat{\varphi*\tilde\varphi}=|\hat\varphi|^2$. Ce signe est l'opposé de celui de D2. L'ensemble des ordonnées est symétrique par $\gamma\mapsto-\gamma$, donc le choix ne change pas les énoncés ci-dessous.
+
+\textbf{Type positif.} Une distribution $T\in\mathcal D'(\mathbb R)$ est de \textbf{type positif} si $\langle T,\varphi*\tilde\varphi\rangle\ge0$ pour toute $\varphi\in C_c^\infty(\mathbb R)$ à valeurs complexes. C'est la condition de positivité du critère de Weil.
+
+\textbf{Les distributions $D_c$.} Soient $P$ et $A$ ceux de D1, de sorte que $c_0=\psi(\tfrac14)-\ln\pi$. Pour une famille de poids réels $c=(c_n)_{n\ge2}$, posons
+
+$$D_c:=P+A-\sum_{n\ge2}c_n\big(\delta_{\ln n}+\delta_{-\ln n}\big),\qquad c^\ast_n:=\frac{\Lambda(n)}{\sqrt n}.$$
+
+Alors $D_{c^\ast}=D_\zeta$.
+
+\textbf{Faits utilisés.} Tous sont classiques ou connus.
+
+\begin{itemize}
+\item \textbf{(F1)} RH, résultat connu [Alp].
+\item \textbf{(F2)} La formule explicite de Weil. Pour $\varphi\in C_c^\infty$, $\langle D_\zeta,\varphi\rangle=\sum_\gamma m_\gamma\,\hat\varphi(\gamma)$, la somme portant sur toutes les ordonnées réelles $\gamma$ (des deux signes), avec multiplicités, et convergeant absolument.
+\item \textbf{(F3)} Comptage. $N(T)=O(T\log T)$ (Riemann–von Mangoldt [Tit]). D'où l'ensemble $Z$ des ordonnées est localement fini, et $\nu:=\sum_\gamma m_\gamma\,\delta_\gamma$ est une mesure positive \textbf{tempérée}.
+\item \textbf{(F4)} Le théorème de représentation de Riesz pour les fonctionnelles linéaires positives sur $C_c(\mathbb R)$.
+\end{itemize}
+
+\textbf{Conjecture d'Anulios (forme forte), énoncé de décembre.} Supposons $|c_n|\le C\,n^A$ pour certaines constantes $C,A$, et supposons que $D_c$ soit de type positif. Alors $c=c^\ast$, c'est-à-dire $c_n=\Lambda(n)/\sqrt n$ pour tout $n$.
+
+\emph{Statut : désormais DÉMONTRÉE, et sans l'hypothèse de croissance. C'est le Corollaire~\ref{cor:anulios} (preuve au § \ref{sec:soudure}), avec (F1), \RH{} résultat connu [Alp], et sous la même dépendance que le Théorème~A (positivité de $p_R$ : \statutPR).}
+
+\textbf{Le passage d'un énoncé à l'autre.} Avec $c(n):=\sqrt n\,c_n$, on a $D_c=T_c$ (§ \ref{sec:cadre}). Tester le type positif sur $\varphi=u+iv$ complexe revient à tester $u$ et $v$ réelles, car $D_c$ est réelle et paire : « $D_c$ de type positif » est exactement $c\in\Cinf$. Le Corollaire donne $\Cinf\subset\{\Lambda\}$ sans \RH, et (F1) donne $\Lambda\in\Cinf$ ; donc $c=c^\ast$. L'hypothèse $|c_n|\le Cn^A$ est superflue : la tempérance (Proposition~\ref{prop:temperance}) donne d'elle-même $|c_n|\le\log n+C$ pour tout poids admissible.
+
+\textbf{Lecture (interprétation, non une affirmation).} Seuls les nombres premiers peuvent porter l'opérateur.
+
+\textbf{Proposition (cas sommable).} Posons $d_n:=c^\ast_n-c_n$. Si $\sum_{n\ge2}|d_n|<\infty$ et si $D_c$ est de type positif, alors $d_n=0$ pour tout $n$, c'est-à-dire $c=c^\ast$.
+
+\emph{Statut : DÉMONTRÉ (sur papier). La preuve utilise RH, résultat connu.}
+
+\emph{Cette proposition reste ici comme la première étape de la route. Sa preuve (§ 5.5) passe par l'analyse de Bohr et ne s'étend pas à la forme forte (§ 6, Front 1) ; le Corollaire passe par une autre voie, la localisation de la mesure (Théorème~A), puis l'argument de Hecke de niveau~1 (§ \ref{sec:soudure}).}

@@ -1,0 +1,87 @@
+% ============================================================== 1. LA FEUILLE
+\section*{La Feuille}
+\addcontentsline{toc}{section}{La Feuille}
+
+\subsection*{Une équation}
+
+Prenons un poids $c=(c(n))_{n\ge 2}$, une suite réelle qu'on met à la place de la fonction de von Mangoldt $\Lambda$ dans la formule explicite de $\zeta$. On le dit \emph{admissible} si la forme quadratique de la formule explicite reste positive quand on fait ce remplacement (§\,\ref{sec:cadre}). Un poids admissible porte alors une mesure positive $\mu_c$ sur la droite réelle, comme $\Lambda$ porte, sous \RH, la mesure des zéros. Tout ce texte tient dans l'identité~\eqref{eq:grosse} de la première page.
+
+
+
+\noindent Les objets :
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item $\Xi(\xi)=\xi(\tfrac12+i\xi)$ est la fonction de Riemann ; ses zéros réels sont les ordonnées des zéros de $\zeta$ sur la droite critique.
+\item $\Phi$ est la fonction thêta de Riemann, de transformée de Fourier $\widehat\Phi=\Xi$, et $R=\Phi*\Phi$, de sorte que $\widehat R=\Xi^2$. Les valeurs $R(\log n+i\theta)$ s'écrivent par une série de fonctions de Bessel sur les diviseurs : $R(\log s)=\sum_{m\ge1}d(m)\,m^{-1/2}B(ms)$.
+\item $p_R\ge 0$ est une densité de probabilité sur l'arc $[-\pi/6,\pi/6]$, et $\cP_R(\xi)=\int\cosh(\theta\xi)\,p_R(\theta)\dd\theta\;\ge\;\int p_R=1$.
+\item $Y_R$ est le témoin thêta décalé dans le plan complexe et moyenné par $p_R$ (§\,\ref{sec:reduction}).
+\end{itemize}
+
+\noindent \textbf{À gauche, les zéros ; à droite, les premiers.} Le témoin tue les deux termes de droite.
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item Le premier terme, $W_\Lambda(Y_R)$, est nul \emph{sans} \RH : chaque témoin thêta a pour spectre un multiple de $\Xi^2$, qui s'annule en chaque zéro, où qu'il soit. C'est l'équation fonctionnelle, rien d'autre.
+\item Le second est nul terme à terme : $p_R$ est \emph{aveugle} à tous les entiers $n\ge2$.
+\end{itemize}
+Il reste $\int\Xi^2\cP_R\dd\mu_c=0$, avec $\cP_R\ge 1$. La mesure $\mu_c$ ne peut donc vivre que là où $\Xi$ s'annule :
+\[
+\supp\mu_c\;\subset\;\{\xi\in\R:\ \Xi(\xi)=0\}.
+\]
+C'est le Théorème~A, sans \RH. Il ne demande qu'une chose : une densité positive, aveugle à tous les entiers. Son existence est démontrée sans \RH{} (§\,\ref{sec:spirale}). Sa positivité est \statutPR.
+
+
+
+\subsection*{Pourquoi elle tient : l'équation est modulaire}
+
+\noindent\textbf{La spirale est l'arc du domaine fondamental.} Rendre un témoin aveugle à tous les entiers, c'est annuler les moments
+$\int e^{4i\theta}\,e^{-2\pi n e^{i\theta}}\,p(\theta)\dd\theta$ pour tout $n\ge2$ : le noyau $R$ se comporte comme $8\pi^4 s^4e^{-2\pi s}$ au point $s=ne^{i\theta}$. La courbe $\theta\mapsto e^{-2\pi e^{i\theta}}$ est une spirale ; elle se referme exactement en $\theta=\pm\pi/6$, avec un coin d'angle $2\pi/3$. Posons
+\[
+\tau=i\,e^{i\theta}.
+\]
+Alors $e^{-2\pi e^{i\theta}}=e^{2i\pi\tau}=q$, le nome de la théorie des formes modulaires. L'arc $\theta\in[-\pi/6,\pi/6]$ devient l'arc du bas du domaine fondamental de $SL_2(\Z)$, de $\rho+1$ (en $\theta=-\pi/6$) à $\rho=e^{2i\pi/3}$ (en $\theta=+\pi/6$) en passant par $i$. Le coin est $q(\rho)=-e^{-\pi\sqrt3}$, image du point elliptique d'ordre~3 ; son angle $2\pi/3$ est fait des deux angles $\pi/3$ du domaine en $\rho$ et en $\rho+1$, recollés par la translation $\tau\mapsto\tau+1$. Le nombre $\pi/6$ est la demi-ouverture de cet arc. Et seule $\zeta$, de niveau~1, referme la spirale : pour une fonction $L$ de conducteur $q_\chi$, la spirale est $q^{1/q_\chi}$, et elle ne se referme pas dès que $q_\chi\ge2$.
+
+\medskip\noindent\textbf{Le modèle est le théorème de Cauchy.} Soient $E_4$ et $E_6$ les séries d'Eisenstein, $\Delta=q\prod(1-q^n)^{24}=\eta^{24}$ le discriminant et $j=E_4^3/\Delta$ l'invariant modulaire. Alors
+\begin{equation}\label{eq:modele}
+\boxed{\;\int_{\rho}^{\rho+1} e^{2i\pi n\tau}\,\frac{E_4(\tau)^{3/2}}{\Delta(\tau)}\dd\tau\;=\;\delta_{n,1}\qquad(n\ge1).\;}
+\end{equation}
+On intègre sur le bord du domaine fondamental : les deux côtés verticaux se compensent par périodicité, et le haut ne garde que le terme constant. L'arc ne voit donc aucun entier $n\ge2$ ; seul le vide, $n=1$, lui répond.
+
+\medskip\noindent\textbf{La densité modèle est une racine.} Sur l'arc,
+\[
+\Pmd(\theta)\dd\theta\;=\;-2\pi\,\tau^{-4}\,\frac{E_4(\tau)^{3/2}}{\Delta(\tau)}\dd\tau,
+\qquad
+\Pmd(\theta)\;=\;\frac{2\pi\,\sqrt{j(\tau)}}{|\eta(\tau)|^{12}}\;=\;2\pi\,\frac{|E_4(\tau)|^{3/2}}{|\Delta(\tau)|}\;>\;0 .
+\]
+C'est la forme \emph{brute} ; son intégrale vaut $\cmod=3297{,}046\ldots$, et la densité modèle normalisée est $\pmd=\Pmd/\cmod$. L'invariant $j$ est réel sur l'arc, entre $0$ en $\rho$ et $1728$ en $i$. L'exposant $3/2$ au coin n'est pas un choix : la formule des valences l'impose, et c'est la moitié de l'ordre~3 du zéro de $j$ en $\rho$. La même structure donne la représentation conforme du domaine, qu'on croyait sans forme close :
+\[
+\phi_\Omega=\frac{E_6-E_4^{3/2}}{E_6+E_4^{3/2}},\qquad
+\dd\omega=|E_4(\tau)|^{1/2}\dd\theta .
+\]
+La mesure harmonique du domaine fondamental, vue depuis la pointe, est donc $|E_4|^{1/2}\dd\theta$, et $\Pmd=2\pi\,|E_4/\Delta|\,|E_4|^{1/2}$.
+
+\medskip\noindent\textbf{La vraie densité est le modèle, corrigé par l'arithmétique.} Le vrai noyau n'est pas modulaire : les diviseurs $d(m)$ et les corrections de Bessel s'y ajoutent. Ils ne font que déformer la densité,
+\[
+p_R\;\propto\;(1+\eps_R)\,\pmd,
+\]
+d'un facteur $1+\eps_R$ compris entre $0{,}87$ et $1{,}28$ sur tout l'arc, $\eps_R$ étant de moyenne nulle (mesuré par trois méthodes indépendantes ; les normalisations sont fixées au \S\,\ref{ssec:modulaire}). Ce facteur doit rester positif : la positivité de $p_R$ est \statutPR.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/figure_equation_modulaire.png}
+\caption{\emph{L'équation maîtresse est modulaire.} À gauche, le demi-plan : le domaine fondamental $\cF$ et son arc du bas $\cA$, coloré par $\pmd$. À droite, le plan du nome : l'arc devient la boucle $\Gamma=q(\cA)$, refermée au coin $q(\rho)$ ; la pointe va en $q=0$. Pour tout $n\ge2$, $\int_\cA q^n E_4^{3/2}/\Delta\dd\tau=0$.}
+\label{fig:modulaire}
+\end{figure}
+
+\subsection*{Le livre en une page}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+\item \textbf{Théorème B (rigidité signée).} Un poids admissible qui domine $\Lambda$, ou qui est dominé par $\Lambda$, est $\Lambda$. Sans \RH, sans hypothèse de croissance ; la déduction est \LEAN.
+\item \textbf{Théorème A.} Pour tout poids admissible $c$, la mesure $\mu_c$ est portée par les ordonnées réelles des zéros de $\zeta$. Sans \RH. (Positivité de $p_R$ : \statutPR.)
+\item \textbf{Corollaire.} Sans \RH, $\Lambda$ est le seul poids admissible possible : $\Cinf\subset\{\Lambda\}$, sans hypothèse de croissance. Avec \RH, résultat connu [Alp], $\Cinf=\{\Lambda\}$ : c'est la Conjecture d'Anulios de l'article de décembre, désormais démontrée. (Même dépendance que le Théorème~A ; positivité de $p_R$ : \statutPR.)
+\item \textbf{Partie II, inchangée depuis décembre.} Le pinceau construit à partir des seuls nombres premiers ; ses fréquences descendent sur les ordonnées des zéros (Théorème d'Anulios, certifié Lean sous des hypothèses nommées) ; l'opérateur d'Anulios existe et il est unique à équivalence unitaire près.
+\item \textbf{Partie III.} La route : le Front 1 (la rigidité) est résolu par le Corollaire ; le Front 2 (la positivité par la chaleur) reste ouvert.
+\end{itemize}
+
+\noindent\textbf{Ce que le texte ne dit pas.} Ce n'est pas une preuve de \RH{} : \RH{} est un résultat connu [Alp], que le texte utilise comme tel, en disant chaque fois où. Sans \RH, le texte la réduit exactement à une question d'existence. Par le critère de positivité de la formule explicite, \RH{} équivaut à $\Lambda\in\Cinf$ ; le Corollaire donne $\Cinf\subset\{\Lambda\}$. Donc \RH{} équivaut à l'existence d'un poids admissible, $\Cinf\neq\emptyset$, et même, par compacité, à l'existence d'un poids admissible à chaque fenêtre finie (même dépendance que le Théorème~A). Le texte ne dit pas qu'il en existe ; c'est \RH, connue par ailleurs, qui donne $\Lambda\in\Cinf$.
+
+\medskip\noindent\textbf{Où sont les zéros dans tout cela ?} Nulle part avant la dernière ligne. Les témoins ne voient que l'équation fonctionnelle et la forme de thêta ; l'arithmétique n'entre que par les diviseurs, comme une petite déformation d'un objet modulaire. Les zéros n'apparaissent qu'à la fin, comme le seul lieu où une mesure admissible peut vivre.
+
+\newpage

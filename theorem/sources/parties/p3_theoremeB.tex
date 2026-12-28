@@ -1,0 +1,60 @@
+% ============================================================== 3. THÉORÈME B
+\section{Théorème B : la rigidité signée}\label{sec:B}
+
+\noindent Le Théorème~B dit que $\Lambda$ est au bord de $\Cinf$ d'une façon très particulière : on ne peut pas s'en écarter d'un seul côté. Sa preuve tient en deux témoins thêta.
+
+\subsection{Les témoins nuls}
+
+\begin{lemme}[les témoins thêta sont nuls, sans \RH]\label{lem:temoins}
+Soit $g=\sum_ja_j\delta_{x_j}$ une combinaison finie de masses de Dirac, à coefficients $a_j$ réels, et $F=(\Phi*g)*(\Phi*g)^{\sim}$. Alors $W_\Lambda(\Phi*g)=0$.
+\end{lemme}
+\begin{proof}
+On a $\widehat F(\xi)=\Xi(\xi)^2\,\widehat g(\xi)\widehat g(-\xi)$, fonction entière, à décroissance exponentielle dans la bande $|\operatorname{Im}\xi|\le1$ (Stirling, et la convexité de $\zeta$ ; aucun zéro n'y sert). La formule explicite, établie par déplacement de contour de $\operatorname{Re}s=1+\eps$ à $\operatorname{Re}s=-\eps$, donne $W_\Lambda(\Phi*g)=\sum_\rho\widehat F(\gamma_\rho)$ sur \emph{tous} les zéros non triviaux, $\gamma_\rho$ complexe permis. Or $\Xi(\gamma_\rho)=\xi(\rho)=0$ : chaque terme est nul, quelle que soit la multiplicité.
+\end{proof}
+
+\noindent L'équation fonctionnelle fournit ainsi, gratuitement, une famille de vecteurs nuls pour $W_\Lambda$. Pour un poids admissible $c$, on approche $\Phi$ par $\chi(\cdot/k)\Phi$, à support compact ; la tempérance (Proposition~\ref{prop:temperance}) assure la convergence de toutes les séries, et l'on obtient
+\[
+0\;\le\;W_c(\Phi*g)\;=\;W_\Lambda(\Phi*g)-2\sum_{n\ge2}d_n\,(R*\varphi_g)(\log n)\;=\;-2\sum_{n\ge2}d_n\,(R*\varphi_g)(\log n),
+\]
+avec $\varphi_g=g*\tilde g$ et $d_n=(c(n)-\Lambda(n))/\sqrt n$.
+
+\subsection{Deux témoins, deux signes}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+\item \textbf{Le témoin $g=\delta$} donne $\sum_{n\ge2}R(\log n)\,d_n\le0$.
+\item \textbf{Le témoin $g=\delta_0-\delta_{\log2}$} donne $\sum_{n\ge2}\kappa_n\,d_n\ge0$, avec
+\[
+\kappa_n\;=\;R\bigl(\log\tfrac n2\bigr)+R(\log 2n)-2R(\log n).
+\]
+\end{itemize}
+
+\begin{lemme}[signes des noyaux]
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em]
+\item $\Phi>0$, donc $R>0$. \emph{Élémentaire} : pour $u\ge0$, chaque terme de $\Phi$ vaut $2\pi n^2e^{5u/2}(2\pi n^2e^{2u}-3)e^{-\pi n^2e^{2u}}>0$, puisque $2\pi>3$ ; et $\Phi$ est paire.
+\item $\kappa_n>0$ pour tout $n\ge2$. Cela découle de la log-concavité de $R$, démontrée sur papier (Lemme~\ref{lem:LC}), et de l'encadrement $R(\log2)/R(0)=0{,}0755\ldots<\tfrac12$, établi en arithmétique d'intervalles. \emph{Assisté par ordinateur, pour cette seule boule.}
+\end{enumerate}
+\end{lemme}
+
+\begin{lemme}[log-concavité de thêta]\label{lem:LC}
+$\Phi$ est strictement log-concave sur toute la droite : $\Phi''\Phi-\Phi'^2<0$ sur $\R$. Par conséquent $R=\Phi*\Phi$ est log-concave.
+\end{lemme}
+\begin{proof}
+Par parité, on prend $x\ge0$. On pose $y=e^{2x}\ge1$ et $\Phi=\sum_{n\ge1}\varphi_n$, où $\varphi_n>0$ est le terme d'indice~$n$. Un calcul direct donne $(\log\varphi_n)''<0$, et $(\log\varphi_1)''\le-4\pi y$. On développe
+\[
+\Phi''\Phi-\Phi'^2=\sum_n\varphi_n^2(\log\varphi_n)''+\sum_{m<n}\varphi_m\varphi_n\Bigl[(\log\varphi_m)''+(\log\varphi_n)''+\bigl((\log\varphi_m)'-(\log\varphi_n)'\bigr)^2\Bigr].
+\]
+Les termes diagonaux sont négatifs. Pour $m<n$, l'écart des pentes est au plus $2\pi n^2y+1{,}829$ ; de plus $\varphi_m\le\varphi_1$ et $\varphi_n/\varphi_1\le1{,}914\,n^4e^{-\pi(n^2-1)y}$. D'où
+\[
+\frac{\Phi''\Phi-\Phi'^2}{\varphi_1^2}\;\le\;-4\pi y+F(y),\qquad F(y)=2\sum_{n\ge2}(n-1)\,1{,}914\,n^4e^{-\pi(n^2-1)y}\bigl(2\pi n^2y+1{,}829\bigr)^2 .
+\]
+Chaque terme de $F$ décroît en $y$, et $F(1)\le3{,}594$ (le terme $n=2$ vaut $3{,}593$, les suivants moins de $3\cdot10^{-5}$). Le quotient est donc au plus $-4\pi+3{,}594<-8{,}9$ pour tout $x\ge0$, donc partout par parité : le premier terme de la série domine tout le reste. Enfin, la convolée de deux fonctions log-concaves intégrables sur $\R$ est log-concave (théorème classique).
+\end{proof}
+\noindent\emph{Preuve de (b).} Comme $\log R$ est concave, $x\mapsto R(x+b)/R(x)$ décroît pour tout $b>0$. Avec $b=\log2$ et $x=\log(n/2)\ge0$, on obtient $R(\log n)/R(\log\frac n2)\le R(\log2)/R(0)<\frac12$, donc $2R(\log n)<R(\log\frac n2)$ et $\kappa_n>R(\log2n)>0$. La preuve du Lemme~\ref{lem:LC} est élémentaire et autonome ; ses quatre nombres sont des évaluations arrondies vers le haut.
+
+\begin{proof}[Preuve du Théorème~B]
+Si $d\ge0$ partout, le premier témoin et $R>0$ forcent $d=0$ : c'est le sens « domine », \emph{sans aucun calcul}. Si $d\le0$ partout, le second témoin et $\kappa_n>0$ forcent $d=0$ : c'est le sens « dominé ». La règle de signe s'obtient en isolant $n=2$ dans le second témoin, puis dans le premier.
+\end{proof}
+
+\paragraph{Certification.} La déduction est \LEAN, sans aucune hypothèse qui utilise \RH : la sommabilité des séries est un théorème (décroissance de $R$ et tempérance), et l'hypothèse sur les témoins est remplacée par la formule explicite sur les deux témoins thêta. Le sens « domine » n'utilise que $R>0$. Le sens « dominé » utilise en plus la log-concavité de $R$, hypothèse nommée du module, démontrée sur papier (Lemme~\ref{lem:LC}), et la boule $R(\log2)<\frac12R(0)$, sa seule entrée numérique.
+
+\paragraph{Ce que cela dit.} La rigidité d'un seul côté ne voit pas les zéros. Elle ne tient qu'à la famille de vecteurs nuls que donne l'équation fonctionnelle, et à deux propriétés de forme de thêta : sa positivité, et sa log-concavité, que le premier terme de la série impose à lui seul. Ce qui reste, pour un poids admissible quelconque, c'est un écart de signes mêlés ; le Théorème~A le traite par une tout autre voie.

@@ -1,0 +1,99 @@
+% ============================================================== 8. LA SOUDURE, SANS RH
+\section{La soudure avec Anulios, sans \RH}\label{sec:soudure}
+
+\noindent Le Théorème~A dit qu'aucun poids admissible ne pose de masse hors des zéros réels de $\Xi$. Il reste à voir qu'un poids dont la mesure vit sur ces zéros, avec des masses positives quelconques, est $\Lambda$. Cela se démontre sans \RH{} : les zéros éventuels hors de la droite critique n'entrent nulle part. C'est encore une affaire de groupe modulaire : celui de la série thêta de Jacobi.
+
+\paragraph{Notations.} $\Lambda_\zeta(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)$ et $\xi(s)=\tfrac12s(s-1)\Lambda_\zeta(s)$ ; $\xi$ est entière, $\xi(1-s)=\xi(s)$ et $\xi(1)=\tfrac12$. On note $Z_\R=\{\xi\in\R:\ \Xi(\xi)=0\}$, les ordonnées des zéros situés sur la droite critique, et, pour $c\in\Cinf$, $\mu_c^{\circ}$ la restriction de $\mu_c$ à $\R\setminus Z_\R$. Enfin $\Theta(\xi)=\operatorname{Re}\psi(\tfrac14+\tfrac{i\xi}2)-\log\pi$ et
+\[
+\Phi_c(w)\;=\;\int_\R\frac{w}{w^2+\xi^2}\dd\mu_c(\xi).
+\]
+
+\subsection{Deux lemmes sur la mesure d'un poids}
+
+\begin{lemme}[densité locale]\label{lem:densite}
+Il existe une constante absolue $C_0$ telle que, pour tout $c\in\Cinf$ et tout $\xi_0\in\R$,
+\[
+\mu_c([\xi_0-1,\xi_0+1])\;\le\;C_0\bigl(1+\log(2+|\xi_0|)\bigr).
+\]
+\end{lemme}
+\begin{proof}
+Soit $\eta\in C_c^\infty(]-0{,}3\,;0{,}3[)$ paire, positive, d'intégrale $1$ ; alors $\widehat\eta\ge\cos0{,}3>0{,}95$ sur $[-1,1]$. Avec $u=\cos(\xi_0x)\,\eta$ et $v=\sin(\xi_0x)\,\eta$, la fonction $u*\tilde u+v*\tilde v=\cos(\xi_0x)\,(\eta*\tilde\eta)$ est portée par $[-0{,}6\,;0{,}6]\subset\,]-\log2,\log2[$ : aucun terme en $\log n$ n'entre, et $W_c(u)+W_c(v)$ se réduit au terreau. D'un côté, par parité de $\mu_c$, $W_c(u)+W_c(v)=\int|\widehat\eta(\xi-\xi_0)|^2\dd\mu_c(\xi)\ge0{,}9\,\mu_c([\xi_0-1,\xi_0+1])$. De l'autre, le pôle est borné par $2\cosh0{,}3$, et l'archimédien vaut $\frac1{2\pi}\int|\widehat\eta(\xi-\xi_0)|^2\,\Theta(\xi)\dd\xi\le C\bigl(1+\log(2+|\xi_0|)\bigr)$, car $|\Theta(\xi)|\le\log(2+|\xi|)+C$.
+\end{proof}
+\noindent Ni les zéros ni \RH{} n'interviennent : le terreau seul borne la masse locale. En particulier $\int\dd\mu_c/(1+\xi^2)<\infty$ ; $\Phi_c$ est holomorphe sur $\operatorname{Re}w>0$, réelle sur l'axe réel, et $\operatorname{Re}\Phi_c(\eps+i\xi_0)=\int\frac{\eps}{\eps^2+(\xi-\xi_0)^2}\dd\mu_c(\xi)$.
+
+\begin{lemme}[la série de Dirichlet du défaut]\label{lem:carath}
+Pour $c\in\Cinf$ et $\operatorname{Re}w>1$, la série $\mathfrak D(w)=\sum_{n\ge2}\bigl(c(n)-\Lambda(n)\bigr)\,n^{-1/2-w}$ converge absolument, et
+\[
+\mathfrak D(w)\;=\;\frac{\xi'}{\xi}\Bigl(\frac12+w\Bigr)-\Phi_c(w).
+\]
+\end{lemme}
+\begin{proof}
+La convergence vient de la tempérance (Proposition~\ref{prop:temperance}) ; il faut $\operatorname{Re}w>1$. Soit $w=\eps+i\xi_0$, $\eps>1$, et $\varphi(x)=\frac1{2\pi}e^{-\eps|x|}\cos(\xi_0x)$, réelle et paire, de transformée $\frac1{2\pi}\bigl[\frac{\eps}{\eps^2+(\xi-\xi_0)^2}+\frac{\eps}{\eps^2+(\xi+\xi_0)^2}\bigr]$. On l'approche par $\varphi_k=(\varphi\,\theta_k)*\eta_k\in C_c^\infty(\R)$, réelles et paires ($\theta_k$ plateau de largeur $k$, $\eta_k$ unité approchée paire), majorées par $\frac{e^\eps}{2\pi}e^{-\eps|x|}$ et dont les transformées sont majorées par $C/(1+\xi^2)$ uniformément en $k$ (deux intégrations par parties ; le saut de la dérivée en $0$ ne dépend pas de $k$). Le Lemme~\ref{lem:densite} et la tempérance permettent de passer à la limite dans $\langle T_c,\varphi_k\rangle=\int\widehat{\varphi_k}\dd\mu_c$. Par parité, le membre de droite tend vers $\frac1\pi\operatorname{Re}\Phi_c(w)$. À gauche, terme à terme :
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item le pôle donne $\frac1\pi\operatorname{Re}\bigl[\frac1{w-1/2}+\frac1{w+1/2}\bigr]$ ;
+\item l'archimédien est l'intégrale de Poisson de la fonction harmonique $\operatorname{Re}\bigl[\tfrac12\psi(\tfrac14+\tfrac z2)-\tfrac12\log\pi\bigr]$, de croissance logarithmique : il vaut $\frac1\pi\operatorname{Re}\bigl[\tfrac12\psi(\tfrac14+\tfrac w2)-\tfrac12\log\pi\bigr]$ ;
+\item les entiers donnent $-\frac1\pi\operatorname{Re}\sum_{n\ge2}c(n)\,n^{-1/2-w}$.
+\end{itemize}
+Comme $\frac{\xi'}{\xi}(s)=\frac1s+\frac1{s-1}-\frac12\log\pi+\frac12\psi(\frac s2)+\frac{\zeta'}{\zeta}(s)$ et $\frac{\zeta'}{\zeta}(\frac12+w)=-\sum\Lambda(n)\,n^{-1/2-w}$, la somme vaut $\frac1\pi\operatorname{Re}\bigl[\frac{\xi'}{\xi}(\frac12+w)-\mathfrak D(w)\bigr]$. La fonction holomorphe $\frac{\xi'}{\xi}(\frac12+w)-\mathfrak D(w)-\Phi_c(w)$ est donc de partie réelle nulle sur $\operatorname{Re}w>1$ ; elle est réelle sur l'axe réel : elle est nulle.
+\end{proof}
+\noindent Le second membre prolonge $\mathfrak D$ en une fonction méromorphe sur $\operatorname{Re}w>0$, holomorphe en $w=\tfrac12$ puisque $\xi(1)\neq0$. Sa valeur en ce point est le nombre réel
+\[
+\mathfrak D(\tfrac12)\;=\;\frac{\xi'}{\xi}(1)-\Phi_c(\tfrac12),
+\]
+que l'on prend pour définition de $\mathfrak D(\frac12)$. La suite n'emploie que l'identité sur $\operatorname{Re}w>1$ et ce nombre : le prolongement de $\mathfrak D$, qui a un pôle en chaque zéro éventuel hors de la droite, n'est jamais déplacé. \emph{En passant :} si $\Lambda\in\Cinf$, alors $\mathfrak D\equiv0$ et $\frac{\xi'}{\xi}(\frac12+w)=\Phi_\Lambda(w)$ est holomorphe sur $\operatorname{Re}w>0$ ; aucun zéro n'a de partie réelle $>\frac12$, et c'est \RH{} (le sens classique du critère de positivité).
+
+\subsection{L'identité thêta à défaut}
+
+Pour $c\in\Cinf$, on pose $h_n=\sum_{k\mid n}\bigl(c(k)-\Lambda(k)\bigr)$, de sorte que $c=\Lambda+\mu*h$, $h_1=0$ et $|h_n|\ll n^{1/2+\delta}$ (tempérance). On pose $\vartheta(y)=\sum_{n\ge2}h_ne^{-\pi n^2y}$ et, pour $\operatorname{Re}t>0$,
+\[
+V(t)=\frac1\pi\sum_{n\ge2}h_n\Bigl[\frac1{t-in}+\frac1{t+in}\Bigr],\qquad U(t)=2\sum_{n\ge2}h_ne^{-2\pi nt},\qquad
+\mathcal A(t)=\int_\R\frac{\zeta(\tfrac12+i\xi)\,t^{i\xi}}{\sin(\frac\pi4+\frac{i\pi\xi}2)}\dd\mu_c^{\circ}(\xi).
+\]
+
+\begin{thm}[l'identité thêta à défaut]\label{thm:hecke}
+Pour tout poids admissible $c$ et tout $y>0$,
+\[
+2\vartheta(y)+2y^{-1/2}\vartheta(1/y)\;=\;\mathfrak D(\tfrac12)\,(1+y^{-1/2})\;-\;y^{-1/4}\int_\R\Lambda_\zeta(\tfrac12+i\xi)\cos\bigl(\tfrac\xi2\log y\bigr)\dd\mu_c^{\circ}(\xi),
+\]
+et, pour tout $t$ avec $\operatorname{Re}t>0$,
+\[
+V(t)+U(t)\;=\;\mathfrak D(\tfrac12)\Bigl(1+\frac1{\pi t}\Bigr)-t^{-1/2}\,\mathcal A(t).
+\]
+\end{thm}
+\noindent\DEM{} sans \RH.
+\begin{proof}
+\emph{Mellin.} On a $2\vartheta(y)=\frac1{2\pi i}\int_{(3)}\Lambda_\zeta(s)\,\mathfrak D(s-\tfrac12)\,y^{-s/2}\dd s$. Sur $\operatorname{Re}s=3$, le Lemme~\ref{lem:carath} scinde l'intégrande : $\Lambda_\zeta(s)\mathfrak D(s-\frac12)=F_1(s)-\Lambda_\zeta(s)\Phi_c(s-\frac12)$, avec $F_1=\Lambda_\zeta\,\xi'/\xi$. Les deux morceaux sont absolument intégrables sur cette droite ; d'où $2\vartheta=J_1-J_2$. \emph{On scinde avant tout déplacement de droite} : ni $\mathfrak D$ ni $\Phi_c$ ne sont jamais déplacées.
+
+\emph{Le terme sans mesure.} Comme $\Lambda_\zeta(s)=2\xi(s)/(s(s-1))$, on a $F_1(s)=2\xi'(s)/(s(s-1))$ : le pôle de $\xi'/\xi$ en chaque zéro est tué par le zéro de $\Lambda_\zeta$, quelle que soit sa place dans la bande et quelle que soit sa multiplicité. $F_1$ n'a donc de pôles qu'en $0$ et en $1$, de même résidu $2\xi'(1)=\frac{\xi'}{\xi}(1)$ ; elle vérifie $F_1(1-s)=-F_1(s)$ et décroît exponentiellement sur $-2\le\operatorname{Re}s\le3$ (Stirling, borne de convexité, formule de Cauchy pour $\xi'$). Sur la droite $\operatorname{Re}s=-2$, le pôle de $\Gamma(s/2)$ en $-2$ est compensé par le zéro trivial $\zeta(-2)=0$ : $\Lambda_\zeta$ et $F_1$ y sont holomorphes. On déplace la droite en $\operatorname{Re}s=-2$ et l'on pose $s=1-u$ :
+\[
+J_1(y)+y^{-1/2}J_1(1/y)\;=\;\frac{\xi'}{\xi}(1)\,(1+y^{-1/2}).
+\]
+
+\emph{Le terme de la mesure.} $\Phi_c(s-\frac12)$ n'est pas méromorphe à travers $\operatorname{Re}s=\frac12$ : on ne déplace pas $J_2$ d'un bloc. Soit $R_\xi(s)=\frac{s-1/2}{(s-1/2)^2+\xi^2}$. Par le Lemme~\ref{lem:densite}, $\int|R_\xi(3+i\tau)|\dd\mu_c(\xi)\ll(1+|\tau|)^2\log(2+|\tau|)$ ; Fubini donne $J_2(y)=\int I(\xi,y)\dd\mu_c(\xi)$, avec $I(\xi,y)=\frac1{2\pi i}\int_{(3)}\Lambda_\zeta(s)R_\xi(s)\,y^{-s/2}\dd s$. Pour $\xi$ réel, en déplaçant la droite, on ne rencontre que les pôles de $\Lambda_\zeta$ (en $0$ et $1$) et ceux de $R_\xi$ (en $\frac12\pm i\xi$, sur la droite critique) ; aucun zéro de $\zeta$ n'est un pôle de cet intégrande. On obtient, sans hypothèse,
+\[
+I(\xi,y)+y^{-1/2}I(\xi,1/y)\;=\;\frac{1/2}{1/4+\xi^2}\,(1+y^{-1/2})+\Lambda_\zeta(\tfrac12+i\xi)\,y^{-1/4}\cos\bigl(\tfrac\xi2\log y\bigr).
+\]
+On intègre contre $\mu_c$ ; tout converge absolument. D'une part $\int\frac{1/2}{1/4+\xi^2}\dd\mu_c=\Phi_c(\frac12)$. D'autre part $\Lambda_\zeta(\frac12+i\xi)=-2\,\Xi(\xi)/(\frac14+\xi^2)$ s'annule exactement sur $Z_\R$, de sorte que $\mu_c$ peut y être remplacée par $\mu_c^{\circ}$. La différence des deux termes donne la première identité.
+
+\emph{Laplace.} On multiplie par $t\,e^{-\pi t^2y}$ et l'on intègre en $y>0$. Les trois premiers termes donnent $V(t)$, $U(t)$ et $\mathfrak D(\frac12)(1+1/(\pi t))$ ; le dernier donne $t^{-1/2}\mathcal A(t)$ par la formule des compléments, $\Gamma_\R(\frac12+i\xi)\,\Gamma_\R(\frac32-i\xi)=1/\sin(\frac\pi4+\frac{i\pi\xi}2)$, où $\Gamma_\R(z)=\pi^{-z/2}\Gamma(z/2)$. Les échanges sont licites, et l'identité se prolonge à $\operatorname{Re}t>0$.
+\end{proof}
+\noindent Le défaut de modularité de la série thêta de $h$ est porté exactement par $\mu_c^{\circ}$, la masse de $\mu_c$ hors des zéros réels, pesée par $\zeta$. Les zéros éventuels hors de la droite critique ne figurent nulle part : ce sont des pôles de $\mathfrak D$, mais $\mathfrak D$ n'est jamais déplacée ; après la scission, $\xi'/\xi$ n'apparaît que multipliée par $\Lambda_\zeta$, et $\Phi_c$ n'apparaît que point par point. L'identité est contrôlée sur une famille en forme close, et sur des modèles munis d'un quartet de zéros hors de la droite ou d'un zéro double.
+
+\subsection{La soudure}
+
+\begin{defi}
+Pour $t>0$, $\mathcal C_t$ est l'ensemble des suites réelles $c=(c(n))_{n\ge2}$ telles que $W_c(f)\ge0$ pour toute $f$ réelle de $C_c^\infty(]-t,t[)$. Seuls les $c(n)$ avec $n<e^{2t}$ y entrent ; $\mathcal C_t$ décroît quand $t$ croît, et $\Cinf=\bigcap_{t>0}\mathcal C_t$.
+\end{defi}
+
+\begin{proof}[Preuve du Corollaire~\ref{cor:anulios}]
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \emph{Les hypothèses.} « $W_c\ge0$ » est exactement $c\in\Cinf$. Aucune croissance n'est à supposer : la tempérance (Proposition~\ref{prop:temperance}) donne $|c(n)|\le\sqrt n(\log n+C)$ sur tout $\Cinf$, sans \RH.
+\item \emph{Le Théorème~A donne $\mu_c^{\circ}=0$} : $\mu_c$ est portée par $Z_\R$.
+\item \emph{$\mu_c^{\circ}=0$ donne $c=\Lambda$.} Alors $\mathcal A\equiv0$, et l'identité devient $V(t)+U(t)=\mathfrak D(\frac12)(1+1/(\pi t))$. En $t=ik+\eps$, $k\ge1$ entier, $V$ a un pôle simple de résidu $h_k/\pi$ (les autres paires $2t/(t^2+n^2)$ forment une série normalement convergente près de $ik$, car $|h_n|\ll n^{1/2+\delta}$), tandis que $U$, de période $i$, se comporte comme en $t=\eps$, où l'identité impose $U(\eps)=\mathfrak D(\frac12)/(\pi\eps)+O(1)$. En identifiant les pôles : $(h_k+\mathfrak D(\frac12))/\pi=0$ pour tout $k\ge1$. Comme $h_1=0$, $\mathfrak D(\frac12)=0$, puis $h_k=0$ pour tout $k$, et $c=\Lambda+\mu*h=\Lambda$.
+\item \emph{Les équivalences.} Sous \RH, la formule explicite donne $W_\Lambda(f)=\sum_\gamma m_\gamma|\widehat f(\gamma)|^2\ge0$, donc $\Lambda\in\Cinf$ ; réciproquement, $\Lambda\in\Cinf$ entraîne \RH{} (remarque qui suit le Lemme~\ref{lem:carath}). Avec le point~3 : \RH{} $\iff\Lambda\in\Cinf\iff\Cinf\neq\emptyset$. Enfin, si $\mathcal C_t\neq\emptyset$ pour tout $t$, on choisit $c^{(k)}\in\mathcal C_k$ pour chaque entier $k$. Les deux fonctions-tests de la tempérance sont portées par $[-\frac12\log n-\frac1{8(n+1)},\,\frac12\log n+\frac1{8(n+1)}]$ : la borne $|c^{(k)}(n)|\le\sqrt n(\log n+C)$ vaut donc dès que $k>\frac12\log n+\frac1{8(n+1)}$. Une extraction diagonale donne une limite simple $c$ ; et $W_c(f)\ge0$ pour toute $f$ réelle à support compact, car $W_c(f)$ ne fait intervenir qu'un nombre fini de $c(n)$. Donc $c\in\Cinf$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\paragraph{Où sert \RH, exactement.} Nulle part dans la soudure. Elle n'apparaît que dans le critère de positivité, classique : \RH{} $\iff\Lambda\in\Cinf$. Le Corollaire dit qu'il existe au plus un poids admissible, $\Lambda$, et que $\Lambda$ l'est exactement sous \RH. Le Théorème~A et la tempérance sont sans \RH. Des trois équivalences, la première (\RH{} $\iff\Lambda\in\Cinf$) et la dernière ($\Cinf\neq\emptyset\iff\mathcal C_t\neq\emptyset$ pour tout $t$) sont inconditionnelles ; celle du milieu ($\Lambda\in\Cinf\iff\Cinf\neq\emptyset$) repose sur le Théorème~A, donc sur la positivité de $p_R$, qui est \statutPR.
+
+\paragraph{Lecture.} L'énoncé contient le théorème classique d'unicité de $\zeta$ par son équation fonctionnelle (masses entières aux zéros), mais il ne s'y réduit pas : les masses aux zéros sont ici des réels positifs quelconques. Et il ne se sert pas du pôle de $\zeta$ : il conclut sous la seule condition que $\mu_c^{\circ}$ soit nulle. C'est le Théorème~A, donc la spirale fermée de $\zeta$, qui fournit cette condition.

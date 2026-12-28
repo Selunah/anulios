@@ -1,0 +1,21 @@
+{
+  "basis": "even Legendre P_2..P_64 on [-pi/6, pi/6] (32 modes), first omitted degree N = 66",
+  "J_Re_squared_upper": 47.6133,
+  "J_Im_squared_upper": 68.9404,
+  "input_strip_J_squared_upper": 5.3163211684603826e-11,
+  "h_output_strip_upper": 2.653351837366364e-10,
+  "h_kappa_upper": 0.005944342109625972,
+  "KQ_tail_N66_upper": 0.382358,
+  "KQ_tail_N34_upper": 0.726036,
+  "hypothesis_K_band": {
+    "C2_upper": 0.012,
+    "C1_upper": 0.00783
+  },
+  "Jprime_upper": 29.513584797142023,
+  "A_main_upper": 748.28,
+  "A_upper": 750,
+  "use": "tau_32 <= ||Q K Pi|| + 0.382358 ; need m_n * tau < 1 ; A * M < 1.01e4",
+  "Jprime_cells_squared_upper": 870.229,
+  "Jprime_input_strip_squared_upper": 1.4400980321083558e-07,
+  "Jprime_corner_microzone_squared_upper": 0.8226874323405432
+}

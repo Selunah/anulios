@@ -1,0 +1,5 @@
+bande : 264 cellules en theta (sur 4000) ; theta dans [-0.51, -0.509, -0.508]...[0.508, 0.509, 0.51]
+cellules en theta hors de la zone de (K) v3 : 252
+bande (|z(theta) - z*| > delta0, dist a la coupure < 2,8 delta0), w : |w - z*| <= delta0 hors voisinage de la coupure :
+  C2 (bande) = sup |w - z(theta)|^2 |d_w^2 DK| <= 1.1997e-02 ; C1 (bande) = sup |w - z(theta)| |d_w DK| <= 7.8345e-03 ; 131824 boites ; 125 s
+  boites ecartees (touchant la coupure) : 80

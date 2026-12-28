@@ -1,0 +1,36 @@
+% ============================================================== 4. FONDATIONS
+\section{Les fondations, sans \RH}\label{sec:fondations}
+
+\noindent Quatre faits sur $\Cinf$, tous démontrés sans \RH. Ils disent ce qu'est un poids admissible, combien il peut grandir, et pourquoi les témoins doivent sortir de la droite réelle.
+
+\paragraph{Vocabulaire.} Un \emph{état} à la fenêtre $t>0$ est une combinaison $X=\sum_kD_k\,|F_k\rangle\langle F_k|$, avec $D_k\ge0$ et $F_k$ réelles de $C_c^\infty(]-t,t[)$ ; sa \emph{corrélation} est $\varphi_X=\sum_kD_k\,F_k*\tilde F_k$, son \emph{spectre} $S_X=\sum_kD_k|\widehat{F_k}|^2\ge0$. Le \emph{terreau} $b(X)$ est la part de $W$ commune à tous les poids : le pôle et la place archimédienne (§\,\ref{sec:cadre}). Ainsi $W_c(X)=b(X)-2\sum_{n\ge2}c(n)\,n^{-1/2}\varphi_X(\log n)$. L'état est \emph{aveugle} si $\varphi_X(\log n)=0$ pour tout $n\ge2$ (seuls les $n<e^{2t}$ comptent) : alors $W_c(X)=b(X)$ pour tout poids $c$.
+
+\begin{prop}[les poids sont des mesures]\label{prop:moments}
+L'application $c\mapsto\mu_c$ est une bijection de $\Cinf$ sur l'ensemble $\mathcal M_{\mathrm{pair}}$ des mesures positives, paires et tempérées qui ont, contre les états aveugles, les mêmes moments que le terreau (pôle et place archimédienne). L'unicité de $\Lambda$ devient une question de déterminité de moments : $\Cinf=\{\Lambda\}$ si et seulement si $\mathcal M_{\mathrm{pair}}$ a un seul élément.
+\end{prop}
+\noindent\DEM{} sans \RH.
+
+\begin{prop}[tempérance]\label{prop:temperance}
+Il existe une constante absolue $C$ telle que, pour tout poids admissible $c$ et tout $n\ge2$,
+\[
+|c(n)|\;\le\;\sqrt n\,(\log n+C).
+\]
+\end{prop}
+\noindent\DEM{} sans \RH. \emph{Idée.} On teste la positivité de $W_c$ contre des fonctions concentrées près de $0$ et de $\pm\log n$ ; le pôle et la place archimédienne bornent alors $c(n)\,n^{-1/2}$. La borne est uniforme sur $\Cinf$ : c'est elle qui rend superflue toute hypothèse de croissance, dans le Théorème~B comme dans le Corollaire.
+
+\begin{prop}[obstruction des supports compacts]\label{prop:blaschke}
+Aucun témoin thêta $\Phi*g$ non nul, avec $g$ à support compact, n'est aveugle à tous les nombres premiers. La raison est arithmétique : $\sum_p1/p=\infty$, et une fonction de type exponentiel ne peut s'annuler sur une suite aussi dense sans être nulle.
+\end{prop}
+\noindent\DEM{} ; la partie finie est \LEAN. C'est ce qui force à décaler les témoins dans le plan complexe : sur la droite réelle, l'aveuglement complet est impossible.
+
+\begin{prop}[criticité locale, et correcteurs]\label{prop:criticite}
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em]
+\item Pour tout intervalle compact $I$ et tout $t>0$, $\mu_c(I\cup-I)\le\beta_I(t)$, où
+\[
+\beta_I(t)\;=\;\inf\bigl\{\,b(X)\ :\ X\ \text{état aveugle à la fenêtre}\ t,\ S_X\ge1\ \text{sur}\ I\,\bigr\}
+\]
+ne dépend que du terreau, et décroît en $t$. La mesure $\mu_c$ est donc portée par un fermé défini sans les zéros.
+\item Pour chaque $n\ge2$, il existe deux états $e_n^+$ et $e_n^-$ à la fenêtre $t$ (dès que $n<e^{2t}$), de corrélation $\pm1$ au point $\log n$ et nulle aux autres $\log m$, de terreau au plus $2\log n+C$. On n'en emploie qu'un seul à chaque $n$, selon le signe de la valeur à effacer.
+\end{enumerate}
+\end{prop}
+\noindent\DEM{} sans \RH. Un seul correcteur sert à chaque $n$ : son coût, $2\log n+C$, ajouté au poids $2\Lambda(n)n^{-1/2}\le2\log n$ de $\Lambda$, donne $2\log n+(2\log n+C)=4\log n+C_2$, le facteur du Théorème~A$'$. La tempérance le redonne aussi directement (§\,\ref{sec:reduction}).

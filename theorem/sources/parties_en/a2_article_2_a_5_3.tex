@@ -1,0 +1,279 @@
+% ============================================================== PART II: the December paper, § 2 to 5.3, verbatim
+\section*{2. The setting}
+\addcontentsline{toc}{section}{2. The setting}
+
+\subsection*{2.1 Weil's explicit form}
+
+\textbf{D1 (the Weil form).} For a real test function $f$ with compact support,
+
+$$W(f)=\int (f*\tilde f)(u)\,2\cosh\tfrac u2\,du+\langle A,f*\tilde f\rangle-\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\Big((f*\tilde f)(\ln n)+(f*\tilde f)(-\ln n)\Big),$$
+
+where $\Lambda$ is the von Mangoldt function, and the archimedean part is
+
+$$\langle A,\varphi\rangle=c_0\,\varphi(0)+\int_0^\infty w(u)\Big(\varphi(0)-\tfrac{\varphi(u)+\varphi(-u)}2\Big)\,du,$$
+
+with $w(u)=e^{u/2}/\sinh u$ and $c_0=\psi(\tfrac14)-\ln\pi=-\gamma_E-\tfrac\pi2-3\ln2-\ln\pi$. Here $\psi$ is the digamma function and $\gamma_E$ the Euler constant.
+
+\textbf{No zero of $\zeta$ enters $W$.}
+
+\textbf{D2 (spectral realization).} A spectral realization is a pair $(\Gamma,\xi)$, with $\xi_i\neq0$, such that
+
+$$W(f)=\sum_i \xi_i^2\,|\hat f(\Gamma_i)|^2$$
+
+for every Lipschitz function $f$, where $\hat f(\gamma)=\int f(x)e^{-i\gamma x}\,dx$.
+
+\emph{Lean: \texttt{KhsSpRealisation}, \texttt{khs\_\allowbreak{}sp\_\allowbreak{}realisation\_\allowbreak{}iff\_\allowbreak{}RH}.}
+
+\subsection*{2.2 Hat functions, step functions and the pencil}
+
+\textbf{D3 (hat functions and step functions).} Fix a window $a>0$ and a dyadic step $h=a\cdot2^{-j}$. Let $V_{h,a}$ be the space of continuous, piecewise-linear functions with nodes in $h\mathbb Z$, vanishing outside $[-a,a]$. Put
+
+$$M_{h,a}=\big(B(\varphi_i,\varphi_j)\big),\qquad A_{h,a}=\big(B(\varphi_i',\varphi_j')\big),$$
+
+where $B$ is the bilinear form of $W$ and $(\varphi_i)$ is a basis of hat functions. Let $R(f)=W(f')/W(f)$.
+
+\textbf{D4 (the pencil).} The frequencies $\omega_k(h,a)$ are the square roots of the generalized eigenvalues of $(A,M)$. They are defined if and only if $M\succ0$.
+
+\textbf{Theorem 2.1 (pencil).}
+\begin{itemize}
+\item The pencil exists if and only if $M_{h,a}\succ0$.
+\item Courant–Fischer for a real symmetric pencil.
+\item $\omega_k(h/2,a)\le\omega_k(h,a)$ and $\omega_k(h,2a)\le\omega_k(h,a)$.
+\end{itemize}
+
+\emph{Status: FORMALLY CERTIFIED IN LEAN 4, with no hypothesis. Lean: \texttt{khs\_\allowbreak{}hp\_\allowbreak{}pinceau\_\allowbreak{}existe\_\allowbreak{}iff}, \texttt{khs\_\allowbreak{}hp\_\allowbreak{}courant\_\allowbreak{}fischer}, \texttt{khs\_\allowbreak{}hp\_\allowbreak{}ritz\_\allowbreak{}monotone\_\allowbreak{}pas}, \texttt{khs\_\allowbreak{}hp\_\allowbreak{}ritz\_\allowbreak{}monotone\_\allowbreak{}fenetre}.}
+
+\textbf{Theorem 2.2.} For $f$ Lipschitz with support in $[-a,a]$, $W(\Pi_hf)$ is a Toeplitz form of the nodal values, and $W(\Pi_hf)\to W(f)$.
+
+\emph{Status: FORMALLY CERTIFIED IN LEAN 4, with no hypothesis. Lean: \texttt{khs\_\allowbreak{}hp\_\allowbreak{}weil\_\allowbreak{}pi\_\allowbreak{}toeplitz}, \texttt{khs\_\allowbreak{}hp\_\allowbreak{}densite\_\allowbreak{}noeuds}.}
+
+\textbf{The pencil is not split by parity.} Each distinct ordinate $\gamma_k$ is counted twice, once by the cosine and once by the sine. This is why the indices below are $2k-1$ and $2k$.
+
+\textbf{D5 (ordinates).} $\gamma_1<\gamma_2<\cdots$ are the \textbf{distinct} positive ordinates of the zeros of $\zeta$, and $m_k$ is the multiplicity of $\gamma_k$.
+
+\subsection*{2.3 Hypotheses used in § 3}
+
+The convergence statements of § 3 are proved under three explicit hypotheses. They are named, never assumed silently.
+
+\begin{itemize}
+\item \textbf{hRH}: \texttt{RiemannHypothesis}, the Mathlib statement of RH. It is the known result [Alp].
+\item \textbf{hLittlewood}: there exists $C$ such that $\big|N(T)-\tfrac T{2\pi}\log\tfrac T{2\pi}+\tfrac T{2\pi}\big|\le C\,\log T/\log\log T$ for every $T\ge16$, where $N(T)$ is the number, with multiplicity, of non-trivial zeros of $\zeta$ with ordinate in $(0,T]$. This is the Riemann–von Mangoldt formula with the Littlewood remainder, true under RH [Tit, Th. 14.13]; it is a known result, absent from Mathlib.
+\item \textbf{hB}: Lemma 3.3 below, in its qualitative form.
+\end{itemize}
+
+\section*{3. The pencil: bounds and convergence}
+\addcontentsline{toc}{section}{3. The pencil: bounds and convergence}
+
+\subsection*{Theorem 3.1 (lower bound)}
+
+\textbf{Theorem 3.1.} For every dyadic step $h$ and every window $a$,
+
+$$\omega_{2k-1}(h,a)\ \ge\ \gamma_k.$$
+
+\emph{Status: FORMALLY CERTIFIED IN LEAN 4, under the hypothesis hRH (RH, a theorem [Alp]). Lean: \texttt{khs\_\allowbreak{}hp\_\allowbreak{}borne\_\allowbreak{}gamma}.}
+
+\subsection*{Theorem 3.2 (Anulios Theorem: convergence along nested sequences)}
+
+\textbf{Theorem 3.2 (Anulios Theorem).} For every $k\ge1$,
+
+$$\omega_{2k-1}(h,a),\ \omega_{2k}(h,a)\ \downarrow\ \gamma_k$$
+
+along every \textbf{nested} sequence of windows and steps, with $h\to0$ and $a\to\infty$.
+
+\emph{Status: FORMALLY CERTIFIED IN LEAN 4, under the hypotheses hRH (RH, a theorem [Alp]), hLittlewood ([Tit, Th. 14.13]) and hB (qualitative form of Lemma 3.3, proved on paper). Lean: \texttt{khs\_\allowbreak{}hp\_\allowbreak{}convergence}.}
+
+\textbf{Remark (multiplicities).} Theorems 3.1 and 3.2 count the \textbf{distinct} ordinates $\gamma_k$ (D5). The pair $\omega_{2k-1},\omega_{2k}$ comes from the cosine and the sine of one and the same ordinate, because the pencil is not split by parity (§ 2.2); it does not depend on $m_k$. The multiplicity $m_k$ does not enter the count of the frequencies: it enters the spectral weight of $\gamma_k$, which is $\xi^2=m_k$ (D2, E2). In the Lean statements, the $\gamma_k$ are likewise pairwise distinct positive ordinates.
+
+\subsection*{Lemma 3.3 (density on the derivative side)}
+
+\textbf{Lemma 3.3.} For $f\in C^2$ with compact support in $(-a,a)$,
+
+$$W\big((\Pi_h f)'-f'\big)=O\big(h^2\log(1/h)\big).$$
+
+Here $\Pi_h f$ is the nodal interpolant of $f$. The proof uses two auxiliary estimates. Lemma A: for $g$ of bounded variation supported in $[-a,a]$, $|W(g)|\le C_a\,|g|_\star^2$, where $|g|_\star^2=\|g\|_2^2+\int_0^1 w(u)\,\|g-\tau_u g\|_2^2\,du$. Lemma B: for $e=(\Pi_hf)'-f'$, one has $\|e\|_2=O(h)$, and therefore $|e|_\star^2=O(h^2\log(1/h))$.
+
+\emph{Status: PROVED (on paper). These are our own lemmas, not classical results. The hypothesis hB is the qualitative form of this lemma.}
+
+\subsection*{Theorem 3.4 (obstruction at a fixed window)}
+
+\textbf{Theorem 3.4.} For every $a>0$ and every $k\ge1$, there exists $c_k(a)>0$ such that
+
+$$\liminf_{h\to0}\ \omega_{2k-1}(h,a)^2\ \ge\ \gamma_k^2+c_k(a).$$
+
+\emph{Status: PROVED (on paper), using RH (a theorem [Alp]), relying on the cited results [Lit], [Beu], [Lan].}
+
+The argument uses the gaps between consecutive ordinates, which tend to $0$ [Lit], and Beurling's sampling theorem [Beu, Lan]. It applies to every $h$ and gives a bound uniform in $h$.
+
+\textbf{Consequence.} At a fixed window, refinement alone does not reach $\gamma_k$. The window must grow. The situation is not symmetric: at a fixed step, the window alone is enough, outside a countable set of steps (Proposition 3.5). Theorem 3.2 lets both parameters vary; of the two limits, $a\to\infty$ is the indispensable one.
+
+\subsection*{Proposition 3.5 (at a fixed step, the window is enough)}
+
+\textbf{Proposition 3.5.} Let $E$ be the countable set of the numbers $2\pi n/(\gamma-\gamma')$, where $n\ge1$ is an integer and $\gamma>\gamma'$ are two zero ordinates, of either sign. For every step $h>0$ outside $E$ and every $k\ge1$, along the windows $a_j=2^jh$, the step $h$ being fixed,
+
+$$\omega_{2k-1}(h,a_j),\ \omega_{2k}(h,a_j)\ \downarrow\ \gamma_k\qquad(j\to\infty).$$
+
+\emph{Status: PROVED (on paper), using RH (a theorem [Alp]) and [Lit]. No Lean certificate.}
+
+The proof writes $M$ and $A$ as the Toeplitz matrices of two finite positive measures carried by the points $\gamma h$ of the circle, and tests the pencil on Fejér kernels centred at $\pm\gamma_lh$. We do not know how to decide whether a given step, for instance $1/32$, belongs to $E$.
+
+\subsection*{Proposition 3.6 (B-splines of every order)}
+
+\textbf{Proposition 3.6.} Let $m\ge2$. Replace the hats by the cardinal B-splines of order $m$ (degree $m-1$) and step $h$, supported in $[-a,a]$; the order $m=2$ gives back the hats. Then the corresponding matrix $M$ is positive definite, the frequencies of the pencil still satisfy
+
+$$\omega_{2k-1}(h,a)\ \ge\ \gamma_k,$$
+
+and Proposition 3.5 holds for these bases.
+
+\emph{Status: PROVED (on paper), using RH (a theorem [Alp]); the proof is that of Theorem 3.1. The Lean certificate of Theorem 3.1 covers the hats ($m=2$) only. We do not claim Theorem 3.2 for $m>2$.}
+
+\section*{4. Positivity, RH and unconditional regions}
+\addcontentsline{toc}{section}{4. Positivity, RH and unconditional regions}
+
+\subsection*{Theorem 4.1 (equivalence with RH)}
+
+\textbf{Theorem 4.1.} RH holds if and only if, for every $a>0$ and every $k$, the Toeplitz matrix of the hat functions with step $a\cdot2^{-k}$ is positive \textbf{semi}-definite.
+
+\emph{Status: FORMALLY CERTIFIED IN LEAN 4. Lean: \texttt{khs\_\allowbreak{}hsl\_\allowbreak{}iff\_\allowbreak{}RH}, together with \texttt{khs\_\allowbreak{}hsl\_\allowbreak{}de\_\allowbreak{}RH} and \texttt{khs\_\allowbreak{}hsl\_\allowbreak{}vers\_\allowbreak{}RH}.}
+
+\subsection*{Theorem 4.2 (positivity of the modulated atoms)}
+
+Let $M_k$ be the centered cardinal B-spline of order $k$ ($M_2$ = hat on $[-1,1]$), $\Lambda_{h_0}:=h_0M_{2m}(\cdot/h_0)$; then $g_{h_0,\Omega}(0):=\langle D_\zeta,e^{i\Omega u}\Lambda_{h_0}(u)\rangle=W(e^{i\Omega x}M_m(x/h_0))$. Support $mh_0=2/3<\ln 2$: no prime enters. The distribution $D_\zeta$ is the one of § 5.1.
+
+\textbf{Theorem 4.2.} For every $\Omega\in\mathbb R$,
+
+$$g_{1/3,\Omega}(0)\ \ge\ 0.0015699\quad(m=2),\qquad g_{1/6,\Omega}(0)\ \ge\ 0.0075180\quad(m=4).$$
+
+\emph{Status: PROVED (computer-assisted). The range $|\Omega|\le50$ is proved by interval arithmetic, and the tail $|\Omega|\ge50$ by an analytic bound. No Lean certificate yet.}
+
+\emph{Role.} The support of $f*\tilde f$ lies in $[-\tfrac23,\tfrac23]$, and $\tfrac23<\ln2$: no prime atom enters, and $W$ reduces to the pole and the archimedean part. Theorem 4.2 isolates this part alone, and shows that it is positive at this scale, uniformly in $\Omega$.
+
+\subsection*{Proposition 4.3 (no real zero of the Davenport–Heilbronn function)}
+
+Let $\chi$ be a character modulo $5$ with $\chi(2)=\varepsilon i$ ($\varepsilon=\pm1$), $\varphi=\frac{1+\sqrt5}2$, $\kappa=\sqrt{\varphi+2}-\varphi\approx0.284079$, and $\mathcal D(s)=\tfrac12(1-i\kappa)L(s,\chi)+\tfrac12(1+i\kappa)L(s,\bar\chi)$, the Davenport–Heilbronn function. \textbf{Proposition 4.3.} $\mathcal D$ has no real zero in $(0.205,\infty)$. Moreover $\mathcal D(\sigma)\ge0.299$ on $[\tfrac12,1]$.
+
+\emph{Status: PROVED (on paper).}
+
+\emph{Role.} $\mathcal D$ has a functional equation of the same type as that of $\zeta$, but no Euler product, and it has zeros off the critical line [DH]. It is a witness: on the real axis, nothing breaks when multiplicativity is missing (Proposition 4.3). What breaks is Weil-type positivity, which requires the prime weights; this is, by analogy, the rigidity question of § 5.4.
+
+\textbf{D6 (weight of a zero).} For a finite set $S$ of primes and a non-trivial zero $\rho$ of $\zeta$, put $\mathcal W_S(\rho):=\prod_{p\in S}(1-p^{\rho-1})(1-p^{-\rho})$. On the critical line, $\mathcal W_S(\tfrac12+i\gamma)=\prod_{p\in S}|1-p^{-1/2+i\gamma}|^2\ge0$. Since $\mathcal W_S(0)=\mathcal W_S(1)=0$, the operator $\mathcal L_S$ removes the pole. Sums over $\rho$ count multiplicities.
+
+\subsection*{Theorem 4.4 (heat-equation criterion)}
+
+For a finite set of primes $S$, put
+
+$$U_S(\beta,\Omega)=\pi^{-1/2}\,\big\langle D_\zeta,\ \mathcal L_S\,e^{-i\Omega v-\beta v^2}\big\rangle,$$
+
+where $\mathcal L_S=\prod_{p\in S}\big((1+\tfrac1p)-p^{-1/2}(T_{\ln p}+T_{-\ln p})\big)$ removes the pole, and $T_x$ is the translation by $x$. This is the \textbf{law of three}: it collapses each tower $\{p^k\}$ into three masses and erases the two poles (see "The objects of the road", § 1). The distribution $D_\zeta$ is the one of § 5.1.
+
+\textbf{Theorem 4.4.} Then:
+
+\begin{enumerate}
+\item $U_S$ solves the heat equation $(\partial_\beta-\partial_\Omega^2)U_S=0$ on $(0,\infty)\times\mathbb R$;
+\item $U_S(\beta,\Omega)=\beta^{-1/2}\sum_\rho \mathcal W_S(\rho)\,e^{(\rho-\frac12-i\Omega)^2/(4\beta)}$, where $\mathcal W_S(\rho)$ is the weight of the zero $\rho$ defined above (D6);
+\item \textbf{RH holds if and only if $U_S\ge0$ on $(0,\infty)\times\mathbb R$.}
+\end{enumerate}
+
+\emph{Status: PROVED, in both directions.}
+
+\subsection*{Theorem 4.5 (an unconditional region, for $S=\{2,3\}$, in four stages)}
+
+\textbf{Theorem 4.5.} For $S=\{2,3\}$ and each pair $(\beta_0,m)$ in the list $(16.92,\,0.2604)$, $(8,\,0.01685)$, $(4,\,2.51\cdot10^{-5})$, $(2,\,2.4805\cdot10^{-10})$:
+$$\sqrt\pi\,U_{\{2,3\}}(\beta_0,\Omega)\ \ge\ m(\beta_0)\qquad\text{for every }\Omega\in\mathbb R.$$
+Hence $U_{\{2,3\}}(\beta,\Omega)>0$ for every $\beta\ge2$. This holds \textbf{without RH}.
+
+The conclusion follows from the stage $\beta_0=2$, because the heat semigroup carries a positive lower bound at $\beta_0$ over to every $\beta\ge\beta_0$.
+
+\emph{Status: PROVED (computer-assisted, by interval arithmetic). A second interval certificate, independent and keeping the phases, gives $\ge0.2968$ ($0.2968$ on the tail). The true value of the minimum of $\sqrt\pi\,U$ at $\beta=16.92$, attained at $\Omega=0$, is $0.3183$ (MEASURED, cross-checked with 1,000 zeros); the lower bound proved by interval arithmetic is $\ge0.2604$. At the stage $\beta_0=2$, the tail $|\Omega|\ge37$ is handled through the phases, on the torus of the $(\Omega\ln2,\Omega\ln3)$, with a margin of $0.0126$.}
+
+\textbf{D7 (heat flow).} Let $K_\tau(v)=(4\pi\tau)^{-1/2}e^{-v^2/(4\tau)}$, so that $\partial_\tau K_\tau=\partial_v^2K_\tau$ and $\hat K_\tau(\gamma)=e^{-\tau\gamma^2}$. For $\tau>0$ and $x\in\mathbb R$, put $G_{S,\tau}(x):=\langle D_\zeta,\ \mathcal L_S\,T_xK_\tau\rangle$. No zero enters it. The explicit formula gives, without RH, $G_{S,\tau}(x)=\sum_\rho\mathcal W_S(\rho)\,e^{\tau(\rho-\frac12)^2+x(\rho-\frac12)}$; in particular $g(\tau):=G_{S,\tau}(0)=\sum_\rho\mathcal W_S(\rho)e^{\tau(\rho-\frac12)^2}$, and $U_S(\beta,0)=\beta^{-1/2}g(\tfrac1{4\beta})$.
+
+\subsection*{Theorem 4.6 (heat flow at a point)}
+
+For every finite set of primes $S$, the following properties are equivalent:
+
+\begin{enumerate}
+\item RH;
+\item the function $\tau\mapsto G_{S,\tau}(0)$ is completely monotone on $(0,\infty)$;
+\item for every $\tau>0$ and every $K$, the Hankel matrix $(m_{i+j}(\tau))_{0\le i,j\le K}$, with $m_k(\tau)=(-1)^kg^{(k)}(\tau)$ and $g(\tau)=G_{S,\tau}(0)$, is positive definite;
+\item there is one $\tau_0>0$ such that, for every $K$, the Hankel matrix $(m_{i+j}(\tau_0))_{0\le i,j\le K}$ is positive semidefinite.
+\end{enumerate}
+
+A single temperature is therefore enough: RH is equivalent to the positivity of all the Hankel matrices at one $\tau_0$. The direction $(4)\Rightarrow(1)$ uses the Landau–Pringsheim–Widder theorem [Wid].
+
+\emph{Status: PROVED, in both directions. The heat-flow function $G_{S,\tau}$ is defined in D7 above. No Lean certificate yet.}
+
+\section*{5. The Anulios operator and the conjecture, now the Corollary}
+\addcontentsline{toc}{section}{5. The Anulios operator and the conjecture, now the Corollary}
+
+\subsection*{5.1 Anulios Positivity}
+
+\textbf{Anulios Positivity.} For every window and every dyadic step, the pencil is well posed: $M_{h,a}\succ0$.
+
+\emph{Status: PROVED. In its broad (semi-definite) form, it is formally certified in Lean 4 (Theorem 4.1). Strict form: the direction RH $\Rightarrow$ strict positivity ($M_{h,a}\succ0$ for every dyadic step and every window) is FORMALLY CERTIFIED IN LEAN 4 (\texttt{khs\_\allowbreak{}hp\_\allowbreak{}q1}, under hRH and hLittlewood); the other direction (strict positivity $\Rightarrow$ RH) is FORMALLY CERTIFIED IN LEAN 4 (\texttt{khs\_\allowbreak{}hp\_\allowbreak{}stricte\_\allowbreak{}implique\_\allowbreak{}RH}), with no hypothesis. It is equivalent to RH; RH being proved [Alp], it holds.}
+
+Equivalently, the pencil is well posed at every depth if and only if RH holds.
+
+\textbf{The Stone and the Anulios Positivity.} The Stone is the positivity of the Weil form on every window: $W(f)\ge0$ for every $f$ supported in $[-a,a]$, for every $a>0$. Lean certifies it in a Hodge form (a Hodge index and two scalar conditions on every window), from which \texttt{khs\_\allowbreak{}pierre\_\allowbreak{}implique\_\allowbreak{}RH} derives RH. On the spaces of hat functions, it is the semi-definite form of Theorem 4.1. The Anulios Positivity is its strict and discrete form, $M_{h,a}\succ0$, the one the pencil needs (D4). Both are equivalent to RH; they are two distinct statements.
+
+We use the following distribution. Let $P$ be the pole of $\zeta$ and $A$ its archimedean term, as in D1. The explicit formula reads
+
+$$D_\zeta=P+A-\Pi,\qquad \Pi=\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\big(\delta_{\ln n}+\delta_{-\ln n}\big).$$
+
+The atoms of $\Pi$ are the \textbf{reflectors}, placed at $\pm\ln n$. Read as round trips (reading, not a claim), they sit at position $\tfrac12\ln n$, with weight $\Lambda(n)/\sqrt n$. The primitive orbits are $\ln p$, and their repetitions are $k\ln p$.
+
+\subsection*{5.2 The operator: existence, compression and uniqueness}
+
+\textbf{Setting.} Let $\mathcal H$ be a separable Hilbert space, and let $H$ be a self-adjoint operator on $\mathcal H$. We say that $H$ \textbf{compresses onto the pencils} if there exists a linear map $J$, from Lipschitz compactly supported test functions into $\mathcal H$, such that for all $f$ and $g$:
+
+$$B(f,g)=\langle Jf,Jg\rangle\qquad\text{and}\qquad B(f',g')=\langle HJf,HJg\rangle,$$
+
+and which intertwines differentiation and $H$:
+
+$$HJf=-i\,J(f')\qquad\text{for every compactly supported }f\text{ of class }C^2.$$
+
+For $f$ and $g$ of class $C^2$, the second equality follows from the intertwining and the first one; we keep it for the hat functions, which are not of class $C^2$. The intertwining fixes $H$ itself, and not only $H^2$: without it, $|H|$ and $-H$ would compress onto the same pencils as $H$. We say that $J$ is \textbf{cyclic} if its range is dense in $\mathcal H$.
+
+Then $(A_{h,a},M_{h,a})$ is the Rayleigh–Ritz compression of $H^2$ on $J(V_{h,a})$: $M$ is the Gram matrix of the $J\varphi_i$, and $A$ is the Gram matrix of the $HJ\varphi_i$. \textbf{Caution: it is $H^2$, not $H$.}
+
+We say that $(\mathcal H,H,J)\cong(\mathcal H',H',J')$ if there exists a unitary $U$ with $UH=H'U$ and $UJ=J'$.
+
+\textbf{E1 (existence).} \emph{Status: PROVED. Its core (spectral realization $\Leftrightarrow$ RH) is formally certified in Lean 4 (\texttt{khs\_\allowbreak{}sp\_\allowbreak{}realisation\_\allowbreak{}iff\_\allowbreak{}RH}); the passage to the triple is on paper; with RH [Alp], E1 holds.}
+
+There exists a triple $(\mathcal H,H,J)$ compressing onto the pencils, with $J$ cyclic, \textbf{if and only if RH holds}. Since RH is known, E1 is true. A witness is $\mathcal H=\ell^2$, $H=\operatorname{diag}(\Gamma)$, and $Jf=(\xi_i\hat f(\Gamma_i))_i$. The Lean proof also uses $\widehat{f'}(\gamma)=i\gamma\,\hat f(\gamma)$. It gives $J(f')=(\xi_i\,i\Gamma_i\,\hat f(\Gamma_i))_i=i\,HJf$: the witness satisfies the intertwining. The direction "triple $\Rightarrow$ RH" only needs $W(f)=\|Jf\|^2\ge0$.
+
+\textbf{E2 (spectrum).} \emph{Status: PROVED (on paper, using RH).}
+
+Let $(\mathcal H,H,J)$ be a triple compressing onto the pencils, with $J$ cyclic. The spectrum of $H$ is the closure of the set of ordinates $\gamma$, of both signs. Its eigenvalues are the ordinates $\gamma$, and the weight of $\gamma$ (that is, $\xi^2$ on the cyclic vector) is its multiplicity $m_\gamma$.
+
+\emph{Proof.} By RH [Alp], $B(f,g)=\int\hat f\,\overline{\hat g}\,d\nu$, with $\nu=\sum_\gamma m_\gamma\delta_\gamma$.
+\begin{itemize}
+\item \textbf{A unitary.} The map $V:\hat f\mapsto Jf$ is isometric from $\{\hat f\}\subset L^2(\nu)$ into $\mathcal H$. The $\hat f$ are dense in $L^2(\nu)$, and $J$ is cyclic, so $V$ extends to a unitary from $L^2(\nu)$ onto $\mathcal H$.
+\item \textbf{$H$ becomes a multiplication.} For $f$ of class $C^2$ with compact support, the intertwining gives $V^{-1}HV\hat f=V^{-1}\big({-i}J(f')\big)=-i\,\widehat{f'}=\gamma\hat f$.
+\item \textbf{These $\hat f$ form a core.} They are dense for the graph norm of the operator $M_\gamma$ of multiplication by $\gamma$. Indeed, if $g\in L^2((1+\gamma^2)\nu)$ is orthogonal to them, the measure $\bar g\,(1+\gamma^2)\,\nu$ has a Fourier transform vanishing on $C_c^\infty$, so it is zero. This measure is not finite, but it is \textbf{tempered}: by Cauchy–Schwarz and the counting $N(T)=O(T\log T)$, its mass on $[-T,T]$ is at most $\|g\|_{L^2((1+\gamma^2)\nu)}\big((1+T^2)\sum_{|\gamma|\le T}m_\gamma\big)^{1/2}=O\big((T^3\log T)^{1/2}\big)$, of polynomial growth.
+\item \textbf{Conclusion.} A self-adjoint operator has no proper self-adjoint extension, so $V^{-1}HV=M_\gamma$. The spectrum of $M_\gamma$ on $L^2(\nu)$ is the closure of the atoms $\gamma$; its eigenvalues are these atoms, and the weight of $\gamma$ is $\nu(\{\gamma\})=m_\gamma$.
+\end{itemize}
+
+\textbf{E3 (uniqueness, up to unitary equivalence).} \emph{Status: PROVED (on paper, using RH).}
+
+Two triples that compress onto the same pencils, with $J$ cyclic, are unitarily equivalent.
+
+\emph{Proof.} By the proof of E2, there are unitaries $V$ and $V'$ from $L^2(\nu)$ onto $\mathcal H$ and onto $\mathcal H'$, with $V\hat f=Jf$, $V'\hat f=J'f$, $V^{-1}HV=M_\gamma$ and $V'^{-1}H'V'=M_\gamma$. Then $U:=V'V^{-1}$ is unitary, $UJ=J'$ and $UH=V'M_\gamma V^{-1}=H'U$.
+
+\textbf{Scope of the word "unique".} It is used here only in the precise sense of E3: two operators that compress onto the same pencils are unitarily equivalent.
+
+\textbf{What E1–E3 achieve.} By RH [Alp], E1–E3 achieve the Hilbert completion of the Weil form, of GNS type: $\mathcal H$ is the completion of the test functions for $B$, and $H$ is, on it, differentiation up to the factor $-i$ ($HJf=-i\,J(f')$, by definition, § 5.2). The concrete contribution of this text lies elsewhere: the finite construction from the primes alone and its convergence (§ 2–3, Anulios Theorem), and the rigidity of the weights (§ 5.4–5.5).
+
+\textbf{What remains in Lean.} The Lean formalization of E2 and E3 is in progress. It includes the identification of the points $\Gamma$ with the ordinates of $\zeta$. Until that identification is formalized, the statements E2 and E3 are proved on paper only, and the link between $\Gamma$ and the ordinates is an explicit part of the argument.
+
+\subsection*{5.3 The Anulios operator: existence, spectrum and uniqueness}
+
+\textbf{The Anulios operator: existence, spectrum and uniqueness.} This statement consists of E1, E2 and E3 above:
+
+\begin{itemize}
+\item \textbf{E1} (existence): a compression exists if and only if RH holds;
+\item \textbf{E2} (spectrum): the spectrum is the set of ordinates $\gamma$, with the multiplicities $m_\gamma$ as weights;
+\item \textbf{E3} (uniqueness up to unitary equivalence).
+\end{itemize}
+
+\emph{Status: PROVED. The core of E1 is formally certified in Lean 4; the passage to the triple is on paper; E2 and E3 are proved on paper.}
+

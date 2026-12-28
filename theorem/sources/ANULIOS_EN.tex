@@ -1,0 +1,126 @@
+% ANULIOS_EN.tex: enriched version of the public December 2026 paper, merged with the text of the theorem (Selunah).
+% Every status sentence goes through the header macros (\statutPR, \ouvertPR, \statutVersion).
+% When the interval certificate is complete, replace \certifPRfalse by \certifPRtrue, and nothing else.
+% The title is carried by \titreDoc and \soustitreDoc (chosen by the author on 28/12/2026; date: 27 December 2026).
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{xcolor}
+\usepackage[hidelinks,pdfauthor={Selunah},pdfcreator={},pdfproducer={}]{hyperref}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{tcolorbox}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+% ---------------------------------------------------------------- LE TITRE (à trancher)
+\newcommand{\titreDoc}{A Hilbert--Pólya pencil built from the primes alone, and why only the primes carry it}
+\newcommand{\soustitreDoc}{{\normalsize\itshape Theorem. Without the Riemann Hypothesis, $\Lambda$ is the only weight that keeps Weil's form positive: no sequence other than the primes can carry this operator.}}
+
+% ---------------------------------------------------------------- LE STATUT DU MICRO-VERROU
+% ONE switch: \certifPRfalse while the interval certificate is not complete, \certifPRtrue afterwards.
+\newif\ifcertifPR
+\certifPRtrue
+\newcommand{\statutPR}{\ifcertifPR proved, computer-assisted (interval-arithmetic certificate)\else measured with margin by three independent methods; its certificate in interval arithmetic is in progress\fi}
+\newcommand{\ouvertPR}{\ifcertifPR\else\item \textbf{The positivity of $p_R$}: it is \statutPR.\fi}
+% ---------------------------------------------------------------- LA VERSION
+\newcommand{\statutVersion}{Version after the cross-checking of verifications}
+
+% ---------------------------------------------------------------- notations
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Hp}{\mathbb{H}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\Cinf}{\mathcal{C}_\infty}
+\newcommand{\pmd}{p_{\mathrm{mod}}}   % normalized model density: \int\pmd=1
+\newcommand{\Pmd}{P_{\mathrm{mod}}}   % raw modular form: \int\Pmd=\cmod
+\newcommand{\cmod}{c_{\mathrm{mod}}}  % normalization constant (the paper's c_0 is the archimedean constant)
+\newcommand{\Rmod}{R_{\mathrm{mod}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\RH}{\mbox{RH}}
+\DeclareMathOperator{\supp}{supp}
+
+% statuts
+\newcommand{\st}[1]{\textsc{\MakeLowercase{#1}}}
+\newcommand{\DEM}{\st{Proved}}
+\newcommand{\MES}{\st{Measured}}
+\newcommand{\CAND}{\st{Candidate}}
+\newcommand{\OUV}{\st{Open}}
+\newcommand{\LEAN}{\st{Lean-certified}}
+
+\theoremstyle{plain}
+\newtheorem*{thmB}{Theorem B}
+\newtheorem*{thmA}{Theorem A}
+\newtheorem*{thmAp}{Theorem A$'$}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemme}[thm]{Lemma}
+\newtheorem{coro}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defi}[thm]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remarque}{Remark}
+
+\tcbuselibrary{skins}
+\newtcolorbox{grande}{colback=black!3,colframe=black!55,boxrule=0.5pt,arc=2pt,left=8pt,right=8pt,top=6pt,bottom=6pt}
+
+\title{\vspace*{-12mm}\textbf{\titreDoc}\ifx\soustitreDoc\empty\else\\[4pt]\large \soustitreDoc\fi}
+\author{Selunah}
+\date{27 December 2026}
+
+\begin{document}
+\input{parties_en/f0_page1}
+\input{parties_en/f1_resume}
+\input{parties_en/f2_intro}
+\input{parties_en/p1_feuille}
+
+{\small\tableofcontents}
+\newpage
+
+% ================================================================ PARTIE I
+\part*{Part I. The theorem: where the measure of an admissible weight lives}
+\addcontentsline{toc}{part}{Part I. The theorem: where the measure of an admissible weight lives}
+\setcounter{section}{0}
+\renewcommand{\thesection}{I.\arabic{section}}
+\input{parties_en/p2_cadre}
+\input{parties_en/p3_theoremeB}
+\input{parties_en/p4_fondations}
+\input{parties_en/p5_reduction}
+\input{parties_en/p6_spirale}
+\input{parties_en/p7_verrou}
+\input{parties_en/p8_soudure}
+\input{parties_en/p9_ouvert}
+
+% ================================================================ PARTIE II
+\part*{Part II. The Anulios operator and the pencil}
+\addcontentsline{toc}{part}{Part II. The Anulios operator and the pencil}
+\input{parties_en/a2_conventions}
+\input{parties_en/a2_article_2_a_5_3}
+\input{parties_en/a2_5_4}
+\input{parties_en/a2_5_5}
+
+% ================================================================ PARTIE III
+\part*{Part III. The road}
+\addcontentsline{toc}{part}{Part III. The road}
+\input{parties_en/a3_route}
+
+\input{parties_en/a7_positionnement}
+\input{parties_en/a8_reproductibilite}
+\input{parties_en/a9_annexe_statuts}
+\input{parties_en/a10_references}
+\end{document}

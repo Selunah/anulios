@@ -42,6 +42,130 @@
         "def KhsHpTestC2 (a : ℝ) (f : ℝ → ℝ) : Prop :=\n  ContDiff ℝ 2 f ∧ ∃ b : ℝ, b < a ∧ ∀ x : ℝ, b < |x| → f x = 0"
       ],
       "sha256": "2190ec1828ded621ba4249d7df7f8b7882cbedf86fa8f5c33549d0d4d7d7dcff"
+    },
+    {
+      "id": "hLogConcR",
+      "name": "KhsHypLogConcR",
+      "file": "KHS/Note/SignedRigidity.lean",
+      "meaning": "The autocorrelation kernel R = Phi * Phi of the even Weil weight Phi is positive and log-concave on R. Phi is even, positive and log-concave on the whole real line (proved on paper, without computation: Lemma LC, Part I of theorem/ANULIOS_EN.pdf); the convolution of two log-concave functions is log-concave (Prekopa, classical). Explicit hypothesis, never an axiom.",
+      "lean_definition": "def KhsHypLogConcR (R : ℝ → ℝ) : Prop :=\n  (∀ x, 0 < R x) ∧ ConcaveOn ℝ Set.univ (fun x => Real.log (R x))",
+      "full_name": "KHS.Note.SignedRigidity.KhsHypLogConcR",
+      "extra_definitions": [],
+      "sha256": "536abf87f5293810de37c7660080720e35b039a7ab800c16df5cf43c927724ce"
+    },
+    {
+      "id": "hRatio",
+      "name": "KhsHypRatio",
+      "file": "KHS/Note/SignedRigidity.lean",
+      "meaning": "R(log 2) < R(0)/2. Computer-assisted: R(log 2)/R(0) = 0.07555249033705873668966995 +- 3.43e-27 in certified ball arithmetic (margin factor 6.6). Explicit hypothesis, never an axiom.",
+      "lean_definition": "def KhsHypRatio (R : ℝ → ℝ) : Prop :=\n  R (Real.log 2) < R 0 / 2",
+      "full_name": "KHS.Note.SignedRigidity.KhsHypRatio",
+      "extra_definitions": [],
+      "sha256": "536abf87f5293810de37c7660080720e35b039a7ab800c16df5cf43c927724ce"
+    },
+    {
+      "id": "hSomme",
+      "name": "KhsHypSomme",
+      "file": "KHS/Note/SignedRigidity.lean",
+      "meaning": "Convergence of the two witness series sum_{n>=2} kappa_n d_n and sum_{n>=2} R(log n) d_n, d_n = (c(n) - Lambda(n))/sqrt(n). Proved on paper: R(log n) decays faster than any power of n and d has polynomial growth. Explicit hypothesis.",
+      "lean_definition": "def KhsHypSomme (R : ℝ → ℝ) (c : ℕ → ℝ) : Prop :=\n  Summable (fun k : ℕ => khsKappa R (k + 2) * khsEcart c k)\n  ∧ Summable (fun k : ℕ => R (Real.log ((k + 2 : ℕ) : ℝ)) * khsEcart c k)",
+      "full_name": "KHS.Note.SignedRigidity.KhsHypSomme",
+      "extra_definitions": [],
+      "sha256": "536abf87f5293810de37c7660080720e35b039a7ab800c16df5cf43c927724ce"
+    },
+    {
+      "id": "hTemoins",
+      "name": "KhsHypTemoins",
+      "file": "KHS/Note/SignedRigidity.lean",
+      "meaning": "The two witness inequalities sum kappa_n d_n = 2 int Xi^2 sin^2(xi log 2 / 2) dnu >= 0 and sum R(log n) d_n = -(1/2) int Xi^2 dnu <= 0, with d_n = (c(n) - Lambda(n))/sqrt(n), for c in the admissible class. Proved on paper under RH; the Weil form with free weights is not in Mathlib. Explicit hypothesis, never an axiom.",
+      "lean_definition": "def KhsHypTemoins (R : ℝ → ℝ) (c : ℕ → ℝ) : Prop :=\n  0 ≤ ∑' k : ℕ, khsKappa R (k + 2) * khsEcart c k\n  ∧ ∑' k : ℕ, R (Real.log ((k + 2 : ℕ) : ℝ)) * khsEcart c k ≤ 0",
+      "full_name": "KHS.Note.SignedRigidity.KhsHypTemoins",
+      "extra_definitions": [],
+      "sha256": "536abf87f5293810de37c7660080720e35b039a7ab800c16df5cf43c927724ce"
+    },
+    {
+      "id": "hDecay",
+      "name": "KhsHypDecay",
+      "file": "KHS/Note/SignedRigidityWithoutRH.lean",
+      "meaning": "Polynomial decay |R(x)| <= C e^{-(A+2)x} for x >= 0 of R = Phi * Phi. On paper R decays like exp(-2 pi e^x) (saddle point; classical). Explicit hypothesis, never an axiom.",
+      "lean_definition": "def KhsHypDecay (R : ℝ → ℝ) (A : ℕ) : Prop :=\n  ∃ C : ℝ, ∀ x, 0 ≤ x → |R x| ≤ C * (Real.exp x ^ (A + 2))⁻¹",
+      "full_name": "KHS.Note.SignedRigidityWithoutRH.KhsHypDecay",
+      "extra_definitions": [],
+      "sha256": "12476778957ed6abc558800a0b3fe021a60b5b86f23b1fa14762191c8fb395c3"
+    },
+    {
+      "id": "hTempered",
+      "name": "KhsHypTempered",
+      "file": "KHS/Note/SignedRigidityWithoutRH.lean",
+      "meaning": "|d_n| <= D n^A for the deviation d_n = (c(n) - Lambda(n))/sqrt(n). Every admissible weight satisfies |d_n| <= log n + C without RH (note, Sec. 11), so A = 1 always works. Explicit hypothesis.",
+      "lean_definition": "def KhsHypTempered (c : ℕ → ℝ) (A : ℕ) : Prop :=\n  ∃ D : ℝ, ∀ k : ℕ, |deviation c k| ≤ D * ((k : ℝ) + 2) ^ A",
+      "full_name": "KHS.Note.SignedRigidityWithoutRH.KhsHypTempered",
+      "extra_definitions": [
+        "def deviation (c : ℕ → ℝ) (k : ℕ) : ℝ :=\n  (c (k + 2) - ArithmeticFunction.vonMangoldt (k + 2)) / Real.sqrt ((k + 2 : ℕ) : ℝ)"
+      ],
+      "sha256": "12476778957ed6abc558800a0b3fe021a60b5b86f23b1fa14762191c8fb395c3"
+    },
+    {
+      "id": "hExplicitFormula",
+      "name": "KhsHypExplicitFormula",
+      "file": "KHS/Note/SignedRigidityWithoutRH.lean",
+      "meaning": "The values w1, w2 of the Weil form of zeta on the two theta witnesses Phi * delta and Phi * (delta_0 - delta_{log 2}) vanish. This is the explicit formula: each term contains Xi(gamma_rho)^2 = 0, wherever the zero rho lies; RH is not used. The analytic content (the explicit formula itself) is not formalised. Explicit hypothesis.",
+      "lean_definition": "def KhsHypExplicitFormula (w₁ w₂ : ℝ) : Prop :=\n  w₁ = 0 ∧ w₂ = 0",
+      "full_name": "KHS.Note.SignedRigidityWithoutRH.KhsHypExplicitFormula",
+      "extra_definitions": [],
+      "sha256": "12476778957ed6abc558800a0b3fe021a60b5b86f23b1fa14762191c8fb395c3"
+    },
+    {
+      "id": "hAdmissibleWitnesses",
+      "name": "KhsHypAdmissibleWitnesses",
+      "file": "KHS/Note/SignedRigidityWithoutRH.lean",
+      "meaning": "The Weil form with weight c is nonnegative on the two theta witnesses (admissibility of c, passed to these witnesses by dominated convergence for tempered weights). Explicit hypothesis.",
+      "lean_definition": "def KhsHypAdmissibleWitnesses (R : ℝ → ℝ) (c : ℕ → ℝ) (w₁ w₂ : ℝ) : Prop :=\n  0 ≤ w₁ - 2 * ∑' k : ℕ, deviation c k * R (Real.log ((k + 2 : ℕ) : ℝ)) ∧\n  0 ≤ w₂ - 2 * ∑' k : ℕ, deviation c k * witness2 R (Real.log ((k + 2 : ℕ) : ℝ))",
+      "full_name": "KHS.Note.SignedRigidityWithoutRH.KhsHypAdmissibleWitnesses",
+      "extra_definitions": [
+        "def witness2 (R : ℝ → ℝ) (x : ℝ) : ℝ :=\n  2 * R x - R (x - Real.log 2) - R (x + Real.log 2)"
+      ],
+      "sha256": "12476778957ed6abc558800a0b3fe021a60b5b86f23b1fa14762191c8fb395c3"
+    },
+    {
+      "id": "hPRpos",
+      "name": "HypPRpos",
+      "file": "KHS/Note/TheoremA.lean",
+      "meaning": "nu is a probability measure carried by [0, r], 0 <= r < pi/2, blind to every integer n >= 2 (phi_nu(n) = 0). In the paper its existence is the positivity of the blind density p_R (nu = 2 p_R dtheta on [0, pi/6]), proved with computer assistance (C61). Explicit hypothesis, never an axiom; it does not use RH.",
+      "lean_definition": "def HypPRpos (R : ℂ → ℂ) (ν : Measure ℝ) (r : ℝ) : Prop :=\n  IsProbabilityMeasure ν ∧ ν (Set.Icc 0 r)ᶜ = 0 ∧ 0 ≤ r ∧ r < π / 2 ∧\n    ∀ n : ℕ, 2 ≤ n → phi R ν n = 0",
+      "full_name": "KHS.Note.TheoremA.HypPRpos",
+      "extra_definitions": [],
+      "sha256": "12a0f9ecc52ba5958f44292e85e7117944a719aaf5fc6f8ccd28dd4756e3c1c7"
+    },
+    {
+      "id": "hWitness",
+      "name": "HypWitness",
+      "file": "KHS/Note/TheoremA.lean",
+      "meaning": "The witness identity: the integral of Xi^2 P_nu against mu_c equals sum_{n>=2} 2 (Lambda(n) - c(n)) n^{-1/2} phi_nu(n), with integrability and summability. Proved on paper without RH (Part I of theorem/ANULIOS_EN.pdf: Bochner-Schwartz representation of an admissible weight; explicit formula on the shifted theta witnesses, where every zero, wherever it lies, is killed by Xi^2; spectrum and correlation of the witness); not formalized. Explicit hypothesis, never an axiom.",
+      "lean_definition": "def HypWitness (μ : Measure ℝ) (Ξ P : ℝ → ℝ) (c φ : ℕ → ℝ) : Prop :=\n  Integrable (fun ξ => Ξ ξ ^ 2 * P ξ) μ ∧ Summable (witnessTerm c φ) ∧\n    ∫ ξ, Ξ ξ ^ 2 * P ξ ∂μ = ∑' n, witnessTerm c φ n",
+      "full_name": "KHS.Note.TheoremA.HypWitness",
+      "extra_definitions": [],
+      "sha256": "12a0f9ecc52ba5958f44292e85e7117944a719aaf5fc6f8ccd28dd4756e3c1c7"
+    },
+    {
+      "id": "hTemp",
+      "name": "HypTemp",
+      "file": "KHS/Note/TheoremA.lean",
+      "meaning": "Temperance: |c(n)| <= sqrt(n) (log n + C) for n >= 2. Proved on paper without RH for every admissible weight (temperance proposition of the paper). Explicit hypothesis, never an axiom.",
+      "lean_definition": "def HypTemp (c : ℕ → ℝ) (C : ℝ) : Prop :=\n  ∀ n : ℕ, 2 ≤ n → |c n| ≤ Real.sqrt n * (Real.log n + C)",
+      "full_name": "KHS.Note.TheoremA.HypTemp",
+      "extra_definitions": [],
+      "sha256": "12a0f9ecc52ba5958f44292e85e7117944a719aaf5fc6f8ccd28dd4756e3c1c7"
+    },
+    {
+      "id": "hMajSum",
+      "name": "HypMajorantSummable",
+      "file": "KHS/Note/TheoremA.lean",
+      "meaning": "Summability of the majorant (4 log n + C2) |phi_nu(n)|, n >= 2; it follows from the decay of R on the arc (Part I of the paper). Explicit hypothesis, never an axiom.",
+      "lean_definition": "def HypMajorantSummable (C₂ : ℝ) (φ : ℕ → ℝ) : Prop := Summable (majorant C₂ φ)",
+      "full_name": "KHS.Note.TheoremA.HypMajorantSummable",
+      "extra_definitions": [],
+      "sha256": "12a0f9ecc52ba5958f44292e85e7117944a719aaf5fc6f8ccd28dd4756e3c1c7"
     }
   ],
   "claims": [
@@ -289,7 +413,7 @@
           "file": "KHS/Reel/Spectral.lean",
           "lean_statement": "theorem khs_sp_realisation_iff_RH : (∃ ι : Type, Nonempty (KhsSpRealisation ι)) ↔ RiemannHypothesis",
           "full_name": "KHS.Reel.Spectral.khs_sp_realisation_iff_RH",
-          "sha256": "c0d10462c134c8aad0c36e3c687795f02511d21a4a8c8bf4d885c4d471d8ba7b"
+          "sha256": "4386ef191d487ae9c8a31a207136c21ee85873861777fce7a88be977e7a9a1c4"
         }
       ],
       "hypotheses": [],
@@ -310,7 +434,7 @@
           "file": "KHS/Weil/BriquePdcPierreRH.lean",
           "lean_statement": "theorem khs_pierre_implique_RH : KhsPdcPierre → RiemannHypothesis",
           "full_name": "KHS.Weil.khs_pierre_implique_RH",
-          "sha256": "cf489be7deb4fa4a9fbe558b79dcb572a18a1abd36dfcdc082ce982cbf73b690"
+          "sha256": "d38159eba656511c2768992fcbde2ecdccbb44b681839c9d1d7e9a6fc31089aa"
         }
       ],
       "hypotheses": [],
@@ -493,12 +617,15 @@
       "id": "C25",
       "article_ref": "Sec. 5.4 (Anulios conjecture, strong form)",
       "statement": "If |c_n| <= C n^A and D_c is of positive type, then c_n = Lambda(n)/sqrt(n) for all n.",
-      "status": "CONJECTURE",
+      "status": "PROVEN-COMPUTER-ASSISTED",
       "lean": [],
       "hypotheses": [],
+      "note": "Proved after the paper: it is the Corollary of theorem/ANULIOS_EN.pdf (C62), with RH a known result [Alp]; the growth hypothesis is not needed. Same dependence as Theorem A (C60).",
       "proof": [
         "ARTICLE_EN.pdf",
-        "ARTICLE_FR.pdf"
+        "ARTICLE_FR.pdf",
+        "theorem/ANULIOS_EN.pdf",
+        "theorem/ANULIOS_FR.pdf"
       ]
     },
     {
@@ -572,9 +699,1019 @@
       "proof": [
         "numerics/table2_pinceau_cubique.py"
       ]
+    },
+    {
+      "id": "C33",
+      "article_ref": "Note 26 Dec 2026, Sec. 1 (the Stone at (1/2) ln 5, without RH)",
+      "statement": "For every real test function f supported in [-(1/2) log 5, (1/2) log 5], the Weil form satisfies W(f) >= 0. On this window only the prime powers 2, 3, 4 act. Without RH.",
+      "status": "PROVEN-COMPUTER-ASSISTED",
+      "lean": [],
+      "hypotheses": [],
+      "note": "Ball arithmetic at 256 bits (N = 280, N' = 2240, xi_0 = 250): inertia of the finite block by LDL in balls, Lemma Q (tail) and Lemma S (coupling, one block); final margins 25.7 (even) and 23.7 (odd). Two lemmas are LEAN-CERTIFIED (C34).",
+      "proof": [
+        "NOTE_2026-12-26_EN.md",
+        "NOTE_2026-12-26_FR.md",
+        "numerics/note_2026-12-26/stone_ln5/README.md"
+      ]
+    },
+    {
+      "id": "C34",
+      "article_ref": "Note 26 Dec 2026, Sec. 2 (two lemmas of the Stone)",
+      "statement": "A nonnegative sequence dominated by the Legendre radius recurrence r_{n+1} <= ((2n+1)/(n+1))|x| r_n + (n/(n+1)) r_{n-1} is bounded by C (|x| + sqrt(1+x^2))^k, hence by C (1+sqrt 2)^k for |x| <= 1, with (1+sqrt 2)^32 <= 2 10^12; and (sum sqrt q_i)^2 <= (sum w_i)(sum q_i/w_i) for q_i >= 0, w_i > 0. Without RH.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_b01_enveloppe_legendre",
+          "file": "KHS/Note/StoneLemmas.lean",
+          "lean_statement": "theorem khs_b01_enveloppe_legendre (x C : ℝ) (r : ℕ → ℝ) (hr : ∀ k, 0 ≤ r k)\n    (h0 : r 0 ≤ C) (h1 : r 1 ≤ C * (|x| + √(1 + x ^ 2)))\n    (hrec : ∀ k : ℕ, r (k + 2) ≤\n      (2 * (k : ℝ) + 3) / ((k : ℝ) + 2) * |x| * r (k + 1) + ((k : ℝ) + 1) / ((k : ℝ) + 2) * r k) :\n    ∀ k : ℕ, r k ≤ C * (|x| + √(1 + x ^ 2)) ^ k",
+          "full_name": "KHS.Note.StoneLemmas.khs_b01_enveloppe_legendre",
+          "sha256": "497a87bba7e6e39e8174ca5d444a1083bffd70a2a99c43df9f0e0359071c1502"
+        },
+        {
+          "name": "khs_b01_enveloppe_legendre_unite",
+          "file": "KHS/Note/StoneLemmas.lean",
+          "lean_statement": "theorem khs_b01_enveloppe_legendre_unite (x C : ℝ) (r : ℕ → ℝ) (hr : ∀ k, 0 ≤ r k)\n    (hx : |x| ≤ 1) (hC : 0 ≤ C)\n    (h0 : r 0 ≤ C) (h1 : r 1 ≤ C * (|x| + √(1 + x ^ 2)))\n    (hrec : ∀ k : ℕ, r (k + 2) ≤\n      (2 * (k : ℝ) + 3) / ((k : ℝ) + 2) * |x| * r (k + 1) + ((k : ℝ) + 1) / ((k : ℝ) + 2) * r k) :\n    ∀ k : ℕ, r k ≤ C * (1 + √2) ^ k",
+          "full_name": "KHS.Note.StoneLemmas.khs_b01_enveloppe_legendre_unite",
+          "sha256": "497a87bba7e6e39e8174ca5d444a1083bffd70a2a99c43df9f0e0359071c1502"
+        },
+        {
+          "name": "khs_b01_perte_segment",
+          "file": "KHS/Note/StoneLemmas.lean",
+          "lean_statement": "theorem khs_b01_perte_segment : (1 + √2) ^ 32 ≤ 2 * 10 ^ 12",
+          "full_name": "KHS.Note.StoneLemmas.khs_b01_perte_segment",
+          "sha256": "497a87bba7e6e39e8174ca5d444a1083bffd70a2a99c43df9f0e0359071c1502"
+        },
+        {
+          "name": "khs_b01_cs_pondere_fini",
+          "file": "KHS/Note/StoneLemmas.lean",
+          "lean_statement": "theorem khs_b01_cs_pondere_fini {ι : Type*} (s : Finset ι) (q w : ι → ℝ)\n    (hq : ∀ i ∈ s, 0 ≤ q i) (hw : ∀ i ∈ s, 0 < w i) :\n    (∑ i ∈ s, √(q i)) ^ 2 ≤ (∑ i ∈ s, w i) * ∑ i ∈ s, q i / w i",
+          "full_name": "KHS.Note.StoneLemmas.khs_b01_cs_pondere_fini",
+          "sha256": "497a87bba7e6e39e8174ca5d444a1083bffd70a2a99c43df9f0e0359071c1502"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "note": "Two lemmas used in C33; C33 itself is computer-assisted."
+    },
+    {
+      "id": "C35",
+      "article_ref": "Note 26 Dec 2026, Sec. 3 (enclosures of gamma_1, ..., gamma_6)",
+      "statement": "Assuming that the heat trace converges (hs), that |gamma_k| <= omega_k (hω) and the heat-trace bounds at prime powers up to 11 (hU), the first six positive zero ordinates satisfy L_k <= gamma_k <= omega_k for explicit rationals (gamma_1 in [14.134724703995, 14.13472514173477...]), and gamma_1, ..., gamma_5 are simple.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_e08_recompte",
+          "file": "KHS/Note/ZeroEnclosures.lean",
+          "lean_statement": "theorem khs_e08_recompte {ι : Type*} (γ ω : ι → ℝ) (β : ℝ)\n    (hs : Summable fun i => Real.exp (-(γ i) ^ 2 / (4 * β)))\n    (S : Finset ι) (hω : ∀ i ∈ S, |γ i| ≤ ω i) (j : ι) (hj : j ∉ S) (hβ : 0 < β) :\n    Real.exp (-(γ j) ^ 2 / (4 * β)) ≤\n      (∑' i, Real.exp (-(γ i) ^ 2 / (4 * β))) - ∑ i ∈ S, Real.exp (-(ω i) ^ 2 / (4 * β))",
+          "full_name": "KHS.Note.ZeroEnclosures.khs_e08_recompte",
+          "sha256": "1b434a5370c1c13a04a56b848fd6153aa0af19c413bc1613c240c7b9ae5c664e"
+        },
+        {
+          "name": "khs_e08_separation",
+          "file": "KHS/Note/ZeroEnclosures.lean",
+          "lean_statement": "theorem khs_e08_separation (m k : Fin 6) (hmk : m < k) : khsE08Omega m < khsE08L k",
+          "full_name": "KHS.Note.ZeroEnclosures.khs_e08_separation",
+          "sha256": "1b434a5370c1c13a04a56b848fd6153aa0af19c413bc1613c240c7b9ae5c664e"
+        },
+        {
+          "name": "khs_e08_encadrement",
+          "file": "KHS/Note/ZeroEnclosures.lean",
+          "lean_statement": "theorem khs_e08_encadrement {ι : Type*} (γ : ι → ℝ) (e : Fin 6 ↪ ι)\n    (hs : ∀ k : Fin 6, Summable fun i => Real.exp (-(γ i) ^ 2 / (4 * khsE08Beta k)))\n    (hω : ∀ k : Fin 6, |γ (e k)| ≤ khsE08Omega k)\n    (hU : ∀ k : Fin 6, (∑' i, Real.exp (-(γ i) ^ 2 / (4 * khsE08Beta k))) ≤\n      (∑ m ∈ Finset.univ.filter (· < k), Real.exp (-(khsE08Omega m) ^ 2 / (4 * khsE08Beta k))) +\n        Real.exp (-(khsE08L k) ^ 2 / (4 * khsE08Beta k))) :\n    (∀ k : Fin 6, khsE08L k ≤ |γ (e k)| ∧ |γ (e k)| ≤ khsE08Omega k) ∧\n    (∀ k : Fin 6, k.val ≤ 4 → ∀ j : ι, j ≠ e k → |γ j| ≠ |γ (e k)|)",
+          "full_name": "KHS.Note.ZeroEnclosures.khs_e08_encadrement",
+          "sha256": "1b434a5370c1c13a04a56b848fd6153aa0af19c413bc1613c240c7b9ae5c664e"
+        }
+      ],
+      "hypotheses": [
+        "hs",
+        "hω",
+        "hU"
+      ],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "note": "hs, hω, hU are explicit arguments of the theorem (not definitions). hs: convergence of the heat trace (classical). hω: the pencil theorem (C07 for hats; on paper under RH for the quintic splines used here) with ball-arithmetic upper bounds (computer-assisted). hU: the explicit formula under RH at prime powers up to 11, evaluated in ball arithmetic (computer-assisted). Lean certifies the deduction; the numerical inputs are PROVEN-COMPUTER-ASSISTED."
+    },
+    {
+      "id": "C36",
+      "article_ref": "Note 26 Dec 2026, Sec. 4 (signed rigidity)",
+      "statement": "If c(n) >= Lambda(n) for every n >= 2, or c(n) <= Lambda(n) for every n >= 2, then c(n) = Lambda(n) for every n >= 2; under hLogConcR, hRatio, hSomme, hTemoins. The kernel inequality R(x-a) + R(x+a) - 2R(x) > R(x+a) > 0 (x >= a, R > 0 log-concave, R(a) < R(0)/2) and the sign lemma are proved without any hypothesis.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_kappa_pos_general",
+          "file": "KHS/Note/SignedRigidity.lean",
+          "lean_statement": "theorem khs_kappa_pos_general {R : ℝ → ℝ} (hpos : ∀ x, 0 < R x)\n    (hconc : ConcaveOn ℝ Set.univ (fun x => Real.log (R x)))\n    {a : ℝ} (ha : 0 < a) (hratio : R a < R 0 / 2) {x : ℝ} (hx : a ≤ x) :\n    R (x + a) < R (x - a) + R (x + a) - 2 * R x",
+          "full_name": "KHS.Note.SignedRigidity.khs_kappa_pos_general",
+          "sha256": "536abf87f5293810de37c7660080720e35b039a7ab800c16df5cf43c927724ce"
+        },
+        {
+          "name": "khs_kappa_pos",
+          "file": "KHS/Note/SignedRigidity.lean",
+          "lean_statement": "theorem khs_kappa_pos {R : ℝ → ℝ} (hpos : ∀ x, 0 < R x)\n    (hconc : ConcaveOn ℝ Set.univ (fun x => Real.log (R x)))\n    (hratio : R (Real.log 2) < R 0 / 2) {n : ℕ} (hn : 2 ≤ n) :\n    0 < khsKappa R n",
+          "full_name": "KHS.Note.SignedRigidity.khs_kappa_pos",
+          "sha256": "536abf87f5293810de37c7660080720e35b039a7ab800c16df5cf43c927724ce"
+        },
+        {
+          "name": "khs_rigidite_signe",
+          "file": "KHS/Note/SignedRigidity.lean",
+          "lean_statement": "theorem khs_rigidite_signe {ι : Type*} {κ r d : ι → ℝ}\n    (hκ : ∀ i, 0 < κ i) (hr : ∀ i, 0 < r i) {S₁ S₂ : ℝ}\n    (h₁ : HasSum (fun i => κ i * d i) S₁) (hS₁ : 0 ≤ S₁)\n    (h₂ : HasSum (fun i => r i * d i) S₂) (hS₂ : S₂ ≤ 0)\n    (hsign : (∀ i, 0 ≤ d i) ∨ (∀ i, d i ≤ 0)) :\n    ∀ i, d i = 0",
+          "full_name": "KHS.Note.SignedRigidity.khs_rigidite_signe",
+          "sha256": "536abf87f5293810de37c7660080720e35b039a7ab800c16df5cf43c927724ce"
+        },
+        {
+          "name": "khs_regle_signe_haut",
+          "file": "KHS/Note/SignedRigidity.lean",
+          "lean_statement": "theorem khs_regle_signe_haut {ι : Type*} {κ d : ι → ℝ} {S₁ : ℝ}\n    (h₁ : HasSum (fun j => κ j * d j) S₁) (hS₁ : 0 ≤ S₁) (i : ι) (hκi : 0 < κ i)\n    (hautres : ∀ j, j ≠ i → κ j * d j ≤ 0) : 0 ≤ d i",
+          "full_name": "KHS.Note.SignedRigidity.khs_regle_signe_haut",
+          "sha256": "536abf87f5293810de37c7660080720e35b039a7ab800c16df5cf43c927724ce"
+        },
+        {
+          "name": "khs_regle_signe_bas",
+          "file": "KHS/Note/SignedRigidity.lean",
+          "lean_statement": "theorem khs_regle_signe_bas {ι : Type*} {r d : ι → ℝ} {S₂ : ℝ}\n    (h₂ : HasSum (fun j => r j * d j) S₂) (hS₂ : S₂ ≤ 0) (i : ι) (hri : 0 < r i)\n    (hautres : ∀ j, j ≠ i → 0 ≤ r j * d j) : d i ≤ 0",
+          "full_name": "KHS.Note.SignedRigidity.khs_regle_signe_bas",
+          "sha256": "536abf87f5293810de37c7660080720e35b039a7ab800c16df5cf43c927724ce"
+        },
+        {
+          "name": "khs_rigidite_signee",
+          "file": "KHS/Note/SignedRigidity.lean",
+          "lean_statement": "theorem khs_rigidite_signee (R : ℝ → ℝ) (c : ℕ → ℝ)\n    (hLogConcR : KhsHypLogConcR R) (hRatio : KhsHypRatio R)\n    (hSomme : KhsHypSomme R c) (hTemoins : KhsHypTemoins R c)\n    (hsign : (∀ n, 2 ≤ n → ArithmeticFunction.vonMangoldt n ≤ c n) ∨\n      (∀ n, 2 ≤ n → c n ≤ ArithmeticFunction.vonMangoldt n)) :\n    ∀ n, 2 ≤ n → c n = ArithmeticFunction.vonMangoldt n",
+          "full_name": "KHS.Note.SignedRigidity.khs_rigidite_signee",
+          "sha256": "536abf87f5293810de37c7660080720e35b039a7ab800c16df5cf43c927724ce"
+        }
+      ],
+      "hypotheses": [
+        "hLogConcR",
+        "hRatio",
+        "hSomme",
+        "hTemoins"
+      ],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C37",
+      "article_ref": "Note 26 Dec 2026, Sec. 5 (the wheel at a prime)",
+      "statement": "For every real p > 1, the wheel (1 + 1/p) delta_0 - p^{-1/2}(delta_{log p} + delta_{-log p}) applied to the tower sum_{k>=1} p^{-k/2}(delta_{k log p} + delta_{-k log p}) equals p^{-1/2}(delta_{log p} + delta_{-log p}) - (2/p) delta_0, on coefficients over Z and on Fourier symbols (|1-x|^2 2 Re[x/(1-x)] = 2 Re x - 2|x|^2 for x != 1).",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_roue_coefficients",
+          "file": "KHS/Note/WheelIdentity.lean",
+          "lean_statement": "theorem khs_roue_coefficients (p : ℝ) (hp : 0 < p) (k : ℤ) :\n    (1 + 1 / p) * khsTour p k - (Real.sqrt p)⁻¹ * (khsTour p (k - 1) + khsTour p (k + 1)) =\n      if k = 1 ∨ k = -1 then (Real.sqrt p)⁻¹ else if k = 0 then -2 / p else 0",
+          "full_name": "KHS.Note.WheelIdentity.khs_roue_coefficients",
+          "sha256": "d30d02b0ae6191eabc68613cdaec2f9b03d0ec7bc4b28d3759882e981f2cd802"
+        },
+        {
+          "name": "khs_roue_symbole",
+          "file": "KHS/Note/WheelIdentity.lean",
+          "lean_statement": "theorem khs_roue_symbole (x : ℂ) (hx : x ≠ 1) :\n    Complex.normSq (1 - x) * (2 * (x / (1 - x)).re) = 2 * x.re - 2 * Complex.normSq x",
+          "full_name": "KHS.Note.WheelIdentity.khs_roue_symbole",
+          "sha256": "d30d02b0ae6191eabc68613cdaec2f9b03d0ec7bc4b28d3759882e981f2cd802"
+        },
+        {
+          "name": "khs_roue_symbole_explicite",
+          "file": "KHS/Note/WheelIdentity.lean",
+          "lean_statement": "theorem khs_roue_symbole_explicite (p ξ : ℝ) (hp : 1 < p) :\n    let x : ℂ",
+          "full_name": "KHS.Note.WheelIdentity.khs_roue_symbole_explicite",
+          "sha256": "d30d02b0ae6191eabc68613cdaec2f9b03d0ec7bc4b28d3759882e981f2cd802"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C38",
+      "article_ref": "Note 26 Dec 2026, Sec. 6 (Toeplitz entry bound)",
+      "statement": "A positive semidefinite real Toeplitz matrix T_{ij} = g(j - i) (or G(|j - i|)) satisfies |g(d)| <= g(0) for every offset in the window.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_b03_psd_coeff",
+          "file": "KHS/Note/ToeplitzEntryBound.lean",
+          "lean_statement": "theorem khs_b03_psd_coeff {n : Type*} [Fintype n] [DecidableEq n] (M : Matrix n n ℝ)\n    (hM : M.PosSemidef) (i j : n) : |M i j| ≤ (M i i + M j j) / 2",
+          "full_name": "KHS.Note.ToeplitzEntryBound.khs_b03_psd_coeff",
+          "sha256": "0d989d99361e389dffa3b640e318b436443504b2c5eaa2d2dfb92f58bf386d6b"
+        },
+        {
+          "name": "khs_b03_toeplitz_borne",
+          "file": "KHS/Note/ToeplitzEntryBound.lean",
+          "lean_statement": "theorem khs_b03_toeplitz_borne (N : ℕ) (g : ℤ → ℝ)\n    (hT : (Matrix.of fun i j : Fin N => g (((j : ℕ) : ℤ) - ((i : ℕ) : ℤ))).PosSemidef)\n    (i j : Fin N) : |g (((j : ℕ) : ℤ) - ((i : ℕ) : ℤ))| ≤ g 0",
+          "full_name": "KHS.Note.ToeplitzEntryBound.khs_b03_toeplitz_borne",
+          "sha256": "0d989d99361e389dffa3b640e318b436443504b2c5eaa2d2dfb92f58bf386d6b"
+        },
+        {
+          "name": "khs_b03_toeplitz_sym_borne",
+          "file": "KHS/Note/ToeplitzEntryBound.lean",
+          "lean_statement": "theorem khs_b03_toeplitz_sym_borne (N : ℕ) (G : ℕ → ℝ)\n    (hT : (Matrix.of fun i j : Fin N => G (Int.natAbs (((j : ℕ) : ℤ) - ((i : ℕ) : ℤ)))).PosSemidef)\n    (d : ℕ) (hd : d < N) : |G d| ≤ G 0",
+          "full_name": "KHS.Note.ToeplitzEntryBound.khs_b03_toeplitz_sym_borne",
+          "sha256": "0d989d99361e389dffa3b640e318b436443504b2c5eaa2d2dfb92f58bf386d6b"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C39",
+      "article_ref": "Note 26 Dec 2026, Sec. 7 (precision floor)",
+      "statement": "If W is positive semidefinite with a unit vector y such that y^T W y <= m (m > 0), and delta >= (1+eta) m (eta > 0), then no function of entrywise delta-accurate data decides positive semidefiniteness correctly. Without RH.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_q44_plancher",
+          "file": "KHS/Note/PrecisionFloor.lean",
+          "lean_statement": "theorem khs_q44_plancher {n : Type*} [Fintype n] [DecidableEq n]\n    (W : Matrix n n ℝ) (hW : W.PosSemidef) (y : n → ℝ) (hy : ∑ i, y i ^ 2 = 1)\n    (m η δ : ℝ) (hm : 0 < m) (hη : 0 < η) (hWy : y ⬝ᵥ (W *ᵥ y) ≤ m)\n    (hδ : (1 + η) * m ≤ δ) :\n    ¬ ∃ F : Matrix n n ℝ → Prop, ∀ M D : Matrix n n ℝ,\n        (∀ i j, |D i j - M i j| ≤ δ) → (F D ↔ M.PosSemidef)",
+          "full_name": "KHS.Note.PrecisionFloor.khs_q44_plancher",
+          "sha256": "64ccbf611ed24c20015e4e1ab5d89ea820d50411d22f170143f5a41dfb4fefe9"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C40",
+      "article_ref": "Note 26 Dec 2026, Sec. 8 (Szego recursion, real coefficients)",
+      "statement": "For the coupled Szego recursion with real Verblunsky coefficients, Phi_{m+1} +- Phi*_{m+1} = (1 -+ alpha_m)(z Phi_m +- Phi*_m), in particular at m = 2n + 1.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_szego_pair",
+          "file": "KHS/Note/SzegoParity.lean",
+          "lean_statement": "theorem khs_szego_pair (α : ℕ → ℝ) (m : ℕ) :\n    khsPhi α (m + 1) + khsPhiStar α (m + 1) =\n      C (1 - α m) * (X * khsPhi α m + khsPhiStar α m)",
+          "full_name": "KHS.Note.SzegoParity.khs_szego_pair",
+          "sha256": "d86d119bfd944c64f5365967b6c5c48e8102a405c45e612d7393d72a21c16dce"
+        },
+        {
+          "name": "khs_szego_impair",
+          "file": "KHS/Note/SzegoParity.lean",
+          "lean_statement": "theorem khs_szego_impair (α : ℕ → ℝ) (m : ℕ) :\n    khsPhi α (m + 1) - khsPhiStar α (m + 1) =\n      C (1 + α m) * (X * khsPhi α m - khsPhiStar α m)",
+          "full_name": "KHS.Note.SzegoParity.khs_szego_impair",
+          "sha256": "d86d119bfd944c64f5365967b6c5c48e8102a405c45e612d7393d72a21c16dce"
+        },
+        {
+          "name": "khs_szego_indices_impairs",
+          "file": "KHS/Note/SzegoParity.lean",
+          "lean_statement": "theorem khs_szego_indices_impairs (α : ℕ → ℝ) (n : ℕ) :\n    khsPhi α (2 * n + 2) + khsPhiStar α (2 * n + 2) =\n        C (1 - α (2 * n + 1)) * (X * khsPhi α (2 * n + 1) + khsPhiStar α (2 * n + 1)) ∧\n      khsPhi α (2 * n + 2) - khsPhiStar α (2 * n + 2) =\n        C (1 + α (2 * n + 1)) * (X * khsPhi α (2 * n + 1) - khsPhiStar α (2 * n + 1))",
+          "full_name": "KHS.Note.SzegoParity.khs_szego_indices_impairs",
+          "sha256": "d86d119bfd944c64f5365967b6c5c48e8102a405c45e612d7393d72a21c16dce"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C41",
+      "article_ref": "Note 26 Dec 2026, Sec. 9 (a local factor times zeta)",
+      "statement": "For a prime p, F_c = (1 + c p^{1/2-s} + p^{1-2s}) zeta(s) has coefficients a(n) = 1 + c sqrt(p) [p | n] + p [p^2 | n]: three values only, hence uniformly bounded.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_Fc_coefficients",
+          "file": "KHS/Note/LocalFactorZeta.lean",
+          "lean_statement": "theorem khs_Fc_coefficients (p : ℕ) (c : ℝ) {n : ℕ} (hn : n ≠ 0) :\n    khsFcA p c n =\n      1 + (if p ∣ n then c * Real.sqrt p else 0) + (if p ^ 2 ∣ n then (p : ℝ) else 0)",
+          "full_name": "KHS.Note.LocalFactorZeta.khs_Fc_coefficients",
+          "sha256": "19d59820d8cad835d7a81f3a379b66ec23c38ace2dca5eb5210bf03fa18eaca1"
+        },
+        {
+          "name": "khs_Fc_trois_valeurs",
+          "file": "KHS/Note/LocalFactorZeta.lean",
+          "lean_statement": "theorem khs_Fc_trois_valeurs (p : ℕ) (c : ℝ) {n : ℕ} (hn : n ≠ 0) :\n    khsFcA p c n = 1 ∨ khsFcA p c n = 1 + c * Real.sqrt p ∨\n      khsFcA p c n = 1 + c * Real.sqrt p + p",
+          "full_name": "KHS.Note.LocalFactorZeta.khs_Fc_trois_valeurs",
+          "sha256": "19d59820d8cad835d7a81f3a379b66ec23c38ace2dca5eb5210bf03fa18eaca1"
+        },
+        {
+          "name": "khs_Fc_borne_uniforme",
+          "file": "KHS/Note/LocalFactorZeta.lean",
+          "lean_statement": "theorem khs_Fc_borne_uniforme (p : ℕ) (c : ℝ) {n : ℕ} (hn : n ≠ 0) :\n    |khsFcA p c n| ≤ 1 + |c| * Real.sqrt p + p",
+          "full_name": "KHS.Note.LocalFactorZeta.khs_Fc_borne_uniforme",
+          "sha256": "19d59820d8cad835d7a81f3a379b66ec23c38ace2dca5eb5210bf03fa18eaca1"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C42",
+      "article_ref": "Note 26 Dec 2026, Sec. 10 (a unit of Q(sqrt 2, sqrt 5))",
+      "statement": "eta = (3 + sqrt 2 + sqrt 5 + sqrt 10)/2 equals phi (phi + sqrt 2), and the product of its four Galois conjugates is -1.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_a02_eta_eq_phi",
+          "file": "KHS/Note/BiquadraticUnit.lean",
+          "lean_statement": "theorem khs_a02_eta_eq_phi :\n    (3 + √2 + √5 + √10) / 2 = Real.goldenRatio * (Real.goldenRatio + √2)",
+          "full_name": "KHS.Note.BiquadraticUnit.khs_a02_eta_eq_phi",
+          "sha256": "9cba47c7fe0a075e60b5b2a7d4fcffed473cd9ac1c8758a09483ddaae69a6b68"
+        },
+        {
+          "name": "khs_a02_norme_eta",
+          "file": "KHS/Note/BiquadraticUnit.lean",
+          "lean_statement": "theorem khs_a02_norme_eta :\n    (3 + √2 + √5 + √10) / 2 * ((3 - √2 + √5 - √10) / 2) *\n      ((3 + √2 - √5 - √10) / 2) * ((3 - √2 - √5 + √10) / 2) = -1",
+          "full_name": "KHS.Note.BiquadraticUnit.khs_a02_norme_eta",
+          "sha256": "9cba47c7fe0a075e60b5b2a7d4fcffed473cd9ac1c8758a09483ddaae69a6b68"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C43",
+      "article_ref": "Note 26 Dec 2026, Sec. 11 (signed rigidity with no hypothesis that uses RH)",
+      "statement": "If a tempered weight c satisfies the Weil-form inequality on the two theta witnesses, on which the explicit formula for zeta vanishes, and c(n) >= Lambda(n) for every n >= 2 (or c(n) <= Lambda(n) for every n >= 2, with R log-concave and R(log 2) < R(0)/2), then c(n) = Lambda(n) for every n >= 2. The summability of the witness series is proved from the decay of R and the temperedness of c; the side c >= Lambda uses only R > 0.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "summable_R",
+          "file": "KHS/Note/SignedRigidityWithoutRH.lean",
+          "lean_statement": "theorem summable_R {R : ℝ → ℝ} {c : ℕ → ℝ} {A : ℕ}\n    (hdec : KhsHypDecay R A) (htemp : KhsHypTempered c A) :\n    Summable (fun k : ℕ => R (Real.log ((k + 2 : ℕ) : ℝ)) * deviation c k)",
+          "full_name": "KHS.Note.SignedRigidityWithoutRH.summable_R",
+          "sha256": "12476778957ed6abc558800a0b3fe021a60b5b86f23b1fa14762191c8fb395c3"
+        },
+        {
+          "name": "summable_kappa",
+          "file": "KHS/Note/SignedRigidityWithoutRH.lean",
+          "lean_statement": "theorem summable_kappa {R : ℝ → ℝ} {c : ℕ → ℝ} {A : ℕ}\n    (hdec : KhsHypDecay R A) (htemp : KhsHypTempered c A) :\n    Summable (fun k : ℕ => kappa R (k + 2) * deviation c k)",
+          "full_name": "KHS.Note.SignedRigidityWithoutRH.summable_kappa",
+          "sha256": "12476778957ed6abc558800a0b3fe021a60b5b86f23b1fa14762191c8fb395c3"
+        },
+        {
+          "name": "witness_inequalities",
+          "file": "KHS/Note/SignedRigidityWithoutRH.lean",
+          "lean_statement": "theorem witness_inequalities {R : ℝ → ℝ} {c : ℕ → ℝ} {w₁ w₂ : ℝ}\n    (hFE : KhsHypExplicitFormula w₁ w₂) (hAdm : KhsHypAdmissibleWitnesses R c w₁ w₂) :\n    0 ≤ ∑' k : ℕ, kappa R (k + 2) * deviation c k ∧\n      ∑' k : ℕ, R (Real.log ((k + 2 : ℕ) : ℝ)) * deviation c k ≤ 0",
+          "full_name": "KHS.Note.SignedRigidityWithoutRH.witness_inequalities",
+          "sha256": "12476778957ed6abc558800a0b3fe021a60b5b86f23b1fa14762191c8fb395c3"
+        },
+        {
+          "name": "rigidity_upper_side",
+          "file": "KHS/Note/SignedRigidityWithoutRH.lean",
+          "lean_statement": "theorem rigidity_upper_side (R : ℝ → ℝ) (c : ℕ → ℝ) (A : ℕ) (w₁ w₂ : ℝ)\n    (hpos : ∀ x, 0 < R x) (hdec : KhsHypDecay R A) (htemp : KhsHypTempered c A)\n    (hFE : KhsHypExplicitFormula w₁ w₂) (hAdm : KhsHypAdmissibleWitnesses R c w₁ w₂)\n    (hsign : ∀ n, 2 ≤ n → ArithmeticFunction.vonMangoldt n ≤ c n) :\n    ∀ n, 2 ≤ n → c n = ArithmeticFunction.vonMangoldt n",
+          "full_name": "KHS.Note.SignedRigidityWithoutRH.rigidity_upper_side",
+          "sha256": "12476778957ed6abc558800a0b3fe021a60b5b86f23b1fa14762191c8fb395c3"
+        },
+        {
+          "name": "signed_rigidity",
+          "file": "KHS/Note/SignedRigidityWithoutRH.lean",
+          "lean_statement": "theorem signed_rigidity (R : ℝ → ℝ) (c : ℕ → ℝ) (A : ℕ) (w₁ w₂ : ℝ)\n    (hpos : ∀ x, 0 < R x) (hconc : ConcaveOn ℝ Set.univ (fun x => Real.log (R x)))\n    (hratio : R (Real.log 2) < R 0 / 2)\n    (hdec : KhsHypDecay R A) (htemp : KhsHypTempered c A)\n    (hFE : KhsHypExplicitFormula w₁ w₂) (hAdm : KhsHypAdmissibleWitnesses R c w₁ w₂)\n    (hsign : (∀ n, 2 ≤ n → ArithmeticFunction.vonMangoldt n ≤ c n) ∨\n      (∀ n, 2 ≤ n → c n ≤ ArithmeticFunction.vonMangoldt n)) :\n    ∀ n, 2 ≤ n → c n = ArithmeticFunction.vonMangoldt n",
+          "full_name": "KHS.Note.SignedRigidityWithoutRH.signed_rigidity",
+          "sha256": "12476778957ed6abc558800a0b3fe021a60b5b86f23b1fa14762191c8fb395c3"
+        }
+      ],
+      "hypotheses": [
+        "hDecay",
+        "hTempered",
+        "hExplicitFormula",
+        "hAdmissibleWitnesses"
+      ],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "note": "Strengthens C36: no hypothesis uses RH. The log-concavity of R and R(log 2) < R(0)/2 enter as explicit arguments (the first proved on paper, Lemma LC of theorem/ANULIOS_EN.pdf; the second computer-assisted, see C36) and only for the side c <= Lambda."
+    },
+    {
+      "id": "C44",
+      "article_ref": "Note 26 Dec 2026, Sec. 11 (dual bound)",
+      "statement": "For real symmetric C >= 0 and A, a unit vector e with <e, Ce> >= s, and gamma > 0 with gamma lambda_max(A) <= -lambda_min(A) whenever lambda_max(A) > 0: if C - A <= delta I then delta >= s gamma/(1 + gamma); if lambda_max(A) <= 0 then delta >= s.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "dual_bound_loewner",
+          "file": "KHS/Note/DualBound.lean",
+          "lean_statement": "theorem dual_bound_loewner (C A : Matrix ι ι ℝ) (e : ι → ℝ) {s δ γ : ℝ}\n    (hC : ∀ x, 0 ≤ qf C x) (he : e ⬝ᵥ e = 1) (hs : s ≤ qf C e)\n    (hδ : ∀ x, qf (C - A) x ≤ δ * (x ⬝ᵥ x)) (hγ0 : 0 < γ)\n    (hγ : (∀ x, -δ * (x ⬝ᵥ x) ≤ qf A x) → ∀ x, γ * qf A x ≤ δ * (x ⬝ᵥ x)) :\n    s * γ / (1 + γ) ≤ δ",
+          "full_name": "KHS.Note.DualBound.dual_bound_loewner",
+          "sha256": "75affbc1596a1ba45f60a7190c76560bf9a4f295420fed60248a92df8b69674a"
+        },
+        {
+          "name": "dual_bound_spectral",
+          "file": "KHS/Note/DualBound.lean",
+          "lean_statement": "theorem dual_bound_spectral (C A : Matrix ι ι ℝ) (e : ι → ℝ) {s δ γ lmax lmin : ℝ}\n    (hC : ∀ x, 0 ≤ qf C x) (he : e ⬝ᵥ e = 1) (hs : s ≤ qf C e)\n    (hδ : ∀ x, qf (C - A) x ≤ δ * (x ⬝ᵥ x))\n    (hmax : ∀ x, qf A x ≤ lmax * (x ⬝ᵥ x))\n    (hmin : ∃ v, v ⬝ᵥ v = 1 ∧ qf A v = lmin)\n    (hγ0 : 0 ≤ γ) (hγ : γ * lmax ≤ -lmin) :\n    s * γ / (1 + γ) ≤ δ",
+          "full_name": "KHS.Note.DualBound.dual_bound_spectral",
+          "sha256": "75affbc1596a1ba45f60a7190c76560bf9a4f295420fed60248a92df8b69674a"
+        },
+        {
+          "name": "dual_bound_nonpositive_case",
+          "file": "KHS/Note/DualBound.lean",
+          "lean_statement": "theorem dual_bound_nonpositive_case (C A : Matrix ι ι ℝ) (e : ι → ℝ) {s δ lmax : ℝ}\n    (he : e ⬝ᵥ e = 1) (hs : s ≤ qf C e)\n    (hδ : ∀ x, qf (C - A) x ≤ δ * (x ⬝ᵥ x))\n    (hmax : ∀ x, qf A x ≤ lmax * (x ⬝ᵥ x)) (hneg : lmax ≤ 0) :\n    s ≤ δ",
+          "full_name": "KHS.Note.DualBound.dual_bound_nonpositive_case",
+          "sha256": "75affbc1596a1ba45f60a7190c76560bf9a4f295420fed60248a92df8b69674a"
+        },
+        {
+          "name": "dual_bound_rayleigh",
+          "file": "KHS/Note/DualBound.lean",
+          "lean_statement": "theorem dual_bound_rayleigh [Nonempty ι] (C A : Matrix ι ι ℝ) (e : ι → ℝ) {s : ℝ}\n    (hC : ∀ x, 0 ≤ qf C x) (he : e ⬝ᵥ e = 1) (hs : s ≤ qf C e) :\n    ∃ lmax lmin : ℝ,\n      (∃ v, v ⬝ᵥ v = 1 ∧ qf A v = lmax) ∧ (∀ x, qf A x ≤ lmax * (x ⬝ᵥ x)) ∧\n      (∃ v, v ⬝ᵥ v = 1 ∧ qf A v = lmin) ∧ (∀ x, lmin * (x ⬝ᵥ x) ≤ qf A x) ∧\n      ∀ γ δ : ℝ, 0 ≤ γ → γ * lmax ≤ -lmin →\n        (∀ x, qf (C - A) x ≤ δ * (x ⬝ᵥ x)) → s * γ / (1 + γ) ≤ δ",
+          "full_name": "KHS.Note.DualBound.dual_bound_rayleigh",
+          "sha256": "75affbc1596a1ba45f60a7190c76560bf9a4f295420fed60248a92df8b69674a"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C45",
+      "article_ref": "Note 26 Dec 2026, Sec. 11 (blind state bound)",
+      "statement": "If Z >= 0 has trace 1, is blind to every K_n (tr(Z K_n) = 0) and Z >= zeta W, then lambda_max(e e^T - sum lambda_n K_n) >= zeta <e, W e> for every lambda.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "blind_state_bound",
+          "file": "KHS/Note/BlindStateBound.lean",
+          "lean_statement": "theorem blind_state_bound {Λ : Type*} [Fintype Λ] (C W Z : Matrix ι ι ℝ)\n    (K : Λ → Matrix ι ι ℝ) (ζ : ℝ) (hZ : Z.PosSemidef) (htr : Z.trace = 1)\n    (hblind : ∀ n, (Z * K n).trace = 0) (hmargin : (Z - ζ • W).PosSemidef)\n    (hC : C.PosSemidef) (l : Λ → ℝ) (δ : ℝ)\n    (hδ : (δ • (1 : Matrix ι ι ℝ) - (C - ∑ n, l n • K n)).PosSemidef) :\n    ζ * (W * C).trace ≤ (Z * C).trace ∧ (Z * C).trace ≤ δ",
+          "full_name": "KHS.Note.BlindStateBound.blind_state_bound",
+          "sha256": "840d09f6405f7cb3d0512da070a06041737a1db1d30d5c8faa830a59ba573b66"
+        },
+        {
+          "name": "blind_state_bound_vector",
+          "file": "KHS/Note/BlindStateBound.lean",
+          "lean_statement": "theorem blind_state_bound_vector {Λ : Type*} [Fintype Λ] (W Z : Matrix ι ι ℝ)\n    (K : Λ → Matrix ι ι ℝ) (ζ : ℝ) (e : ι → ℝ) (hZ : Z.PosSemidef) (htr : Z.trace = 1)\n    (hblind : ∀ n, (Z * K n).trace = 0) (hmargin : (Z - ζ • W).PosSemidef)\n    (l : Λ → ℝ) (δ : ℝ)\n    (hδ : (δ • (1 : Matrix ι ι ℝ) - (vecMulVec e e - ∑ n, l n • K n)).PosSemidef) :\n    ζ * (e ⬝ᵥ (W *ᵥ e)) ≤ δ",
+          "full_name": "KHS.Note.BlindStateBound.blind_state_bound_vector",
+          "sha256": "840d09f6405f7cb3d0512da070a06041737a1db1d30d5c8faa830a59ba573b66"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C46",
+      "article_ref": "Note 26 Dec 2026, Sec. 11 (rank-one breaking, determinant form)",
+      "statement": "For invertible W: det(W + c beta beta^T) = det W (1 + c <beta, W^{-1} beta>); hence W - s beta beta^T is singular iff s <beta, W^{-1} beta> = 1.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "det_add_smul_rank_one",
+          "file": "KHS/Note/RankOneBreak.lean",
+          "lean_statement": "theorem det_add_smul_rank_one (W : Matrix ι ι ℝ) (hW : IsUnit W.det) (β : ι → ℝ) (c : ℝ) :\n    (W + c • vecMulVec β β).det = W.det * (1 + c * (β ⬝ᵥ (W⁻¹ *ᵥ β)))",
+          "full_name": "KHS.Note.RankOneBreak.det_add_smul_rank_one",
+          "sha256": "d6ef2c26b9fcaa7bd77714c24f3c799a2ab2aec7a4afd0fcfc8fed71ff075ebd"
+        },
+        {
+          "name": "det_sub_smul_rank_one",
+          "file": "KHS/Note/RankOneBreak.lean",
+          "lean_statement": "theorem det_sub_smul_rank_one (W : Matrix ι ι ℝ) (hW : IsUnit W.det) (β : ι → ℝ) (s : ℝ) :\n    (W - s • vecMulVec β β).det = W.det * (1 - s * (β ⬝ᵥ (W⁻¹ *ᵥ β)))",
+          "full_name": "KHS.Note.RankOneBreak.det_sub_smul_rank_one",
+          "sha256": "d6ef2c26b9fcaa7bd77714c24f3c799a2ab2aec7a4afd0fcfc8fed71ff075ebd"
+        },
+        {
+          "name": "singular_iff_sub",
+          "file": "KHS/Note/RankOneBreak.lean",
+          "lean_statement": "theorem singular_iff_sub (W : Matrix ι ι ℝ) (hW : IsUnit W.det) (β : ι → ℝ) (s : ℝ) :\n    (W - s • vecMulVec β β).det = 0 ↔ s * (β ⬝ᵥ (W⁻¹ *ᵥ β)) = 1",
+          "full_name": "KHS.Note.RankOneBreak.singular_iff_sub",
+          "sha256": "d6ef2c26b9fcaa7bd77714c24f3c799a2ab2aec7a4afd0fcfc8fed71ff075ebd"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C47",
+      "article_ref": "Note 26 Dec 2026, Sec. 11 (rank-one breaking, positive form)",
+      "statement": "For real symmetric positive definite W and s >= 0, the form <x, Wx> - s <beta, x>^2 is positive definite iff s <beta, W^{-1} beta> < 1; and <beta, W^{-1} beta> = sum_k <v_k, beta>^2/lambda_k on an orthonormal eigenbasis.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_rank_one_positivity",
+          "file": "KHS/Note/RankOneBreaking.lean",
+          "lean_statement": "theorem khs_rank_one_positivity {W : Matrix n n ℝ} (hsym : W.transpose = W)\n    (hpos : ∀ x : n → ℝ, x ≠ 0 → 0 < x ⬝ᵥ (W *ᵥ x)) (β : n → ℝ) {s : ℝ} (hs : 0 ≤ s) :\n    (∀ x : n → ℝ, x ≠ 0 → 0 < x ⬝ᵥ (W *ᵥ x) - s * (β ⬝ᵥ x) ^ 2) ↔\n      s * (β ⬝ᵥ (W⁻¹ *ᵥ β)) < 1",
+          "full_name": "KHS.Note.RankOneBreaking.khs_rank_one_positivity",
+          "sha256": "620dacaf41ae093edff79e922712390a11c17252c9fc7e9ceedfff7e0e568819"
+        },
+        {
+          "name": "khs_trace_rank_one",
+          "file": "KHS/Note/RankOneBreaking.lean",
+          "lean_statement": "theorem khs_trace_rank_one (A : Matrix n n ℝ) (β : n → ℝ) :\n    (A * Matrix.vecMulVec β β).trace = β ⬝ᵥ (A *ᵥ β)",
+          "full_name": "KHS.Note.RankOneBreaking.khs_trace_rank_one",
+          "sha256": "620dacaf41ae093edff79e922712390a11c17252c9fc7e9ceedfff7e0e568819"
+        },
+        {
+          "name": "khs_spectral_sum",
+          "file": "KHS/Note/RankOneBreaking.lean",
+          "lean_statement": "theorem khs_spectral_sum {ι : Type*} [Fintype ι] {W : Matrix n n ℝ}\n    (v : ι → n → ℝ) (lam : ι → ℝ) (hlam : ∀ k, lam k ≠ 0)\n    (heig : ∀ k, W *ᵥ v k = lam k • v k)\n    (hcomp : ∀ x : n → ℝ, x = ∑ k, (v k ⬝ᵥ x) • v k)\n    (hdet : IsUnit W.det) (β : n → ℝ) :\n    β ⬝ᵥ (W⁻¹ *ᵥ β) = ∑ k, (v k ⬝ᵥ β) ^ 2 / lam k",
+          "full_name": "KHS.Note.RankOneBreaking.khs_spectral_sum",
+          "sha256": "620dacaf41ae093edff79e922712390a11c17252c9fc7e9ceedfff7e0e568819"
+        },
+        {
+          "name": "khs_log_det_derivative",
+          "file": "KHS/Note/RankOneBreaking.lean",
+          "lean_statement": "theorem khs_log_det_derivative {ι : Type*} [Fintype ι] (lam : ι → ℝ → ℝ) (tau : ι → ℝ) {t : ℝ}\n    (hpos : ∀ k, 0 < lam k t) (H_Had : ∀ k, HasDerivAt (lam k) (-2 * tau k ^ 2) t) :\n    HasDerivAt (fun s => ∑ k, Real.log (lam k s)) (-2 * ∑ k, tau k ^ 2 / lam k t) t ∧\n      Real.log (∏ k, lam k t) = ∑ k, Real.log (lam k t)",
+          "full_name": "KHS.Note.RankOneBreaking.khs_log_det_derivative",
+          "sha256": "620dacaf41ae093edff79e922712390a11c17252c9fc7e9ceedfff7e0e568819"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C48",
+      "article_ref": "Note 26 Dec 2026, Sec. 11 (threshold irreversibility)",
+      "statement": "If W_t' = -2 a(t) a(t)^T entrywise, then t -> W_t is antitone in the Loewner order: positivity is only ever lost, and the minimum of the Rayleigh quotient never increases.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "form_antitone",
+          "file": "KHS/Note/ThresholdIrreversibility.lean",
+          "lean_statement": "theorem form_antitone (W : ℝ → Matrix ι ι ℝ) (a : ℝ → ι → ℝ)\n    (hW : ∀ i j t, HasDerivAt (fun s => W s i j) (-2 * a t i * a t j) t) (x : ι → ℝ) :\n    Antitone (fun s => qf (W s) x)",
+          "full_name": "KHS.Note.ThresholdIrreversibility.form_antitone",
+          "sha256": "be7896688725489f25db74693b89570a3abf64f7727dc8d97171529b1eff1150"
+        },
+        {
+          "name": "threshold_irreversible",
+          "file": "KHS/Note/ThresholdIrreversibility.lean",
+          "lean_statement": "theorem threshold_irreversible (W : ℝ → Matrix ι ι ℝ) (a : ℝ → ι → ℝ)\n    (hW : ∀ i j t, HasDerivAt (fun s => W s i j) (-2 * a t i * a t j) t)\n    {s t : ℝ} (hst : s ≤ t) (x : ι → ℝ) (hx : qf (W s) x ≤ 0) : qf (W t) x ≤ 0",
+          "full_name": "KHS.Note.ThresholdIrreversibility.threshold_irreversible",
+          "sha256": "be7896688725489f25db74693b89570a3abf64f7727dc8d97171529b1eff1150"
+        },
+        {
+          "name": "lambda_min_antitone",
+          "file": "KHS/Note/ThresholdIrreversibility.lean",
+          "lean_statement": "theorem lambda_min_antitone (W : ℝ → Matrix ι ι ℝ) (a : ℝ → ι → ℝ)\n    (hW : ∀ i j t, HasDerivAt (fun s => W s i j) (-2 * a t i * a t j) t)\n    {s t ms mt : ℝ} (hst : s ≤ t) (v : ι → ℝ) (hv : v ⬝ᵥ v = 1) (hvs : qf (W s) v = ms)\n    (hmt : ∀ x, x ⬝ᵥ x = 1 → mt ≤ qf (W t) x) : mt ≤ ms",
+          "full_name": "KHS.Note.ThresholdIrreversibility.lambda_min_antitone",
+          "sha256": "be7896688725489f25db74693b89570a3abf64f7727dc8d97171529b1eff1150"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C49",
+      "article_ref": "Note 26 Dec 2026, Sec. 11 (Hadamard variation, finite dimension)",
+      "statement": "If W_t' = -2 a(t) a(t)^T and W_s is invertible, then d/dt <v, W_t^{-1} v> at s equals 2 <a(s), W_s^{-1} v>^2 >= 0.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "resolvent_identity",
+          "file": "KHS/Note/HadamardFinite.lean",
+          "lean_statement": "theorem resolvent_identity (A B : Matrix ι ι ℝ) (v : ι → ℝ) (hA : IsUnit A.det)\n    (hB : IsUnit B.det) (hBsym : Bᵀ = B) :\n    v ⬝ᵥ (A⁻¹ *ᵥ v) - v ⬝ᵥ (B⁻¹ *ᵥ v) = (B⁻¹ *ᵥ v) ⬝ᵥ ((B - A) *ᵥ (A⁻¹ *ᵥ v))",
+          "full_name": "KHS.Note.HadamardFinite.resolvent_identity",
+          "sha256": "8ccf6934a71a8035f3745c23c4d29d569b2eea3e57c3cafbaa445ac04ef44a04"
+        },
+        {
+          "name": "hadamard_finite",
+          "file": "KHS/Note/HadamardFinite.lean",
+          "lean_statement": "theorem hadamard_finite (W : ℝ → Matrix ι ι ℝ) (a : ℝ → ι → ℝ) (v : ι → ℝ)\n    (hsym : ∀ t, (W t)ᵀ = W t)\n    (hW : ∀ i j t, HasDerivAt (fun s => W s i j) (-2 * a t i * a t j) t)\n    (s : ℝ) (hdet : (W s).det ≠ 0) :\n    HasDerivAt (fun t => v ⬝ᵥ ((W t)⁻¹ *ᵥ v)) (2 * (a s ⬝ᵥ ((W s)⁻¹ *ᵥ v)) ^ 2) s",
+          "full_name": "KHS.Note.HadamardFinite.hadamard_finite",
+          "sha256": "8ccf6934a71a8035f3745c23c4d29d569b2eea3e57c3cafbaa445ac04ef44a04"
+        },
+        {
+          "name": "hadamard_K1",
+          "file": "KHS/Note/HadamardFinite.lean",
+          "lean_statement": "theorem hadamard_K1 (W : ℝ → Matrix ι ι ℝ) (a : ℝ → ι → ℝ)\n    (hsym : ∀ t, (W t)ᵀ = W t)\n    (hW : ∀ i j t, HasDerivAt (fun s => W s i j) (-2 * a t i * a t j) t)\n    (s : ℝ) (hdet : (W s).det ≠ 0) :\n    HasDerivAt (fun t => (fun _ => (1 : ℝ)) ⬝ᵥ ((W t)⁻¹ *ᵥ fun _ => 1))\n      (2 * (a s ⬝ᵥ ((W s)⁻¹ *ᵥ fun _ => 1)) ^ 2) s ∧\n      0 ≤ 2 * (a s ⬝ᵥ ((W s)⁻¹ *ᵥ fun _ => (1 : ℝ))) ^ 2",
+          "full_name": "KHS.Note.HadamardFinite.hadamard_K1",
+          "sha256": "8ccf6934a71a8035f3745c23c4d29d569b2eea3e57c3cafbaa445ac04ef44a04"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C50",
+      "article_ref": "Note 26 Dec 2026, Sec. 11 (Schur disk)",
+      "statement": "For real positive definite W, the bordered matrix [[W, b0 + x e], [(b0 + x e)^T, c]] is positive semidefinite iff the new entry x lies in the closed disk (x - x0)^2 <= rho^2, with explicit center x0 = -<e, W^{-1} b0>/<e, W^{-1} e> and radius.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "bordered_psd",
+          "file": "KHS/Note/SchurDisk.lean",
+          "lean_statement": "theorem bordered_psd (W : Matrix ι ι ℝ) (hW : W.PosDef) (b : ι → ℝ) (c : ℝ) :\n    (fromBlocks W (replicateCol Unit b) (replicateRow Unit b)\n      (of fun _ _ => c : Matrix Unit Unit ℝ)).PosSemidef ↔ 0 ≤ c - b ⬝ᵥ (W⁻¹ *ᵥ b)",
+          "full_name": "KHS.Note.SchurDisk.bordered_psd",
+          "sha256": "9f754b4ecd48216d3c2a68f91f82289254fcec381be1a99408c8b5724f7c4796"
+        },
+        {
+          "name": "schur_disk",
+          "file": "KHS/Note/SchurDisk.lean",
+          "lean_statement": "theorem schur_disk (W : Matrix ι ι ℝ) (hW : W.PosDef) (b₀ e : ι → ℝ) (he : e ≠ 0) (c x : ℝ) :\n    (fromBlocks W (replicateCol Unit (b₀ + x • e)) (replicateRow Unit (b₀ + x • e))\n      (of fun _ _ => c : Matrix Unit Unit ℝ)).PosSemidef ↔\n      (x - center W b₀ e) ^ 2 ≤ radius_sq W b₀ e c",
+          "full_name": "KHS.Note.SchurDisk.schur_disk",
+          "sha256": "9f754b4ecd48216d3c2a68f91f82289254fcec381be1a99408c8b5724f7c4796"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C51",
+      "article_ref": "Note 26 Dec 2026, Sec. 11 (Blaschke condition)",
+      "statement": "If f is analytic and bounded by M >= 1 on the open unit disk with f(0) != 0, every finite set of zeros satisfies sum (1 - |z|) <= log(M/|f(0)|); hence an injective sequence of zeros with sum (1 - |z_k|) = infinity forces f(0) = 0.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "jensen_zeros",
+          "file": "KHS/Note/BlaschkeCondition.lean",
+          "lean_statement": "theorem jensen_zeros (f : ℂ → ℂ) {R M : ℝ} (hR : 0 < R) (hM : 1 ≤ M)\n    (h₁f : AnalyticOnNhd ℂ f (closedBall 0 R)) (h₂f : f 0 ≠ 0)\n    (f_bound : ∀ z ∈ sphere (0 : ℂ) R, ‖f z‖ ≤ M)\n    (S : Finset ℂ) (hS : ∀ u ∈ S, f u = 0 ∧ ‖u‖ ≤ R) :\n    ∑ u ∈ S, Real.log (R / ‖u‖) ≤ Real.log (M / ‖f 0‖)",
+          "full_name": "KHS.Note.BlaschkeCondition.jensen_zeros",
+          "sha256": "52ea0523f63694437599ec99f42eb952185bd309c311dcffcbdab17a7d7f42a3"
+        },
+        {
+          "name": "blaschke_finite",
+          "file": "KHS/Note/BlaschkeCondition.lean",
+          "lean_statement": "theorem blaschke_finite (f : ℂ → ℂ) {M : ℝ} (hM : 1 ≤ M)\n    (h₁f : AnalyticOnNhd ℂ f (ball 0 1)) (h₂f : f 0 ≠ 0)\n    (f_bound : ∀ z ∈ ball (0 : ℂ) 1, ‖f z‖ ≤ M)\n    (S : Finset ℂ) (hS : ∀ u ∈ S, f u = 0 ∧ ‖u‖ < 1) :\n    ∑ u ∈ S, (1 - ‖u‖) ≤ Real.log (M / ‖f 0‖)",
+          "full_name": "KHS.Note.BlaschkeCondition.blaschke_finite",
+          "sha256": "52ea0523f63694437599ec99f42eb952185bd309c311dcffcbdab17a7d7f42a3"
+        },
+        {
+          "name": "blaschke_obstruction",
+          "file": "KHS/Note/BlaschkeCondition.lean",
+          "lean_statement": "theorem blaschke_obstruction (f : ℂ → ℂ) {M : ℝ} (hM : 1 ≤ M)\n    (h₁f : AnalyticOnNhd ℂ f (ball 0 1)) (f_bound : ∀ z ∈ ball (0 : ℂ) 1, ‖f z‖ ≤ M)\n    (z : ℕ → ℂ) (hinj : Function.Injective z) (hz : ∀ k, f (z k) = 0 ∧ ‖z k‖ < 1)\n    (hdiv : ¬ Summable (fun k => 1 - ‖z k‖)) : f 0 = 0",
+          "full_name": "KHS.Note.BlaschkeCondition.blaschke_obstruction",
+          "sha256": "52ea0523f63694437599ec99f42eb952185bd309c311dcffcbdab17a7d7f42a3"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C52",
+      "article_ref": "Note 26 Dec 2026, Sec. 11 (canonical system)",
+      "statement": "For the continuous reflection-coefficient system f+' = iz f+ + q f-, f-' = -iz f- + q f+ with tau' = q tau, tau > 0, the pair u = (f+ + f-)/(2 tau), v = tau (f+ - f-)/(2i) solves J(u, v)' = z diag(tau^2, tau^{-2}) (u, v): q drops out and the Hamiltonian has determinant one.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_reflection_canonical",
+          "file": "KHS/Note/CanonicalSystem.lean",
+          "lean_statement": "theorem khs_reflection_canonical {fp fm : ℝ → ℂ} {τ q : ℝ → ℝ} {z : ℂ} {t : ℝ}\n    (hτ : 0 < τ t)\n    (hfp : HasDerivAt fp (I * z * fp t + (q t : ℂ) * fm t) t)\n    (hfm : HasDerivAt fm (-(I * z) * fm t + (q t : ℂ) * fp t) t)\n    (hτd : HasDerivAt τ (q t * τ t) t) :\n    let u : ℝ → ℂ",
+          "full_name": "KHS.Note.CanonicalSystem.khs_reflection_canonical",
+          "sha256": "af12f3260981a80d077c33dfbb23d185a5391a1a313739bd6bbde5840603d979"
+        },
+        {
+          "name": "khs_det_hamiltonian",
+          "file": "KHS/Note/CanonicalSystem.lean",
+          "lean_statement": "theorem khs_det_hamiltonian {τ : ℝ} (hτ : 0 < τ) : τ ^ 2 * (τ ^ 2)⁻¹ = 1",
+          "full_name": "KHS.Note.CanonicalSystem.khs_det_hamiltonian",
+          "sha256": "af12f3260981a80d077c33dfbb23d185a5391a1a313739bd6bbde5840603d979"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C53",
+      "article_ref": "Note 26 Dec 2026, Sec. 11 (projective pole law)",
+      "statement": "With sigma = 1/(2a - 1) and s2 = 1/(1 - 2b), the law 4 sigma' s2' = (sigma + s2)^2 is equivalent to -4 a' b' = (a - b)^2, and is preserved when one Moebius map of nonzero determinant is applied to both a and b.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_pole_law_iff",
+          "file": "KHS/Note/PoleLawProjective.lean",
+          "lean_statement": "theorem khs_pole_law_iff (A B a' b' : ℝ) (h1 : 2 * A - 1 ≠ 0) (h2 : 1 - 2 * B ≠ 0) :\n    4 * (-(2 * a') / (2 * A - 1) ^ 2) * (-(-(2 * b')) / (1 - 2 * B) ^ 2)\n        = (1 / (2 * A - 1) + 1 / (1 - 2 * B)) ^ 2\n      ↔ -4 * a' * b' = (A - B) ^ 2",
+          "full_name": "KHS.Note.PoleLawProjective.khs_pole_law_iff",
+          "sha256": "ee93b1bb0ed390c8836293ac0375fafba589ff49bf332cc2210d2558c0680cb4"
+        },
+        {
+          "name": "khs_mobius_invariant",
+          "file": "KHS/Note/PoleLawProjective.lean",
+          "lean_statement": "theorem khs_mobius_invariant (A B a' b' α β γ δ : ℝ) (hA : γ * A + δ ≠ 0)\n    (hB : γ * B + δ ≠ 0) (hD : α * δ - β * γ ≠ 0) (hab : A ≠ B) :\n    (a' * (α * δ - β * γ) / (γ * A + δ) ^ 2) * (b' * (α * δ - β * γ) / (γ * B + δ) ^ 2)\n        / ((α * A + β) / (γ * A + δ) - (α * B + β) / (γ * B + δ)) ^ 2\n      = a' * b' / (A - B) ^ 2",
+          "full_name": "KHS.Note.PoleLawProjective.khs_mobius_invariant",
+          "sha256": "ee93b1bb0ed390c8836293ac0375fafba589ff49bf332cc2210d2558c0680cb4"
+        },
+        {
+          "name": "khs_pole_law_projective",
+          "file": "KHS/Note/PoleLawProjective.lean",
+          "lean_statement": "theorem khs_pole_law_projective {a b : ℝ → ℝ} {a' b' t α β γ δ : ℝ}\n    (ha : HasDerivAt a a' t) (hb : HasDerivAt b b' t)\n    (hA : γ * a t + δ ≠ 0) (hB : γ * b t + δ ≠ 0)\n    (hlaw : -4 * a' * b' = (a t - b t) ^ 2) :\n    HasDerivAt (fun x => (α * a x + β) / (γ * a x + δ))\n        (a' * (α * δ - β * γ) / (γ * a t + δ) ^ 2) t ∧\n    HasDerivAt (fun x => (α * b x + β) / (γ * b x + δ))\n        (b' * (α * δ - β * γ) / (γ * b t + δ) ^ 2) t ∧\n    -4 * (a' * (α * δ - β * γ) / (γ * a t + δ) ^ 2) * (b' * (α * δ - β * γ) / (γ * b t + δ) ^ 2)\n      = ((α * a t + β) / (γ * a t + δ) - (α * b t + β) / (γ * b t + δ)) ^ 2",
+          "full_name": "KHS.Note.PoleLawProjective.khs_pole_law_projective",
+          "sha256": "ee93b1bb0ed390c8836293ac0375fafba589ff49bf332cc2210d2558c0680cb4"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C54",
+      "article_ref": "Note 26 Dec 2026, Sec. 11 (exact formula for q)",
+      "statement": "Under named differential identities (H_B6, H_c, H_rc, H_s, H_law, explicit arguments) and positivity of sigma, s2, tau_c, tau_s, the reflection coefficient satisfies q = rho_c/2 + (log rho_c)'/2 - rho_s sigma/(sigma + s2), with rho_c = -(log sigma)' and rho_s = -(log s2)'.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_exact_q_formula",
+          "file": "KHS/Note/ExactQFormula.lean",
+          "lean_statement": "theorem khs_exact_q_formula {σ s₂ τc ρc : ℝ → ℝ} {σ' s' τc' ρc' q τs t : ℝ}\n    (hσ : HasDerivAt σ σ' t) (_hs : HasDerivAt s₂ s' t)\n    (hτc : HasDerivAt τc τc' t) (hρc : HasDerivAt ρc ρc' t)\n    (hσpos : 0 < σ t) (hspos : 0 < s₂ t) (hτcpos : 0 < τc t) (hτspos : 0 < τs)\n    (H_B6 : τc' = q * τc t + τs / 2)\n    (H_c : ∀ᶠ x in nhds t, τc x ^ 2 = ρc x / (4 * σ x))\n    (H_rc : ρc t = -σ' / σ t)\n    (H_s : τs ^ 2 = (-s' / s₂ t) / (4 * s₂ t))\n    (H_law : 4 * σ' * s' = (σ t + s₂ t) ^ 2) :\n    q = ρc t / 2 + ρc' / (2 * ρc t) - (-s' / s₂ t) * σ t / (σ t + s₂ t)",
+          "full_name": "KHS.Note.ExactQFormula.khs_exact_q_formula",
+          "sha256": "27c578b6ef7b13d4874fa248e91b2623d7f5c19f72810b924e20b02cafc50664"
+        }
+      ],
+      "hypotheses": [
+        "H_B6",
+        "H_c",
+        "H_rc",
+        "H_s",
+        "H_law"
+      ],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "note": "The named identities are explicit arguments of the theorem (one-end Hadamard formula and the pole law); they are proved on paper and not formalised in infinite dimension."
+    },
+    {
+      "id": "C55",
+      "article_ref": "Note 26 Dec 2026, Sec. 11 (Hamiltonian determinant)",
+      "statement": "Under the Wronskian identity K^e = 2 tau_e tau_o and (K^e)' = 2 tau_e^2, (K^o)' = 2 tau_o^2 (explicit arguments), the diagonal Hamiltonian alpha = pi (K^e)', beta = pi (K^o)'/(pi K^e)^2 satisfies alpha beta = 1, and (K^o)' = (K^e)^2/(2 tau_e^2).",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_hamiltonian_det_one",
+          "file": "KHS/Note/HamiltonianDeterminant.lean",
+          "lean_statement": "theorem khs_hamiltonian_det_one (Ke Ko' Ke' τe τo : ℝ) (H_wr : Ke = 2 * τe * τo)\n    (H_Had_e : Ke' = 2 * τe ^ 2) (H_Had_o : Ko' = 2 * τo ^ 2) (he : 0 < τe) (ho : 0 < τo) :\n    (Real.pi * Ke') * (Real.pi * Ko' / (Real.pi * Ke) ^ 2) = 1 ∧\n      Ko' = Ke ^ 2 / (2 * τe ^ 2) ∧ 0 < Ko'",
+          "full_name": "KHS.Note.HamiltonianDeterminant.khs_hamiltonian_det_one",
+          "sha256": "46246f1dab92988831f7b988311113f47f73ae7048c72e2ca390754f53a88722"
+        },
+        {
+          "name": "khs_Ko_C1",
+          "file": "KHS/Note/HamiltonianDeterminant.lean",
+          "lean_statement": "theorem khs_Ko_C1 {Ke Ko τe τo : ℝ → ℝ} (hKe : Continuous Ke) (hτe : Continuous τe)\n    (hpos : ∀ t, 0 < τe t) (H_wr : ∀ t, Ke t = 2 * τe t * τo t)\n    (H_Had_o : ∀ t, HasDerivAt Ko (2 * τo t ^ 2) t) :\n    deriv Ko = (fun t => Ke t ^ 2 / (2 * τe t ^ 2)) ∧ Continuous (deriv Ko)",
+          "full_name": "KHS.Note.HamiltonianDeterminant.khs_Ko_C1",
+          "sha256": "46246f1dab92988831f7b988311113f47f73ae7048c72e2ca390754f53a88722"
+        }
+      ],
+      "hypotheses": [
+        "H_wr",
+        "H_Had_e",
+        "H_Had_o"
+      ],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "note": "The named identities are explicit arguments (proved on paper)."
+    },
+    {
+      "id": "C56",
+      "article_ref": "Note 26 Dec 2026, Sec. 11 (division axiom)",
+      "statement": "For non-real w and G(z) = F(z)(z - conj w)/(z - w): G G^# = F F^# off {w, conj w}, and |G| = |F| on the real line.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_division_axiom",
+          "file": "KHS/Note/DivisionAxiom.lean",
+          "lean_statement": "theorem khs_division_axiom (F : ℂ → ℂ) (w z : ℂ) (hzw : z ≠ w) (hzw' : z ≠ starRingEnd ℂ w) :\n    let G : ℂ → ℂ",
+          "full_name": "KHS.Note.DivisionAxiom.khs_division_axiom",
+          "sha256": "836ac583df639db4e35ca66889536e3d8bd2374d5b44ee3aa129cf135442ae44"
+        },
+        {
+          "name": "khs_division_real_line",
+          "file": "KHS/Note/DivisionAxiom.lean",
+          "lean_statement": "theorem khs_division_real_line (F : ℂ → ℂ) (w : ℂ) (hw : w.im ≠ 0) (x : ℝ) :\n    ‖F x * ((x : ℂ) - starRingEnd ℂ w) / ((x : ℂ) - w)‖ = ‖F x‖",
+          "full_name": "KHS.Note.DivisionAxiom.khs_division_real_line",
+          "sha256": "836ac583df639db4e35ca66889536e3d8bd2374d5b44ee3aa129cf135442ae44"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C57",
+      "article_ref": "Note 26 Dec 2026, Sec. 11 (weight of an atom)",
+      "statement": "For every n, Lambda(n) <= (2/e) sqrt(n): the weight Lambda(n) n^{-1/2} of each prime power is at most 2/e.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_atom_weight_bound",
+          "file": "KHS/Note/AtomWeight.lean",
+          "lean_statement": "theorem khs_atom_weight_bound (n : ℕ) :\n    ArithmeticFunction.vonMangoldt n ≤ 2 / Real.exp 1 * Real.sqrt n",
+          "full_name": "KHS.Note.AtomWeight.khs_atom_weight_bound",
+          "sha256": "99da64b783d232e241e6d5525335dedfefdf067e9fc5297ef47ee2ece4528a2a"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C58",
+      "article_ref": "Note 26 Dec 2026, Sec. 11 (Gronwall bound)",
+      "statement": "If ||Y'|| <= k ||Y|| and the integral of k stays bounded, Y stays bounded; for the canonical system with Hamiltonian diag(alpha, alpha^{-1}) one may take k = |z| tr H.",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "khs_gronwall",
+          "file": "KHS/Note/GronwallBound.lean",
+          "lean_statement": "theorem khs_gronwall {E E' K k : ℝ → ℝ} {a b : ℝ}\n    (hE : ∀ t ∈ Icc a b, HasDerivAt E (E' t) t)\n    (hK : ∀ t ∈ Icc a b, HasDerivAt K (k t) t)\n    (hle : ∀ t ∈ Icc a b, E' t ≤ k t * E t) :\n    ∀ t ∈ Icc a b, E t ≤ E a * Real.exp (K t - K a)",
+          "full_name": "KHS.Note.GronwallBound.khs_gronwall",
+          "sha256": "137c1689e4f5d5de8665f59faffc2a1edbf40b15cfe89386f32d0b1c42c3e37c"
+        },
+        {
+          "name": "khs_bounded",
+          "file": "KHS/Note/GronwallBound.lean",
+          "lean_statement": "theorem khs_bounded {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]\n    {Y Y' : ℝ → F} {K k : ℝ → ℝ} {a b M : ℝ}\n    (hY : ∀ t ∈ Icc a b, HasDerivAt Y (Y' t) t)\n    (hK : ∀ t ∈ Icc a b, HasDerivAt K (k t) t)\n    (hk : ∀ t ∈ Icc a b, ‖Y' t‖ ≤ k t * ‖Y t‖)\n    (hM : ∀ t ∈ Icc a b, K t - K a ≤ M) :\n    ∀ t ∈ Icc a b, ‖Y t‖ ^ 2 ≤ ‖Y a‖ ^ 2 * Real.exp (2 * M)",
+          "full_name": "KHS.Note.GronwallBound.khs_bounded",
+          "sha256": "137c1689e4f5d5de8665f59faffc2a1edbf40b15cfe89386f32d0b1c42c3e37c"
+        },
+        {
+          "name": "khs_trace_bound",
+          "file": "KHS/Note/GronwallBound.lean",
+          "lean_statement": "theorem khs_trace_bound (α a b : ℝ) (hα : 0 < α) (ha : 0 ≤ a) (hb : 0 ≤ b) :\n    α ^ 2 * a + (α⁻¹) ^ 2 * b ≤ (α + α⁻¹) ^ 2 * (a + b)",
+          "full_name": "KHS.Note.GronwallBound.khs_trace_bound",
+          "sha256": "137c1689e4f5d5de8665f59faffc2a1edbf40b15cfe89386f32d0b1c42c3e37c"
+        }
+      ],
+      "hypotheses": [],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "id": "C59",
+      "article_ref": "theorem/ANULIOS_EN.pdf, Part I (Cor. I.4.1 and Thm A': final deduction of Theorem A)",
+      "statement": "Under hPRpos and hWitness: mu{Xi != 0} = 0, so every xi with Xi(xi) != 0 lies outside the support of mu (final deduction of Theorem A). Under hWitness, hTemp and hMajSum: for every measurable set E on which Xi^2 >= m, m mu(E) <= sum_{n>=2} (4 log n + 2C) |phi_nu(n)| (Theorem A'). Also P_nu >= 1 (cosh >= 1) and the folding of an even integrand onto [0, r].",
+      "status": "LEAN-CERTIFIED",
+      "lean": [
+        {
+          "name": "theoremA_ae",
+          "file": "KHS/Note/TheoremA.lean",
+          "lean_statement": "theorem theoremA_ae (μ : Measure ℝ) (Ξ : ℝ → ℝ) (R : ℂ → ℂ) (ν : Measure ℝ) (r : ℝ)\n    (c : ℕ → ℝ) (hPR : HypPRpos R ν r) (hW : HypWitness μ Ξ (Pnu ν) c (phi R ν)) :\n    μ {ξ | Ξ ξ ≠ 0} = 0",
+          "full_name": "KHS.Note.TheoremA.theoremA_ae",
+          "sha256": "12a0f9ecc52ba5958f44292e85e7117944a719aaf5fc6f8ccd28dd4756e3c1c7"
+        },
+        {
+          "name": "theoremA_support",
+          "file": "KHS/Note/TheoremA.lean",
+          "lean_statement": "theorem theoremA_support (μ : Measure ℝ) (Ξ : ℝ → ℝ) (hΞc : Continuous Ξ) (R : ℂ → ℂ)\n    (ν : Measure ℝ) (r : ℝ) (c : ℕ → ℝ) (hPR : HypPRpos R ν r)\n    (hW : HypWitness μ Ξ (Pnu ν) c (phi R ν)) :\n    ∀ ξ, Ξ ξ ≠ 0 → ∃ U : Set ℝ, IsOpen U ∧ ξ ∈ U ∧ μ U = 0",
+          "full_name": "KHS.Note.TheoremA.theoremA_support",
+          "sha256": "12a0f9ecc52ba5958f44292e85e7117944a719aaf5fc6f8ccd28dd4756e3c1c7"
+        },
+        {
+          "name": "theoremA_quantitative",
+          "file": "KHS/Note/TheoremA.lean",
+          "lean_statement": "theorem theoremA_quantitative (μ : Measure ℝ) (Ξ : ℝ → ℝ) (ν : Measure ℝ)\n    [IsProbabilityMeasure ν] (r : ℝ) (hsupp : ν (Set.Icc 0 r)ᶜ = 0) (R : ℂ → ℂ)\n    (c : ℕ → ℝ) (C : ℝ) (hW : HypWitness μ Ξ (Pnu ν) c (phi R ν)) (hT : HypTemp c C)\n    (hM : HypMajorantSummable (2 * C) (phi R ν)) {E : Set ℝ} (hE : MeasurableSet E) {m : ℝ}\n    (hm : ∀ ξ ∈ E, m ≤ Ξ ξ ^ 2) :\n    ENNReal.ofReal m * μ E ≤ ENNReal.ofReal (∑' n, majorant (2 * C) (phi R ν) n)",
+          "full_name": "KHS.Note.TheoremA.theoremA_quantitative",
+          "sha256": "12a0f9ecc52ba5958f44292e85e7117944a719aaf5fc6f8ccd28dd4756e3c1c7"
+        },
+        {
+          "name": "one_le_Pnu",
+          "file": "KHS/Note/TheoremA.lean",
+          "lean_statement": "theorem one_le_Pnu (ν : Measure ℝ) [IsProbabilityMeasure ν] (r : ℝ)\n    (hsupp : ν (Set.Icc 0 r)ᶜ = 0) (ξ : ℝ) :\n    Integrable (fun θ => Real.cosh (θ * ξ)) ν ∧ 1 ≤ Pnu ν ξ",
+          "full_name": "KHS.Note.TheoremA.one_le_Pnu",
+          "sha256": "12a0f9ecc52ba5958f44292e85e7117944a719aaf5fc6f8ccd28dd4756e3c1c7"
+        },
+        {
+          "name": "folding",
+          "file": "KHS/Note/TheoremA.lean",
+          "lean_statement": "theorem folding {g : ℝ → ℝ} (hg : ∀ x, g (-x) = g x) {r : ℝ} (hr : 0 ≤ r)\n    (hint : IntervalIntegrable g MeasureTheory.volume (-r) r) :\n    ∫ x in (-r)..r, g x = 2 * ∫ x in (0 : ℝ)..r, g x",
+          "full_name": "KHS.Note.TheoremA.folding",
+          "sha256": "12a0f9ecc52ba5958f44292e85e7117944a719aaf5fc6f8ccd28dd4756e3c1c7"
+        }
+      ],
+      "hypotheses": [
+        "hPRpos",
+        "hWitness",
+        "hTemp",
+        "hMajSum"
+      ],
+      "expected_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "note": "No hypothesis uses RH. theoremA_ae and theoremA_support use hPRpos and hWitness; theoremA_quantitative uses hWitness, hTemp and hMajSum. The witness identity and the existence of nu are proved on paper and by the certificate (C60, C61), not in Lean."
+    },
+    {
+      "id": "C60",
+      "article_ref": "theorem/ANULIOS_EN.pdf, Part I (Theorem A)",
+      "statement": "For every admissible weight c (Weil's quadratic form with c in place of Lambda is nonnegative), the measure mu_c lives on the real zeros of Xi: supp mu_c is contained in {Xi = 0}. Without RH.",
+      "status": "PROVEN-COMPUTER-ASSISTED",
+      "lean": [],
+      "hypotheses": [],
+      "note": "Proof on paper (Part I); its one numerical input is the positivity of p_R (C61). The final deduction is LEAN-CERTIFIED (C59).",
+      "proof": [
+        "theorem/ANULIOS_EN.pdf",
+        "theorem/ANULIOS_FR.pdf"
+      ]
+    },
+    {
+      "id": "C61",
+      "article_ref": "theorem/ANULIOS_EN.pdf, Part I, Sec. I.6 (positivity of the blind density p_R)",
+      "statement": "The blind density p_R on the arc [-pi/6, pi/6], the Fredholm deformation of the modular density p_mod = 2 pi sqrt(j)/|eta|^12, is positive. Certified condition: inf p~/p_mod >= 0.946043 > E = ||s||_inf + A M ||s||_2, with ||s||_inf <= C_S ||psi_res||_Y, ||s||_2 <= C_S2 ||psi_res||_Y, ||psi_res||_Y <= 5.29e-7, C_S <= 171.95, C_S2 <= 175.96; on 32 even Legendre modes, m_n <= 1.901237, ||Q K Pi|| <= 0.031129, ||K Q|| <= 0.382358, tau = ||Q K Pi|| + ||K Q|| <= 0.413487, M = m_n/(1 - m_n tau) <= 8.88994, A <= 750; hence A M <= 6667.5 and E <= 0.620703 (margin 0.325).",
+      "status": "PROVEN-COMPUTER-ASSISTED",
+      "lean": [],
+      "hypotheses": [],
+      "note": "Interval (ball) arithmetic with Arb. Core of the density: theorem/certificates/core/; tail of the operator: theorem/certificates/operator_tail/. Each folder reruns on its own (see its README).",
+      "proof": [
+        "theorem/certificates/core/README.md",
+        "theorem/certificates/operator_tail/README.md"
+      ]
+    },
+    {
+      "id": "C62",
+      "article_ref": "theorem/ANULIOS_EN.pdf, Part I (Corollary)",
+      "statement": "C_inf is contained in {Lambda}: Lambda is the only possible admissible weight, with no growth hypothesis on c. Hence RH <=> Lambda in C_inf <=> C_inf nonempty <=> C_t nonempty for every window t > 0; the first and the last equivalence are unconditional, the middle one rests on Theorem A. With RH, a known result [Alp], C_inf = {Lambda}: the Anulios conjecture of the December paper (C25).",
+      "status": "PROVEN-COMPUTER-ASSISTED",
+      "lean": [],
+      "hypotheses": [],
+      "note": "Without RH; same dependence as Theorem A (C60). Theta identity at defect and Hecke's level-one argument, where the completion Lambda_zeta(s) xi'/xi(s) = 2 xi'(s)/(s(s - 1)) sees no zero.",
+      "proof": [
+        "theorem/ANULIOS_EN.pdf",
+        "theorem/ANULIOS_FR.pdf"
+      ]
     }
   ],
   "files_sha256": {
+    "KHS/Note/AtomWeight.lean": "99da64b783d232e241e6d5525335dedfefdf067e9fc5297ef47ee2ece4528a2a",
+    "KHS/Note/BiquadraticUnit.lean": "9cba47c7fe0a075e60b5b2a7d4fcffed473cd9ac1c8758a09483ddaae69a6b68",
+    "KHS/Note/BlaschkeCondition.lean": "52ea0523f63694437599ec99f42eb952185bd309c311dcffcbdab17a7d7f42a3",
+    "KHS/Note/BlindStateBound.lean": "840d09f6405f7cb3d0512da070a06041737a1db1d30d5c8faa830a59ba573b66",
+    "KHS/Note/CanonicalSystem.lean": "af12f3260981a80d077c33dfbb23d185a5391a1a313739bd6bbde5840603d979",
+    "KHS/Note/DivisionAxiom.lean": "836ac583df639db4e35ca66889536e3d8bd2374d5b44ee3aa129cf135442ae44",
+    "KHS/Note/DualBound.lean": "75affbc1596a1ba45f60a7190c76560bf9a4f295420fed60248a92df8b69674a",
+    "KHS/Note/ExactQFormula.lean": "27c578b6ef7b13d4874fa248e91b2623d7f5c19f72810b924e20b02cafc50664",
+    "KHS/Note/GronwallBound.lean": "137c1689e4f5d5de8665f59faffc2a1edbf40b15cfe89386f32d0b1c42c3e37c",
+    "KHS/Note/HadamardFinite.lean": "8ccf6934a71a8035f3745c23c4d29d569b2eea3e57c3cafbaa445ac04ef44a04",
+    "KHS/Note/HamiltonianDeterminant.lean": "46246f1dab92988831f7b988311113f47f73ae7048c72e2ca390754f53a88722",
+    "KHS/Note/LocalFactorZeta.lean": "19d59820d8cad835d7a81f3a379b66ec23c38ace2dca5eb5210bf03fa18eaca1",
+    "KHS/Note/PoleLawProjective.lean": "ee93b1bb0ed390c8836293ac0375fafba589ff49bf332cc2210d2558c0680cb4",
+    "KHS/Note/PrecisionFloor.lean": "64ccbf611ed24c20015e4e1ab5d89ea820d50411d22f170143f5a41dfb4fefe9",
+    "KHS/Note/RankOneBreak.lean": "d6ef2c26b9fcaa7bd77714c24f3c799a2ab2aec7a4afd0fcfc8fed71ff075ebd",
+    "KHS/Note/RankOneBreaking.lean": "620dacaf41ae093edff79e922712390a11c17252c9fc7e9ceedfff7e0e568819",
+    "KHS/Note/SchurDisk.lean": "9f754b4ecd48216d3c2a68f91f82289254fcec381be1a99408c8b5724f7c4796",
+    "KHS/Note/SignedRigidity.lean": "536abf87f5293810de37c7660080720e35b039a7ab800c16df5cf43c927724ce",
+    "KHS/Note/SignedRigidityWithoutRH.lean": "12476778957ed6abc558800a0b3fe021a60b5b86f23b1fa14762191c8fb395c3",
+    "KHS/Note/StoneLemmas.lean": "497a87bba7e6e39e8174ca5d444a1083bffd70a2a99c43df9f0e0359071c1502",
+    "KHS/Note/SzegoParity.lean": "d86d119bfd944c64f5365967b6c5c48e8102a405c45e612d7393d72a21c16dce",
+    "KHS/Note/TheoremA.lean": "12a0f9ecc52ba5958f44292e85e7117944a719aaf5fc6f8ccd28dd4756e3c1c7",
+    "KHS/Note/ThresholdIrreversibility.lean": "be7896688725489f25db74693b89570a3abf64f7727dc8d97171529b1eff1150",
+    "KHS/Note/ToeplitzEntryBound.lean": "0d989d99361e389dffa3b640e318b436443504b2c5eaa2d2dfb92f58bf386d6b",
+    "KHS/Note/WheelIdentity.lean": "d30d02b0ae6191eabc68613cdaec2f9b03d0ec7bc4b28d3759882e981f2cd802",
+    "KHS/Note/ZeroEnclosures.lean": "1b434a5370c1c13a04a56b848fd6153aa0af19c413bc1613c240c7b9ae5c664e",
     "KHS/Reel/HSchurLarge.lean": "1eadbe1af84631dfcda4a2d246b7cacd80ac10a04ec22aa710dde5850708892c",
     "KHS/Reel/PinceauP0DensiteNoeuds.lean": "dc3acea89c4e23ebe23adeb9274b48c028a2d382d5b5162f85f23801eff35740",
     "KHS/Reel/PinceauP1CourantFischer.lean": "8197197106d46a78c8b3b92242f31d542d73de808bd3c50fe7b9e1b3d7927fab",
@@ -582,7 +1719,7 @@
     "KHS/Reel/PinceauQ1Positivite.lean": "8875c799f0822c13c227f3b9f5a96010b8a38ce6bf4c67bb14bfd6f335421696",
     "KHS/Reel/PinceauQ2SousEspace.lean": "2190ec1828ded621ba4249d7df7f8b7882cbedf86fa8f5c33549d0d4d7d7dcff",
     "KHS/Reel/PinceauStricteRH.lean": "d1db59c6022b4a437e5a45eef40d122573fb08f9e63fae437f2766600eca5b13",
-    "KHS/Reel/Spectral.lean": "c0d10462c134c8aad0c36e3c687795f02511d21a4a8c8bf4d885c4d471d8ba7b",
-    "KHS/Weil/BriquePdcPierreRH.lean": "cf489be7deb4fa4a9fbe558b79dcb572a18a1abd36dfcdc082ce982cbf73b690"
+    "KHS/Reel/Spectral.lean": "4386ef191d487ae9c8a31a207136c21ee85873861777fce7a88be977e7a9a1c4",
+    "KHS/Weil/BriquePdcPierreRH.lean": "d38159eba656511c2768992fcbde2ecdccbb44b681839c9d1d7e9a6fc31089aa"
   }
 }

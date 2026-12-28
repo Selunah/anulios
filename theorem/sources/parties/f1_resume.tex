@@ -1,0 +1,34 @@
+% ============================================================== RÉSUMÉ ET STATUTS
+\section*{Résumé}
+\addcontentsline{toc}{section}{Résumé}
+
+L'hypothèse de Riemann (RH) est désormais un théorème [Alp]. Cet article porte sur un opérateur, et sur la manière dont les seuls nombres premiers permettent de l'atteindre. Nous l'appelons \textbf{Anulios}. Les premiers seuls suffisent à le faire sonner.
+
+À partir des nombres premiers, sans qu'aucun zéro de $\zeta$ n'entre dans la construction, nous bâtissons une famille de problèmes de valeurs propres généralisés finis $A\,v=\omega^2 M\,v$. Les matrices $M$ et $A$ sont des matrices de Gram de Toeplitz explicites de la forme explicite de Weil, évaluées sur des fonctions « chapeaux » linéaires par morceaux et sur leurs dérivées.
+
+Cette version enrichie de l'article de décembre y ajoute un théorème. Pour tout poids admissible $c$, c'est-à-dire tout poids qui, mis à la place de $\Lambda$, laisse positive la forme de la formule explicite, la mesure $\mu_c$ est portée par les zéros réels de $\Xi$, et cela sans \RH{} (Théorème~A). Il en découle que seuls les poids premiers peuvent porter l'opérateur : la Conjecture d'Anulios de l'article de décembre devient le Corollaire.
+
+Nous annonçons les résultats suivants, chacun avec son statut :
+
+\begin{itemize}
+\item \textbf{CERTIFIÉ FORMELLEMENT EN LEAN 4 :} le pinceau, la caractérisation de Courant–Fischer, la monotonie des fréquences, la densité des interpolées nodales, l'équivalence de plusieurs critères de positivité avec RH, la minoration $\omega_{2k-1}\ge\gamma_k$ (sous RH), et la convergence des fréquences vers les ordonnées $\gamma_k$ le long de suites emboîtées, le Théorème d'Anulios (sous RH, le reste de Littlewood et notre lemme 3.3). De plus : la déduction du Théorème~B (rigidité signée, sans \RH) ; et la déduction finale du Théorème~A, sous hypothèses nommées (l'identité du témoin et l'existence de la densité aveugle, qui ne sont pas formalisées ; \texttt{KHS.Note.TheoremA}).
+\item \textbf{DÉMONTRÉ (sur papier) :} l'obstruction à fenêtre fixe ; la convergence à pas fixé, par la seule croissance de la fenêtre, hors d'un ensemble dénombrable de pas ; la minoration pour les B-splines de tout ordre ; le critère du flot de chaleur à une seule température ; et l'unicité de l'opérateur spectral à équivalence unitaire près. De plus, sans \RH : le Théorème~B (un poids admissible qui domine $\Lambda$, ou qui est dominé par $\Lambda$, est $\Lambda$) ; le Théorème~A (la mesure de tout poids admissible est portée par les zéros réels de $\Xi$), à un point près : la positivité d'une densité aveugle $p_R$, qui est \statutPR ; et son Corollaire : $\Lambda$ est le seul poids admissible possible, $\Cinf\subset\{\Lambda\}$. Avec \RH, résultat connu [Alp], $\Cinf=\{\Lambda\}$ : c'est la Conjecture d'Anulios de l'article de décembre, démontrée sans hypothèse de croissance, avec la même dépendance que le Théorème~A.
+\item \textbf{DÉMONTRÉ (assisté par ordinateur, arithmétique d'intervalles) :} plusieurs régions de positivité qui valent sans utiliser RH ; le sens « dominé » du Théorème~B, dont la seule entrée numérique est un encadrement, $R(\log2)<\frac12R(0)$ ; la log-concavité de thêta qu'il utilise est démontrée sur papier, sur toute la droite\ifcertifPR ; et la positivité de la densité aveugle $p_R$ (§\,\ref{sec:verrou}), dernière étape du Théorème~A\fi.
+\item \textbf{MESURÉ :} sur des B-splines cubiques, avec les nombres premiers jusqu'à $53$, la première fréquence du pinceau est à $1{,}7\cdot10^{-6}$ au-dessus de $\gamma_1$ (Table 2).
+\item \textbf{CONJECTURE :} la vraie densité aveugle $p_R$ est la restriction à l'arc d'un objet modulaire mixte (§ \ref{sec:ouvert}). L'énoncé de rigidité de décembre, la Conjecture d'Anulios, n'est plus une conjecture : c'est le Corollaire ; le cas sommable, démontré en décembre, en reste la première étape (§ 5.4).
+\end{itemize}
+
+\section*{Statuts}
+\addcontentsline{toc}{section}{Statuts}
+
+\begin{itemize}
+\item \textbf{CERTIFIÉ FORMELLEMENT EN LEAN 4} (écrit « certifié Lean » plus bas) : vérifié par une preuve formelle Lean 4, dont la déclaration Lean est nommée.
+\item \textbf{DÉMONTRÉ (sur papier)} : une preuve mathématique complète, pas encore formalisée.
+\item \textbf{DÉMONTRÉ (assisté par ordinateur)} : une preuve dont la partie numérique est faite par arithmétique d'intervalles, avec le certificat disponible.
+\item \textbf{MESURÉ} : une valeur numérique. Ce n'est pas une preuve.
+\item \textbf{CONJECTURE} : un énoncé ouvert, formulé avec ses hypothèses précises.
+\item \textbf{en cours} : travail engagé, pas encore achevé.
+\item \textbf{résultat connu} : un théorème externe cité. Nous l'utilisons comme un fait.
+\end{itemize}
+
+\medskip\noindent\rule{\linewidth}{0.4pt}\medskip

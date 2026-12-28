@@ -1,0 +1,3 @@
+  raffinement : 59424 cellules {'S': 4639, 'D': 42359, 'I': 16426} (non finies : 0) ; J^2 <= 1973.56 (Re 864.35, Im 1109.21) ; estimation 9.75867 ; J_Re <= 29.39983 ; J_Im <= 33.30485 ; 209 s
+FINAL : 60000 cellules {'S': 4758, 'D': 42984, 'I': 16450} (non finies : 0) ; J^2 <= 1893.4 (Re 827.259, Im 1066.14) ; estimation 9.76201 ; J_Re <= 28.76211 ; J_Im <= 32.65176 ; 211 s
+cellules non finies restantes : []

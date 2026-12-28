@@ -1,0 +1,52 @@
+% ============================================================== PART III: § 6 of the paper, updated
+\section*{6. The road to Anulios: where we stand}
+\addcontentsline{toc}{section}{6. The road to Anulios: where we stand}
+
+The programme is alive, and some of its numbers are still moving. RH is a known result [Alp]. The Anulios operator has been the road from the start: the pencils are its finite compressions (§ 5.2). The two fronts below are the \textbf{routes towards it that use only the primes}: the rigidity of the weights (Front 1) and positivity by the heat flow (Front 2).
+
+\subsection*{Front 1: rigidity (the Anulios Conjecture), settled by the Corollary}
+
+\begin{itemize}
+\item \textbf{What is acquired.} The strong form is Corollary~\ref{cor:anulios} (proof in § \ref{sec:soudure}): without any growth assumption; without \RH{} for the inclusion $\Cinf\subset\{\Lambda\}$; with \RH{} [Alp] for $\Cinf=\{\Lambda\}$. Same dependence as Theorem~A: the positivity of $p_R$, which is \statutPR.
+\item \textbf{The first step.} The proposition of § 5.5: the conclusion holds as soon as $\sum_n|c_n-\Lambda(n)/\sqrt n|<\infty$. There is no numerical value here: it is a proof.
+\item \textbf{Why the December method was not enough.} Without summability, the difference $g=2\sum d_n\cos(\gamma\ln n)$ is no longer a continuous almost periodic function, but a distribution. The positivity of $\nu+\frac{g}{2\pi}$ no longer forces $g\ge0$, since $g$ can carry masses on the set $Z$ of ordinates, which the atoms of $\nu$ compensate. The averaging argument of Step 4 no longer controls this part, carried by $Z$.
+\item \textbf{How the Corollary gets around it.} It does not go through the almost periodicity of $g$. Theorem~A first localizes the measure: $\mu_c$ is carried by the real zeros of $\Xi$, that is, exactly by this part carried by $Z$. Then the level-1 Hecke argument, applied to the theta series of the defect, forces $c=\Lambda$ (§ \ref{sec:soudure}).
+\item \textbf{The method that was in progress in December.} A version of Step 4 for almost periodic distributions of Schwartz type with $g/2\pi\ge-\nu$ (that is, $g\ge-2\pi\nu$). It is no longer needed.
+\end{itemize}
+
+
+\subsection*{Front 2: positivity from the primes alone, by the heat flow (still open)}
+
+\begin{itemize}
+\item \textbf{The statement.} RH holds if and only if $U_S\ge0$ on $(0,\infty)\times\mathbb R$ (Theorem 4.4, proved). A band as thin as one wishes suffices: for every $\beta_1>0$, RH is equivalent to $U_S\ge0$ on $(0,\beta_1]\times\mathbb R$ (\url{proofs/heat_criterion_both_directions.md}). A proved lower bound of $U_S$ on a half-plane $\beta\ge\beta_0$ extends to every $\beta\ge\beta_0$ by the heat semigroup.
+\item \textbf{What is established without RH, for $S=\{2,3\}$.} The values below are computer-assisted (proved by interval arithmetic):
+\begin{itemize}
+\item for $\beta\ge16.92$: $\sqrt\pi\,U\ge0.2604$ for every $\Omega$ (Theorem 4.5; cross-checked by a second independent certificate, which keeps the phases: $\ge0.2968$);
+\item for $\beta\ge8$: $\sqrt\pi\,U_{\{2,3\}}(8,\Omega)\ge0.01685$ for every $\Omega$ (interval arithmetic with exact phases; \emph{proved, computer-assisted});
+\item for $\beta\ge4$: $\sqrt\pi\,U_{\{2,3\}}(4,\Omega)\ge2.51\cdot10^{-5}$ for every $\Omega$ (interval arithmetic, exact phases; the tail $\Omega\ge26$ goes through the phases, on the torus of the $(\Omega\ln2,\Omega\ln3)$, with a margin of 0.2898, where the bound $|\cos|\le1$ fails ).
+\item for $\beta\ge2$: $\sqrt\pi\,U_{\{2,3\}}(2,\Omega)\ge2.4805\cdot10^{-10}$ for every $\Omega$ (interval arithmetic; the tail $|\Omega|\ge37$ through the phases, margin $0.0126$).
+\end{itemize}
+\item \textbf{What remains.} The band $0<\beta<2$.
+\item \textbf{Method}: the bound that \textbf{keeps the phases} of the sum over the prime powers $n$ coprime to $Q_S=\prod_{p\in S}p$, on the torus of the $(\Omega\ln2,\Omega\ln3)$; it has been \textbf{in use} from $\beta=4$. The stage $\beta=2$ is done; \textbf{in progress}: below $\beta\approx1.5$, with finer boxes.
+\item \textbf{The difficulty.} The minimum, attained at $\Omega=0$, collapses as $\beta$ decreases. The following values are \textbf{measured} (numerically, not proved). The prime side and the zero side agree.
+\end{itemize}
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+$\beta$ & 16.92 & 8 & 4 & 2 & 1 \\
+\midrule
+$\sqrt\pi\,U$ (measured) & 0.3183 & 0.01695 & $4.66\cdot10^{-5}$ & $2.49\cdot10^{-10}$ & $5.0\cdot10^{-21}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+A certificate requires that the \textbf{absolute width} of the enclosures stay below this minimum. This is feasible with high-precision interval arithmetic, but the cost grows as $\beta\downarrow0$.
+
+This minimum follows $\beta^{-1/2}e^{-\gamma_1^2/(4\beta)}$: the slope of $\ln(\sqrt\beta\,\sqrt\pi\,U)$ as a function of $1/\beta$ is $-49.9476$ on $1\le\beta\le4$, that is, $-\gamma_1^2/4=-49.9476$ to within $10^{-4}$ (MEASURED). Reaching $\beta\to0$ therefore requires an analytic argument, in addition to the intervals.
+
+\subsection*{The open question without RH: $\Lambda\in\Cinf$ from the primes alone}
+
+Without \RH, the Corollary gives $\Cinf\subset\{\Lambda\}$. By the positivity criterion, \RH{} is then equivalent to $\Lambda\in\Cinf$, that is, to the positivity of Weil's form for the prime weights alone, and even, by compactness, to this positivity at each finite window (§ \ref{sec:soudure}; same dependence as Theorem~A). A proof of this positivity that uses only the primes would be a proof of \RH{} independent of [Alp]. Front 2 is one route to it, through the heat flow; Theorem 4.1 and Anulios Positivity (§ 5.1) are discrete forms of it.
+

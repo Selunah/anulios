@@ -1,0 +1,35 @@
+% ============================================================== § 5.4 rewritten
+\subsection*{5.4 The Anulios Conjecture is now the Corollary}
+
+\textbf{Convention.} In this section, we write $\hat\varphi(\gamma)=\int\varphi(u)e^{i\gamma u}\,du$ and $\tilde\varphi(u)=\overline{\varphi(-u)}$, so that $\widehat{\varphi*\tilde\varphi}=|\hat\varphi|^2$. This sign is the opposite of that of D2. The set of ordinates is symmetric under $\gamma\mapsto-\gamma$, so the choice does not change the statements below.
+
+\textbf{Positive type.} A distribution $T\in\mathcal D'(\mathbb R)$ is of \textbf{positive type} if $\langle T,\varphi*\tilde\varphi\rangle\ge0$ for every complex-valued $\varphi\in C_c^\infty(\mathbb R)$. This is the positivity condition of Weil's criterion.
+
+\textbf{The distributions $D_c$.} Let $P$ and $A$ be those of D1, so that $c_0=\psi(\tfrac14)-\ln\pi$. For a family of real weights $c=(c_n)_{n\ge2}$, put
+
+$$D_c:=P+A-\sum_{n\ge2}c_n\big(\delta_{\ln n}+\delta_{-\ln n}\big),\qquad c^\ast_n:=\frac{\Lambda(n)}{\sqrt n}.$$
+
+Then $D_{c^\ast}=D_\zeta$.
+
+\textbf{Facts used.} All of them are classical or known.
+
+\begin{itemize}
+\item \textbf{(F1)} RH, a known result [Alp].
+\item \textbf{(F2)} Weil's explicit formula. For $\varphi\in C_c^\infty$, $\langle D_\zeta,\varphi\rangle=\sum_\gamma m_\gamma\,\hat\varphi(\gamma)$, the sum running over all real ordinates $\gamma$ (of both signs), with multiplicities, and converging absolutely.
+\item \textbf{(F3)} Counting. $N(T)=O(T\log T)$ (Riemann–von Mangoldt [Tit]). Hence the set $Z$ of ordinates is locally finite, and $\nu:=\sum_\gamma m_\gamma\,\delta_\gamma$ is a positive \textbf{tempered} measure.
+\item \textbf{(F4)} The Riesz representation theorem for positive linear functionals on $C_c(\mathbb R)$.
+\end{itemize}
+
+\textbf{Anulios Conjecture (strong form), December statement.} Suppose $|c_n|\le C\,n^A$ for some constants $C,A$, and suppose $D_c$ is of positive type. Then $c=c^\ast$, that is, $c_n=\Lambda(n)/\sqrt n$ for every $n$.
+
+\emph{Status: now PROVED, and without the growth assumption. It is Corollary~\ref{cor:anulios} (proof in § \ref{sec:soudure}), with (F1), \RH{} a known result [Alp], and under the same dependence as Theorem~A (positivity of $p_R$: \statutPR).}
+
+\textbf{From one statement to the other.} With $c(n):=\sqrt n\,c_n$, we have $D_c=T_c$ (§ \ref{sec:cadre}). Testing positive type on a complex $\varphi=u+iv$ amounts to testing the real $u$ and $v$, since $D_c$ is real and even: ``$D_c$ of positive type'' is exactly $c\in\Cinf$. The Corollary gives $\Cinf\subset\{\Lambda\}$ without \RH, and (F1) gives $\Lambda\in\Cinf$; hence $c=c^\ast$. The assumption $|c_n|\le Cn^A$ is superfluous: temperance (Proposition~\ref{prop:temperance}) gives by itself $|c_n|\le\log n+C$ for every admissible weight.
+
+\textbf{Reading (interpretation, not a claim).} Only the primes can carry the operator.
+
+\textbf{Proposition (summable case).} Put $d_n:=c^\ast_n-c_n$. If $\sum_{n\ge2}|d_n|<\infty$ and if $D_c$ is of positive type, then $d_n=0$ for every $n$, that is, $c=c^\ast$.
+
+\emph{Status: PROVED (on paper). The proof uses RH, a known result.}
+
+\emph{This proposition stays here as the first step of the road. Its proof (§ 5.5) goes through Bohr's analysis and does not extend to the strong form (§ 6, Front 1); the Corollary takes another route, the localization of the measure (Theorem~A), then the level-1 Hecke argument (§ \ref{sec:soudure}).}

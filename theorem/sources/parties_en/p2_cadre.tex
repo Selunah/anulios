@@ -1,0 +1,91 @@
+% ============================================================== 2. SETTING AND STATEMENTS
+\section{Setting and statements}\label{sec:cadre}
+
+\subsection{The quadratic form of the explicit formula, and its weights}
+
+\paragraph{Test functions.} For real $f$ in $C_c^\infty(\R)$, set $\tilde f(x)=f(-x)$, $F=f*\tilde f$ and $\widehat F(\xi)=\int F(x)e^{ix\xi}\dd x$; thus $\widehat F=|\widehat f|^2\ge0$ on $\R$.
+
+\paragraph{The form.} For a real sequence $c=(c(n))_{n\ge2}$,
+\[
+W_c(f)\;=\;\widehat F(\tfrac i2)+\widehat F(-\tfrac i2)
+\;+\;\frac1{2\pi}\int_\R\widehat F(\xi)\Bigl(\operatorname{Re}\psi\bigl(\tfrac14+\tfrac{i\xi}2\bigr)-\log\pi\Bigr)\dd\xi
+\;-\;\sum_{n\ge2}c(n)\,n^{-1/2}\bigl(F(\log n)+F(-\log n)\bigr).
+\]
+The first two terms come from the pole of $\zeta$, the integral from the archimedean place ($\psi=\Gamma'/\Gamma$); they are fixed once and for all. Only the weights change. For $c=\Lambda$, the explicit formula gives $W_\Lambda(f)=\sum_\rho\widehat F(\gamma_\rho)$, the sum running over all non-trivial zeros $\rho=\tfrac12+i\gamma_\rho$, with multiplicity, wherever they lie in the strip.
+
+\begin{defi}
+The weight $c$ is \emph{admissible}, written $c\in\Cinf$, if $W_c(f)\ge0$ for every real $f$ in $C_c^\infty(\R)$.
+\end{defi}
+
+\paragraph{The measure of a weight.} If $c$ is admissible, the distribution
+\[
+T_c\;=\;(\text{pole})+(\text{archimedean})-\sum_{n\ge2}c(n)\,n^{-1/2}\bigl(\delta_{\log n}+\delta_{-\log n}\bigr)
+\]
+is of positive type. By the theorem on distributions of positive type, it is tempered and can be written $T_c=\widehat{\mu_c}$ for a unique positive, even, tempered measure $\mu_c$:
+\[
+W_c(f)\;=\;\int_\R|\widehat f(\xi)|^2\dd\mu_c(\xi).
+\]
+The relation extends by continuity to every Schwartz function $F$ whose transform is integrable against $\mu_c$.
+
+\paragraph{Positivity criterion (classical).} \RH{} is equivalent to $\Lambda\in\Cinf$; then $\mu_\Lambda=\sum_\gamma m_\gamma\,\delta_\gamma$ is the measure of the zeros. Without \RH, one does not know in advance whether $\Cinf$ contains $\Lambda$, nor even whether it is non-empty. This text describes $\Cinf$ without assuming it, and shows that it contains at most $\Lambda$ (Corollary~\ref{cor:anulios}).
+
+\paragraph{Theta.} Let $\xi(s)=\tfrac12 s(s-1)\pi^{-s/2}\Gamma(\tfrac s2)\zeta(s)$ and $\Xi(\xi)=\xi(\tfrac12+i\xi)$: an entire function, even, real on $\R$, whose zeros are the $\gamma_\rho$. Let
+\[
+\Phi(x)\;=\;2\sum_{n\ge1}\bigl(2\pi^2n^4e^{9x/2}-3\pi n^2e^{5x/2}\bigr)\exp\bigl(-\pi n^2e^{2x}\bigr).
+\]
+It is even (by the functional equation of theta), strictly positive, of super-exponential decay, holomorphic in the strip $|\operatorname{Im}x|<\pi/4$, and $\widehat\Phi=\Xi$. Set
+\[
+R=\Phi*\Phi,\qquad \widehat R=\Xi^2 .
+\]
+$R$ is holomorphic in the strip $|\operatorname{Im}z|<\pi/2$, and $R(\log s)\sim 8\pi^4s^4e^{-2\pi s}$ as $s\to\infty$ in a sector $|\arg s|<\pi/2$.
+
+\subsection{The statements}
+
+\begin{thmB}[signed rigidity]
+Let $c$ be admissible. If $c(n)\ge\Lambda(n)$ for every $n\ge2$, or if $c(n)\le\Lambda(n)$ for every $n\ge2$, then $c=\Lambda$. Moreover, with $d_n=(c(n)-\Lambda(n))/\sqrt n$: if $d_n\le0$ for every $n\ge3$, then $d_2\ge0$, and conversely.
+\end{thmB}
+\noindent\emph{Without \RH, without growth assumption.} \DEM; the ``dominated'' direction is computer-assisted for a single enclosure, $R(\log2)<\frac12R(0)$ (the log-concavity it uses is proved on paper); the deduction is \LEAN.
+
+\begin{thmA}[where the measure lives]
+For every admissible weight $c$,
+\[
+\supp\mu_c\;\subset\;\{\xi\in\R:\ \Xi(\xi)=0\}.
+\]
+\end{thmA}
+\noindent\emph{Without \RH.} The whole chain is proved on paper, except one point: the positivity of the density $p_R$, which is \statutPR.
+
+\begin{coro}[strong form of the Anulios conjecture]\label{cor:anulios}
+$\Lambda$ is the only possible admissible weight: if $W_c\ge0$, then $c(n)=\Lambda(n)$ for every $n\ge2$, with no growth assumption on $c$. In other words $\Cinf\subset\{\Lambda\}$. Consequently, with $\mathcal C_t$ the set of weights admissible at window $t$ (\S\,\ref{sec:soudure}),
+\[
+\RH\iff\Lambda\in\Cinf\iff\Cinf\neq\emptyset\iff\mathcal C_t\neq\emptyset\ \text{for every}\ t>0 .
+\]
+\end{coro}
+\noindent\emph{Without \RH,} from Theorem~A; same dependence (positivity of $p_R$: \statutPR). Under \RH, $\Cinf=\{\Lambda\}$.
+
+\begin{thmAp}[quantitative form]
+There is an absolute constant $C_2$ such that, for every admissible weight $c$, every compact interval $I\subset(0,\infty)$ on which $\Xi$ does not vanish, every $r<\pi/2$ and every probability $\nu$ on $[0,r]$,
+\[
+\mu_c(I\cup-I)\;\le\;\frac1{m_I}\sum_{n\ge2}\Bigl|\int\operatorname{Re}R(\log n+i\theta)\dd\nu(\theta)\Bigr|\,\bigl(4\log n+C_2\bigr),
+\qquad m_I=\min_I\Xi^2 .
+\]
+\end{thmAp}
+\noindent\emph{Without \RH.} \DEM. The margin $m_I$ depends on nothing: an approximate cancellation is enough, with no rate at all.
+
+\subsection{The map of the proof}
+
+\begin{center}
+\begin{tabular}{@{}l@{\quad}l@{}}
+\toprule
+Foundations (§\,\ref{sec:fondations}) & temperance, local criticality, correctors \\
+$\Downarrow$ & \\
+Reduction (§\,\ref{sec:reduction}) & shifted witnesses, Theorem A$'$ \\
+$\Downarrow$ & \\
+Spiral (§\,\ref{sec:spirale}) & moments, modular form, Fredholm: $p_R$ exists and is blind \\
+$\Downarrow$ & \\
+Final lock (§\,\ref{sec:verrou}) & $p_R\ge0$ \\
+$\Downarrow$ & \\
+Theorem A & then the Corollary, without \RH{}: $\Cinf\subset\{\Lambda\}$ (§\,\ref{sec:soudure}) \\
+\bottomrule
+\end{tabular}
+\end{center}
+Theorem~B (§\,\ref{sec:B}) is not on this path. It opens the text because it is the simplest foundation: one sign inequality, two witnesses, and nothing else.

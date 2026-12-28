@@ -1,0 +1,12 @@
+== m = 6 (majorants certifies + 1e-20), h = 1/64, a = 1.25  
+  gamma_1 dans [14.134724703996 ; 14.134725141735]  (beta = 4.250)
+  gamma_2 dans [21.021981903218 ; 21.022039638778]  (beta = 5.000)
+  gamma_3 dans [25.010853380380 ; 25.010857580195]  (beta = 6.250)
+  gamma_4 dans [30.421321828404 ; 30.424876126137]  (beta = 7.750)
+  gamma_5 dans [32.934745645291 ; 32.935061589160]  (beta = 10.25)
+  gamma_6 dans [37.580664763530 ; 37.586178164558]  (beta = 12.75)
+  simplicite de gamma_1 : OUI (certifiee)
+  simplicite de gamma_2 : OUI (certifiee)
+  simplicite de gamma_3 : OUI (certifiee)
+  simplicite de gamma_4 : OUI (certifiee)
+  simplicite de gamma_5 : OUI (certifiee)

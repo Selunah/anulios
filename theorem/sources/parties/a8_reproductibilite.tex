@@ -1,0 +1,69 @@
+% ============================================================== § 8 : reproductibilité
+\section*{8. Reproductibilité}
+\addcontentsline{toc}{section}{8. Reproductibilité}
+
+\textbf{Lean.}
+
+\begin{itemize}
+\item Lean \texttt{v4.33.0}, avec Mathlib fixé à un commit donné, indiqué dans le manifeste lake du répertoire \url{lean/}.
+\item Chaque déclaration certifiée affiche ses axiomes. Toutes n'utilisent que \texttt{propext}, \texttt{Classical.choice} et \texttt{Quot.sound}. Les modules certifiés ne contiennent aucun \texttt{sorry}.
+\item Les énoncés, leurs noms Lean et leur texte Lean exact sont listés dans \texttt{CLAIMS.md} et \texttt{claims.json}.
+\item Une seule commande, \texttt{verify.py}, reconstruit le projet et les vérifie. Elle affiche les axiomes et les empreintes, et indique si toutes les affirmations sont vérifiées.
+\item Les théorèmes qui utilisent RH prennent comme hypothèse explicite \texttt{hRH : RiemannHypothesis}, l'énoncé de Mathlib, la preuve publique de RH étant citée en [Alp].
+\end{itemize}
+
+\textbf{Énoncés encore en cours.} L'identification de $\Gamma$ avec les ordonnées (voir § 5.2) n'est pas encore formalisée. Le fichier \texttt{CLAIMS.md} indique son statut comme en cours.
+
+\textbf{Numérique.} Les scripts du dossier \url{numerics/} reproduisent les valeurs numériques citées dans l'article : les certificats d'intervalles des Théorèmes 4.2 et 4.5, et les valeurs mesurées du § 6. Les certificats d'intervalles utilisent l'arithmétique d'intervalles avec arrondi vers l'extérieur. Chaque certificat est accompagné de sa sortie prédite et de sa sortie enregistrée.
+
+\textbf{Table 1. Fréquences du pinceau, calculées à partir des seuls nombres premiers.} Base des chapeaux dyadiques ; forme de Weil faite du pôle, du terme archimédien et des atomes $\Lambda(n)/\sqrt n$ ; aucun zéro de $\zeta$ n'y entre. Entrées : $\omega_k(h,a)$, avec $\omega_k-\gamma_{\lceil k/2\rceil}$ entre parenthèses ($\gamma_1=14{,}1347\ldots$, $\gamma_2=21{,}0220\ldots$, $\gamma_3=25{,}0109\ldots$, employés seulement pour cette comparaison). Chaîne emboîtée $(1,1/16)\to(1,1/32)\to(2,1/32)\to(2,1/64)$. Calcul à 60 et à 110 chiffres (identiques sur les chiffres imprimés). \emph{Statut : calculé (MESURÉ) ; non certifié (ni arithmétique d'intervalles, ni Lean).} Les valeurs sont dans \url{numerics/table1_omega.csv}.
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+$(a,h)$ & $\omega_1$ & $\omega_2$ & $\omega_3$ & $\omega_4$ & $\omega_5$ & $\omega_6$ \\
+\midrule
+$(1,1/16)$ & 14,85662 (+0,722) & 14,89131 (+0,757) & 23,35433 (+2,332) & 23,43880 (+2,417) & 29,00208 (+3,991) & 29,17750 (+4,167) \\
+$(1,1/32)$ & 14,37735 (+0,243) & 14,37821 (+0,243) & 21,77980 (+0,758) & 21,80852 (+0,786) & 26,34623 (+1,335) & 26,38399 (+1,373) \\
+$(2,1/32)$ & 14,24512 (+0,110) & 14,24848 (+0,114) & 21,40212 (+0,380) & 21,40291 (+0,381) & 25,55822 (+0,547) & 25,57334 (+0,562) \\
+$(2,1/64)$ & 14,16433 (+0,030) & 14,16470 (+0,030) & 21,13201 (+0,110) & 21,13463 (+0,113) & 25,18699 (+0,176) & 25,18880 (+0,178) \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\textbf{Ce que mesurent les écarts de la Table 1.} Ces écarts viennent surtout du maillage, et non de la fenêtre : entre $(2,1/32)$ et $(2,1/64)$, diviser le pas par deux les divise par un facteur compris entre $3$ et $3{,}8$. Une lecture en est la suivante. La transformée de Fourier d'un chapeau ne décroît que comme $\gamma^{-2}$ ; la forme de Weil voit alors les zéros proches des fréquences repliées $\gamma_k+2\pi n/h$. \emph{Statut : MESURÉ ; la lecture par le repliement n'est pas un énoncé démontré.}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/figure_feuille_fr.png}
+\caption{Les fréquences du pinceau, calculées à partir des seuls nombres premiers, descendent sur les ordonnées $\gamma_1,\gamma_2,\gamma_3$ le long de la chaîne emboîtée de la Table~1.}
+\end{figure}
+
+\textbf{Table 2. Le même pinceau sur des B-splines cubiques.} Même forme de Weil, mêmes nombres premiers ; seuls les chapeaux sont remplacés par les B-splines cubiques ($m=4$ dans la Proposition 3.6). Entrées : $\omega_k-\gamma_{\lceil k/2\rceil}$. La dernière ligne est une petite fenêtre, où le seul nombre premier présent est $2$. Calcul à 50 et à 80 chiffres (identiques sur les chiffres imprimés). \emph{Statut : calculé (MESURÉ) ; non certifié (ni arithmétique d'intervalles, ni Lean).} Les valeurs sont dans \url{numerics/table2_omega.csv}.
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+$(a,h)$ & $\omega_1-\gamma_1$ & $\omega_2-\gamma_1$ & $\omega_3-\gamma_2$ & $\omega_4-\gamma_2$ & $\omega_5-\gamma_3$ & $\omega_6-\gamma_3$ \\
+\midrule
+$(1,1/16)$ & $1{,}91\cdot10^{-4}$ & $2{,}07\cdot10^{-4}$ & $4{,}37\cdot10^{-3}$ & $4{,}45\cdot10^{-3}$ & $2{,}07\cdot10^{-2}$ & $2{,}24\cdot10^{-2}$ \\
+$(1,1/32)$ & $3{,}96\cdot10^{-6}$ & $4{,}00\cdot10^{-6}$ & $6{,}28\cdot10^{-5}$ & $6{,}47\cdot10^{-5}$ & $2{,}48\cdot10^{-4}$ & $2{,}59\cdot10^{-4}$ \\
+$(2,1/32)$ & $1{,}72\cdot10^{-6}$ & $1{,}80\cdot10^{-6}$ & $3{,}26\cdot10^{-5}$ & $3{,}28\cdot10^{-5}$ & $8{,}71\cdot10^{-5}$ & $9{,}39\cdot10^{-5}$ \\
+$(1/2,1/128)$ & $5{,}03\cdot10^{-5}$ & $6{,}36\cdot10^{-4}$ & $7{,}93\cdot10^{-3}$ & $3{,}72\cdot10^{-2}$ & $7{,}13\cdot10^{-2}$ & $2{,}06\cdot10^{-1}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+À la fenêtre $a=2$, qui ne fait entrer que les nombres premiers jusqu'à $53$, la première fréquence vaut $14{,}1347269$, à $1{,}7\cdot10^{-6}$ au-dessus de $\gamma_1$. D'après la Proposition 3.6, toutes ces valeurs sont des majorants des ordonnées. Elles ne changent rien à la Table 1 : le pinceau que certifie Lean est celui des chapeaux.
+
+\textbf{Le théorème (Partie I).}
+
+\begin{itemize}
+\item \textbf{Lean.} La déduction du Théorème~B (§ \ref{sec:B}). La déduction finale du Théorème~A, sous hypothèses nommées (module \texttt{KHS.Note.TheoremA}, fichier \url{lean/KHS/Note/TheoremA.lean}) : la forme presque partout et la forme « support » du Corollaire~\ref{cor:reduction}, le Théorème~A$'$, le facteur $\cP_\nu\ge1$ et le repliement. L'identité du témoin et l'existence de la densité aveugle y sont des hypothèses nommées : elles ne sont pas formalisées. Mêmes règles qu'au-dessus : aucun \texttt{sorry}, les trois axiomes standard, aucune hypothèse qui utilise \RH.
+\item \textbf{Le certificat.} Les scripts du certificat en arithmétique d'intervalles de la positivité de $p_R$ (§ \ref{sec:verrou}) sont dans le dossier \url{theorem/certificates/} du dépôt (sous-dossiers \url{core/} et \url{operator_tail/}), avec leurs sorties prédites et enregistrées ; la positivité de $p_R$ est \statutPR.
+\item \textbf{La forme modulaire.} Les contrôles numériques du § \ref{ssec:modulaire} (moments, constante de coin, rayons d'analyticité, multiplicateur) sont reproductibles en quelques secondes, en précision multiple.
+\item \textbf{Normalisation des scripts.} Ils emploient la normalisation des notes de travail : $\Phi_{\mathrm{scripts}}=\Phi/2$, $R_{\mathrm{scripts}}=R/4$ (donc $B_{\mathrm{scripts}}=B/4$). Les quantités $p_R$, $\pmd$, $\cK$, $\eps_R$, les rapports et le rayon $\pi/6$ sont invariants.
+\end{itemize}
+

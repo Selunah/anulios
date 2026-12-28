@@ -1,0 +1,87 @@
+% ============================================================== 1. THE SHEET
+\section*{The Sheet}
+\addcontentsline{toc}{section}{The Sheet}
+
+\subsection*{One equation}
+
+Take a weight $c=(c(n))_{n\ge 2}$: a real sequence put in place of the von Mangoldt function $\Lambda$ in the explicit formula of $\zeta$. We call it \emph{admissible} if the quadratic form of the explicit formula stays positive under this substitution (§\,\ref{sec:cadre}). An admissible weight then carries a positive measure $\mu_c$ on the real line, just as $\Lambda$ carries, under \RH, the measure of the zeros. The whole text fits in identity~\eqref{eq:grosse} of the first page.
+
+
+
+\noindent The objects:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item $\Xi(\xi)=\xi(\tfrac12+i\xi)$ is Riemann's function; its real zeros are the ordinates of the zeros of $\zeta$ on the critical line.
+\item $\Phi$ is Riemann's theta function, with Fourier transform $\widehat\Phi=\Xi$, and $R=\Phi*\Phi$, so that $\widehat R=\Xi^2$. The values $R(\log n+i\theta)$ are given by a series of Bessel functions over the divisors: $R(\log s)=\sum_{m\ge1}d(m)\,m^{-1/2}B(ms)$.
+\item $p_R\ge 0$ is a probability density on the arc $[-\pi/6,\pi/6]$, and $\cP_R(\xi)=\int\cosh(\theta\xi)\,p_R(\theta)\dd\theta\;\ge\;\int p_R=1$.
+\item $Y_R$ is the theta witness shifted into the complex plane and averaged by $p_R$ (§\,\ref{sec:reduction}).
+\end{itemize}
+
+\noindent \textbf{On the left, the zeros; on the right, the primes.} The witness kills both terms on the right.
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item The first term, $W_\Lambda(Y_R)$, vanishes \emph{without} \RH: every theta witness has a multiple of $\Xi^2$ as its spectrum, and $\Xi^2$ vanishes at every zero, wherever it lies. This is the functional equation, nothing else.
+\item The second term vanishes term by term: $p_R$ is \emph{blind} to every integer $n\ge2$.
+\end{itemize}
+What remains is $\int\Xi^2\cP_R\dd\mu_c=0$, with $\cP_R\ge 1$. So the measure $\mu_c$ can only live where $\Xi$ vanishes:
+\[
+\supp\mu_c\;\subset\;\{\xi\in\R:\ \Xi(\xi)=0\}.
+\]
+This is Theorem~A, without \RH. It asks for one thing only: a positive density, blind to all integers. Its existence is proved without \RH{} (§\,\ref{sec:spirale}). Its positivity is \statutPR.
+
+
+
+\subsection*{Why it holds: the equation is modular}
+
+\noindent\textbf{The spiral is the arc of the fundamental domain.} Making a witness blind to all integers means cancelling the moments
+$\int e^{4i\theta}\,e^{-2\pi n e^{i\theta}}\,p(\theta)\dd\theta$ for every $n\ge2$: the kernel $R$ behaves like $8\pi^4 s^4e^{-2\pi s}$ at the point $s=ne^{i\theta}$. The curve $\theta\mapsto e^{-2\pi e^{i\theta}}$ is a spiral; it closes up exactly at $\theta=\pm\pi/6$, with a corner of angle $2\pi/3$. Set
+\[
+\tau=i\,e^{i\theta}.
+\]
+Then $e^{-2\pi e^{i\theta}}=e^{2i\pi\tau}=q$, the nome of the theory of modular forms. The arc $\theta\in[-\pi/6,\pi/6]$ becomes the bottom arc of the fundamental domain of $SL_2(\Z)$, from $\rho+1$ (at $\theta=-\pi/6$) to $\rho=e^{2i\pi/3}$ (at $\theta=+\pi/6$) through $i$. The corner is $q(\rho)=-e^{-\pi\sqrt3}$, the image of the elliptic point of order~3; its angle $2\pi/3$ is made of the two angles $\pi/3$ of the domain at $\rho$ and at $\rho+1$, glued by the translation $\tau\mapsto\tau+1$. The number $\pi/6$ is the half-opening of this arc. And only $\zeta$, of level~1, closes the spiral: for an $L$-function of conductor $q_\chi$ the spiral is $q^{1/q_\chi}$, and it does not close as soon as $q_\chi\ge2$.
+
+\medskip\noindent\textbf{The model is Cauchy's theorem.} Let $E_4$ and $E_6$ be the Eisenstein series, $\Delta=q\prod(1-q^n)^{24}=\eta^{24}$ the discriminant and $j=E_4^3/\Delta$ the modular invariant. Then
+\begin{equation}\label{eq:modele}
+\boxed{\;\int_{\rho}^{\rho+1} e^{2i\pi n\tau}\,\frac{E_4(\tau)^{3/2}}{\Delta(\tau)}\dd\tau\;=\;\delta_{n,1}\qquad(n\ge1).\;}
+\end{equation}
+One integrates over the boundary of the fundamental domain: the two vertical sides cancel by periodicity, and the top keeps only the constant term. The arc therefore sees no integer $n\ge2$; only the vacuum, $n=1$, answers it.
+
+\medskip\noindent\textbf{The model density is a root.} On the arc,
+\[
+\Pmd(\theta)\dd\theta\;=\;-2\pi\,\tau^{-4}\,\frac{E_4(\tau)^{3/2}}{\Delta(\tau)}\dd\tau,
+\qquad
+\Pmd(\theta)\;=\;\frac{2\pi\,\sqrt{j(\tau)}}{|\eta(\tau)|^{12}}\;=\;2\pi\,\frac{|E_4(\tau)|^{3/2}}{|\Delta(\tau)|}\;>\;0 .
+\]
+This is the \emph{raw} form; its integral is $\cmod=3297.046\ldots$, and the normalized model density is $\pmd=\Pmd/\cmod$. The invariant $j$ is real on the arc, from $0$ at $\rho$ to $1728$ at $i$. The exponent $3/2$ at the corner is not a choice: the valence formula imposes it, and it is half the order~3 of the zero of $j$ at $\rho$. The same structure gives the conformal map of the domain, which was believed to have no closed form:
+\[
+\phi_\Omega=\frac{E_6-E_4^{3/2}}{E_6+E_4^{3/2}},\qquad
+\dd\omega=|E_4(\tau)|^{1/2}\dd\theta .
+\]
+The harmonic measure of the fundamental domain, seen from the cusp, is thus $|E_4|^{1/2}\dd\theta$, and $\Pmd=2\pi\,|E_4/\Delta|\,|E_4|^{1/2}$.
+
+\medskip\noindent\textbf{The true density is the model, corrected by arithmetic.} The true kernel is not modular: the divisors $d(m)$ and the Bessel corrections come in. They only deform the density,
+\[
+p_R\;\propto\;(1+\eps_R)\,\pmd,
+\]
+by a factor $1+\eps_R$ between $0.87$ and $1.28$ along the whole arc, $\eps_R$ having mean zero (measured by three independent methods; the normalizations are fixed in \S\,\ref{ssec:modulaire}). This factor must stay positive: the positivity of $p_R$ is \statutPR.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/figure_equation_modulaire_en.png}
+\caption{\emph{The master equation is modular.} Left, the half-plane: the fundamental domain $\cF$ and its bottom arc $\cA$, coloured by $\pmd$. Right, the plane of the nome: the arc becomes the loop $\Gamma=q(\cA)$, closed at the corner $q(\rho)$; the cusp goes to $q=0$. For every $n\ge2$, $\int_\cA q^n E_4^{3/2}/\Delta\dd\tau=0$.}
+\label{fig:modulaire}
+\end{figure}
+
+\subsection*{The book in one page}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+\item \textbf{Theorem B (signed rigidity).} An admissible weight that dominates $\Lambda$, or is dominated by $\Lambda$, is $\Lambda$. Without \RH, without any growth assumption; the deduction is \LEAN.
+\item \textbf{Theorem A.} For every admissible weight $c$, the measure $\mu_c$ is carried by the real ordinates of the zeros of $\zeta$. Without \RH. (Positivity of $p_R$: \statutPR.)
+\item \textbf{Corollary.} Without \RH, $\Lambda$ is the only possible admissible weight: $\Cinf\subset\{\Lambda\}$, without any growth assumption. With \RH, a known result [Alp], $\Cinf=\{\Lambda\}$: this is the Anulios Conjecture of the December paper, now proved. (Same dependence as Theorem~A; positivity of $p_R$: \statutPR.)
+\item \textbf{Part II, unchanged since December.} The pencil built from the primes alone; its frequencies descend onto the ordinates of the zeros (Anulios Theorem, Lean-certified under named hypotheses); the Anulios operator exists and is unique up to unitary equivalence.
+\item \textbf{Part III.} The road: Front 1 (rigidity) is settled by the Corollary; Front 2 (positivity through the heat flow) remains open.
+\end{itemize}
+
+\noindent\textbf{What the text does not say.} This is not a proof of \RH{}: \RH{} is a known result [Alp], which the text uses as such, saying each time where. Without \RH, the text reduces it exactly to a question of existence. By the positivity criterion of the explicit formula, \RH{} is equivalent to $\Lambda\in\Cinf$; the Corollary gives $\Cinf\subset\{\Lambda\}$. So \RH{} is equivalent to the existence of an admissible weight, $\Cinf\neq\emptyset$, and even, by compactness, to the existence of a weight admissible at each finite window (same dependence as Theorem~A). The text does not say that one exists; it is \RH, known otherwise, that gives $\Lambda\in\Cinf$.
+
+\medskip\noindent\textbf{Where are the zeros in all this?} Nowhere before the last line. The witnesses see only the functional equation and the shape of theta; arithmetic enters only through the divisors, as a small deformation of a modular object. The zeros appear only at the end, as the only place where an admissible measure can live.
+
+\newpage
