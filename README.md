@@ -6,7 +6,7 @@ $$\int_{\mathbb R}\Xi(\xi)^2\,\mathcal P_R(\xi)\,d\mu_c(\xi) \;=\; \underbrace{W
 
 **Status.** The last condition, the positivity of the density $p_R$, is proved with computer assistance by an interval-arithmetic certificate ([`theorem/certificates/`](theorem/certificates/)).
 
-**Selunah** · *[Lire en français](LISEZ-MOI.md)* · The paper: [`theorem/ANULIOS_EN.pdf`](theorem/ANULIOS_EN.pdf) (French: [`theorem/ANULIOS_FR.pdf`](theorem/ANULIOS_FR.pdf))
+**Selunah** · *[Lire en français](LISEZ-MOI.md)* · The paper: [`ANULIOS_EN.pdf`](ANULIOS_EN.pdf) (French: [`ANULIOS_FR.pdf`](ANULIOS_FR.pdf))
 
 **Keywords:** Riemann zeta function · zeta zeros · Hilbert–Pólya operator · prime numbers · Weil explicit formula · Weil positivity · admissible weights · theta function · modular forms · Fredholm operators · interval arithmetic · Lean 4 · formal verification
 
@@ -17,7 +17,7 @@ $$\int_{\mathbb R}\Xi(\xi)^2\,\mathcal P_R(\xi)\,d\mu_c(\xi) \;=\; \underbrace{W
 % Structured summary of this repository (machine-readable; every statement carries its status).
 % Title:    A Hilbert–Pólya pencil built from the primes alone, and why only the primes carry it
 % Author:   Selunah                         Date: 27 December 2026
-% Paper:    theorem/ANULIOS_EN.pdf (French: theorem/ANULIOS_FR.pdf); LaTeX sources: theorem/sources/
+% Paper:    ANULIOS_EN.pdf (French: ANULIOS_FR.pdf); LaTeX sources: theorem/sources/
 % Index of every statement with its status: CLAIMS.md, claims.json (checked by `python verify.py`)
 % Subjects: analytic number theory; Riemann zeta function; nontrivial zeros of zeta; Riemann hypothesis;
 %   Weil explicit formula; Weil positivity criterion; von Mangoldt function; Hilbert–Pólya conjecture;
@@ -71,7 +71,7 @@ If $c$ is admissible and $c(n)\ge\Lambda(n)$ for all $n\ge2$, or $c(n)\le\Lambda
 %   32 even Legendre modes; m_n <= 1.901237; tau <= 0.413487; M = m_n/(1 - m_n tau) <= 8.88994; A <= 750.
 % Lean 4: lean/KHS/Note/TheoremA.lean, final deduction of Theorem A under named hypotheses, none of which uses RH;
 %   `python verify.py` ends with ALL_CLAIMS_VERIFIED = True; axioms: propext, Classical.choice, Quot.sound.
-% Also here (December 2026 paper, ARTICLE_EN.pdf): the Hilbert–Pólya pencil built from the primes alone
+% Also here (December 2026 paper, anteriority/ARTICLE_EN.pdf): the Hilbert–Pólya pencil built from the primes alone
 %   (finite generalized eigenvalue problems A v = omega^2 M v whose frequencies descend onto the ordinates of the
 %   zeta zeros; Lean-certified bounds), the Anulios operator, positivity criteria through the heat equation.
 ```
@@ -144,10 +144,10 @@ python verify.py
 
 ## The foundations
 
-The December work stays in place:
+The December work is kept as it was published, in [`anteriority/`](anteriority/); its dates are in the history of the repository:
 
-- [`ARTICLE_EN.pdf`](ARTICLE_EN.pdf) (French: [`ARTICLE_FR.pdf`](ARTICLE_FR.pdf)): *Making the primes ring*, the December paper, of which the paper above is the enriched version.
-- [`NOTE_2026-12-26_EN.md`](NOTE_2026-12-26_EN.md) (French: [`NOTE_2026-12-26_FR.md`](NOTE_2026-12-26_FR.md)): the results of 26 December.
+- [`anteriority/ARTICLE_EN.pdf`](anteriority/ARTICLE_EN.pdf) (French: [`anteriority/ARTICLE_FR.pdf`](anteriority/ARTICLE_FR.pdf)): *Making the primes ring*, the December paper, of which the paper above is the enriched version.
+- [`anteriority/NOTE_2026-12-26_EN.md`](anteriority/NOTE_2026-12-26_EN.md) (French: [`anteriority/NOTE_2026-12-26_FR.md`](anteriority/NOTE_2026-12-26_FR.md)): the results of 26 December.
 - [`CLAIMS.md`](CLAIMS.md) and [`claims.json`](claims.json): every certified statement.
 - [`proofs/`](proofs/): the written proofs.
 - [`numerics/`](numerics/): the computations and interval certificates, each with its predicted and recorded output.

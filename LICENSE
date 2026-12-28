@@ -7,8 +7,9 @@ This repository is released under two licences.
   is under the Apache License 2.0, whose full text follows below.
 
 * The TEXT and the FIGURES -- README.md, LISEZ-MOI.md, AGENTS.md, CLAIMS.md,
-  claims.json, ARTICLE_FR.tex, ARTICLE_FR.pdf, ARTICLE_EN.tex, ARTICLE_EN.pdf,
-  and everything under proofs/ and figures/ -- are under the Creative Commons
+  claims.json, anteriority/ARTICLE_FR.tex, anteriority/ARTICLE_FR.pdf,
+  anteriority/ARTICLE_EN.tex, anteriority/ARTICLE_EN.pdf, and everything
+  under proofs/ and anteriority/figures/ -- are under the Creative Commons
   Attribution 4.0 International licence (CC BY 4.0).
   Full text: https://creativecommons.org/licenses/by/4.0/legalcode
   Summary:   https://creativecommons.org/licenses/by/4.0/

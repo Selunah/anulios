@@ -6,7 +6,7 @@ $$\int_{\mathbb R}\Xi(\xi)^2\,\mathcal P_R(\xi)\,d\mu_c(\xi) \;=\; \underbrace{W
 
 **Statut.** La dernière condition, la positivité de la densité $p_R$, est démontrée avec l'aide de l'ordinateur, par un certificat en arithmétique d'intervalles ([`theorem/certificates/`](theorem/certificates/)).
 
-**Selunah** · *[Read in English](README.md)* · Le texte : [`theorem/ANULIOS_FR.pdf`](theorem/ANULIOS_FR.pdf) (anglais : [`theorem/ANULIOS_EN.pdf`](theorem/ANULIOS_EN.pdf))
+**Selunah** · *[Read in English](README.md)* · Le texte : [`ANULIOS_FR.pdf`](ANULIOS_FR.pdf) (anglais : [`ANULIOS_EN.pdf`](ANULIOS_EN.pdf))
 
 **Mots-clés :** fonction zêta de Riemann · zéros de zêta · opérateur de Hilbert–Pólya · nombres premiers · formule explicite de Weil · positivité de Weil · poids admissibles · fonction thêta · formes modulaires · opérateurs de Fredholm · arithmétique d'intervalles · Lean 4 · vérification formelle
 
@@ -76,10 +76,10 @@ python verify.py
 
 ## Les fondations
 
-Le travail de décembre reste en place :
+Le travail de décembre est conservé tel qu'il a été publié, dans [`anteriority/`](anteriority/) ; ses dates sont dans l'historique du dépôt :
 
-- [`ARTICLE_FR.pdf`](ARTICLE_FR.pdf) (anglais : [`ARTICLE_EN.pdf`](ARTICLE_EN.pdf)) : *Faire sonner les nombres premiers*, le texte de décembre, dont le texte ci-dessus est la version enrichie.
-- [`NOTE_2026-12-26_FR.md`](NOTE_2026-12-26_FR.md) (anglais : [`NOTE_2026-12-26_EN.md`](NOTE_2026-12-26_EN.md)) : les résultats du 26 décembre.
+- [`anteriority/ARTICLE_FR.pdf`](anteriority/ARTICLE_FR.pdf) (anglais : [`anteriority/ARTICLE_EN.pdf`](anteriority/ARTICLE_EN.pdf)) : *Faire sonner les nombres premiers*, le texte de décembre, dont le texte ci-dessus est la version enrichie.
+- [`anteriority/NOTE_2026-12-26_FR.md`](anteriority/NOTE_2026-12-26_FR.md) (anglais : [`anteriority/NOTE_2026-12-26_EN.md`](anteriority/NOTE_2026-12-26_EN.md)) : les résultats du 26 décembre.
 - [`CLAIMS.md`](CLAIMS.md) et [`claims.json`](claims.json) : chaque énoncé certifié.
 - [`proofs/`](proofs/) : les preuves écrites.
 - [`numerics/`](numerics/) : les calculs et les certificats d'intervalles, chacun avec sa sortie prédite et sa sortie enregistrée.

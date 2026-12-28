@@ -10,9 +10,9 @@ Factual notes for automated readers of this repository: where the statements are
 | `claims.json` | the same data, machine-readable |
 | `verify.py` | the checking script (below) |
 | `lean/` | the Lean 4 project: `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` (pinned Mathlib), sources under `lean/KHS/` |
-| `ARTICLE_EN.pdf`, `ARTICLE_FR.pdf` | the paper, in English and in French (with their `.tex` sources) |
-| `NOTE_2026-12-26_EN.md`, `NOTE_2026-12-26_FR.md` | the note of 26 December 2026: further results, claims C33 to C58 (Lean modules under `lean/KHS/Note/`, certificates under `numerics/note_2026-12-26/`) |
-| `theorem/` | Theorem A and its Corollary (claims C59 to C62): the paper `theorem/ANULIOS_EN.pdf`, `theorem/ANULIOS_FR.pdf` (the enriched version of the December paper), its LaTeX sources under `theorem/sources/`, and the interval certificate of the positivity of the density p_R under `theorem/certificates/` (`core/` and `operator_tail/`, each with its README); the Lean deduction of Theorem A is `lean/KHS/Note/TheoremA.lean` |
+| `ANULIOS_EN.pdf`, `ANULIOS_FR.pdf` | the paper, in English and in French: Theorem A, its Corollary and Theorem B, with the December paper in enriched form |
+| `anteriority/` | kept unchanged as a dated record: the December 2026 paper `ARTICLE_EN.pdf`, `ARTICLE_FR.pdf` (with their `.tex` sources and `figures/`), and the note of 26 December 2026 `NOTE_2026-12-26_EN.md`, `NOTE_2026-12-26_FR.md` (claims C33 to C58; Lean modules under `lean/KHS/Note/`, certificates under `numerics/note_2026-12-26/`) |
+| `theorem/` | Theorem A and its Corollary (claims C59 to C62): the LaTeX sources of the paper (`ANULIOS_EN.pdf`, `ANULIOS_FR.pdf`, at the root) under `theorem/sources/`, and the interval certificate of the positivity of the density p_R under `theorem/certificates/` (`core/` and `operator_tail/`, each with its README); the Lean deduction of Theorem A is `lean/KHS/Note/TheoremA.lean` |
 | `proofs/` | the paper proofs of the results marked `PROVEN-ON-PAPER` |
 | `numerics/` | scripts and recorded outputs for the numerical values of the paper |
 

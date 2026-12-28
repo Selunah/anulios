@@ -47,7 +47,7 @@
       "id": "hLogConcR",
       "name": "KhsHypLogConcR",
       "file": "KHS/Note/SignedRigidity.lean",
-      "meaning": "The autocorrelation kernel R = Phi * Phi of the even Weil weight Phi is positive and log-concave on R. Phi is even, positive and log-concave on the whole real line (proved on paper, without computation: Lemma LC, Part I of theorem/ANULIOS_EN.pdf); the convolution of two log-concave functions is log-concave (Prekopa, classical). Explicit hypothesis, never an axiom.",
+      "meaning": "The autocorrelation kernel R = Phi * Phi of the even Weil weight Phi is positive and log-concave on R. Phi is even, positive and log-concave on the whole real line (proved on paper, without computation: Lemma LC, Part I of ANULIOS_EN.pdf); the convolution of two log-concave functions is log-concave (Prekopa, classical). Explicit hypothesis, never an axiom.",
       "lean_definition": "def KhsHypLogConcR (R : ℝ → ℝ) : Prop :=\n  (∀ x, 0 < R x) ∧ ConcaveOn ℝ Set.univ (fun x => Real.log (R x))",
       "full_name": "KHS.Note.SignedRigidity.KhsHypLogConcR",
       "extra_definitions": [],
@@ -141,7 +141,7 @@
       "id": "hWitness",
       "name": "HypWitness",
       "file": "KHS/Note/TheoremA.lean",
-      "meaning": "The witness identity: the integral of Xi^2 P_nu against mu_c equals sum_{n>=2} 2 (Lambda(n) - c(n)) n^{-1/2} phi_nu(n), with integrability and summability. Proved on paper without RH (Part I of theorem/ANULIOS_EN.pdf: Bochner-Schwartz representation of an admissible weight; explicit formula on the shifted theta witnesses, where every zero, wherever it lies, is killed by Xi^2; spectrum and correlation of the witness); not formalized. Explicit hypothesis, never an axiom.",
+      "meaning": "The witness identity: the integral of Xi^2 P_nu against mu_c equals sum_{n>=2} 2 (Lambda(n) - c(n)) n^{-1/2} phi_nu(n), with integrability and summability. Proved on paper without RH (Part I of ANULIOS_EN.pdf: Bochner-Schwartz representation of an admissible weight; explicit formula on the shifted theta witnesses, where every zero, wherever it lies, is killed by Xi^2; spectrum and correlation of the witness); not formalized. Explicit hypothesis, never an axiom.",
       "lean_definition": "def HypWitness (μ : Measure ℝ) (Ξ P : ℝ → ℝ) (c φ : ℕ → ℝ) : Prop :=\n  Integrable (fun ξ => Ξ ξ ^ 2 * P ξ) μ ∧ Summable (witnessTerm c φ) ∧\n    ∫ ξ, Ξ ξ ^ 2 * P ξ ∂μ = ∑' n, witnessTerm c φ n",
       "full_name": "KHS.Note.TheoremA.HypWitness",
       "extra_definitions": [],
@@ -541,8 +541,8 @@
       "hypotheses": [],
       "note": "Its core is C11 (LEAN-CERTIFIED); the passage to the triplet is on paper. The witness satisfies the intertwining.",
       "proof": [
-        "ARTICLE_EN.pdf",
-        "ARTICLE_FR.pdf"
+        "anteriority/ARTICLE_EN.pdf",
+        "anteriority/ARTICLE_FR.pdf"
       ]
     },
     {
@@ -554,8 +554,8 @@
       "hypotheses": [],
       "note": "Uses RH. The intertwining HJf = -i J(f') is needed: without it only H^2 is determined (|H| and -H compress onto the same pencils).",
       "proof": [
-        "ARTICLE_EN.pdf",
-        "ARTICLE_FR.pdf"
+        "anteriority/ARTICLE_EN.pdf",
+        "anteriority/ARTICLE_FR.pdf"
       ]
     },
     {
@@ -567,8 +567,8 @@
       "hypotheses": [],
       "note": "Uses RH (through C20).",
       "proof": [
-        "ARTICLE_EN.pdf",
-        "ARTICLE_FR.pdf"
+        "anteriority/ARTICLE_EN.pdf",
+        "anteriority/ARTICLE_FR.pdf"
       ]
     },
     {
@@ -579,8 +579,8 @@
       "lean": [],
       "hypotheses": [],
       "proof": [
-        "ARTICLE_EN.pdf",
-        "ARTICLE_FR.pdf"
+        "anteriority/ARTICLE_EN.pdf",
+        "anteriority/ARTICLE_FR.pdf"
       ]
     },
     {
@@ -620,12 +620,12 @@
       "status": "PROVEN-COMPUTER-ASSISTED",
       "lean": [],
       "hypotheses": [],
-      "note": "Proved after the paper: it is the Corollary of theorem/ANULIOS_EN.pdf (C62), with RH a known result [Alp]; the growth hypothesis is not needed. Same dependence as Theorem A (C60).",
+      "note": "Proved after the paper: it is the Corollary of ANULIOS_EN.pdf (C62), with RH a known result [Alp]; the growth hypothesis is not needed. Same dependence as Theorem A (C60).",
       "proof": [
-        "ARTICLE_EN.pdf",
-        "ARTICLE_FR.pdf",
-        "theorem/ANULIOS_EN.pdf",
-        "theorem/ANULIOS_FR.pdf"
+        "anteriority/ARTICLE_EN.pdf",
+        "anteriority/ARTICLE_FR.pdf",
+        "ANULIOS_EN.pdf",
+        "ANULIOS_FR.pdf"
       ]
     },
     {
@@ -709,8 +709,8 @@
       "hypotheses": [],
       "note": "Ball arithmetic at 256 bits (N = 280, N' = 2240, xi_0 = 250): inertia of the finite block by LDL in balls, Lemma Q (tail) and Lemma S (coupling, one block); final margins 25.7 (even) and 23.7 (odd). Two lemmas are LEAN-CERTIFIED (C34).",
       "proof": [
-        "NOTE_2026-12-26_EN.md",
-        "NOTE_2026-12-26_FR.md",
+        "anteriority/NOTE_2026-12-26_EN.md",
+        "anteriority/NOTE_2026-12-26_FR.md",
         "numerics/note_2026-12-26/stone_ln5/README.md"
       ]
     },
@@ -1100,7 +1100,7 @@
         "Classical.choice",
         "Quot.sound"
       ],
-      "note": "Strengthens C36: no hypothesis uses RH. The log-concavity of R and R(log 2) < R(0)/2 enter as explicit arguments (the first proved on paper, Lemma LC of theorem/ANULIOS_EN.pdf; the second computer-assisted, see C36) and only for the side c <= Lambda."
+      "note": "Strengthens C36: no hypothesis uses RH. The log-concavity of R and R(log 2) < R(0)/2 enter as explicit arguments (the first proved on paper, Lemma LC of ANULIOS_EN.pdf; the second computer-assisted, see C36) and only for the side c <= Lambda."
     },
     {
       "id": "C44",
@@ -1592,7 +1592,7 @@
     },
     {
       "id": "C59",
-      "article_ref": "theorem/ANULIOS_EN.pdf, Part I (Cor. I.4.1 and Thm A': final deduction of Theorem A)",
+      "article_ref": "ANULIOS_EN.pdf, Part I (Cor. I.4.1 and Thm A': final deduction of Theorem A)",
       "statement": "Under hPRpos and hWitness: mu{Xi != 0} = 0, so every xi with Xi(xi) != 0 lies outside the support of mu (final deduction of Theorem A). Under hWitness, hTemp and hMajSum: for every measurable set E on which Xi^2 >= m, m mu(E) <= sum_{n>=2} (4 log n + 2C) |phi_nu(n)| (Theorem A'). Also P_nu >= 1 (cosh >= 1) and the folding of an even integrand onto [0, r].",
       "status": "LEAN-CERTIFIED",
       "lean": [
@@ -1647,20 +1647,20 @@
     },
     {
       "id": "C60",
-      "article_ref": "theorem/ANULIOS_EN.pdf, Part I (Theorem A)",
+      "article_ref": "ANULIOS_EN.pdf, Part I (Theorem A)",
       "statement": "For every admissible weight c (Weil's quadratic form with c in place of Lambda is nonnegative), the measure mu_c lives on the real zeros of Xi: supp mu_c is contained in {Xi = 0}. Without RH.",
       "status": "PROVEN-COMPUTER-ASSISTED",
       "lean": [],
       "hypotheses": [],
       "note": "Proof on paper (Part I); its one numerical input is the positivity of p_R (C61). The final deduction is LEAN-CERTIFIED (C59).",
       "proof": [
-        "theorem/ANULIOS_EN.pdf",
-        "theorem/ANULIOS_FR.pdf"
+        "ANULIOS_EN.pdf",
+        "ANULIOS_FR.pdf"
       ]
     },
     {
       "id": "C61",
-      "article_ref": "theorem/ANULIOS_EN.pdf, Part I, Sec. I.6 (positivity of the blind density p_R)",
+      "article_ref": "ANULIOS_EN.pdf, Part I, Sec. I.6 (positivity of the blind density p_R)",
       "statement": "The blind density p_R on the arc [-pi/6, pi/6], the Fredholm deformation of the modular density p_mod = 2 pi sqrt(j)/|eta|^12, is positive. Certified condition: inf p~/p_mod >= 0.946043 > E = ||s||_inf + A M ||s||_2, with ||s||_inf <= C_S ||psi_res||_Y, ||s||_2 <= C_S2 ||psi_res||_Y, ||psi_res||_Y <= 5.29e-7, C_S <= 171.95, C_S2 <= 175.96; on 32 even Legendre modes, m_n <= 1.901237, ||Q K Pi|| <= 0.031129, ||K Q|| <= 0.382358, tau = ||Q K Pi|| + ||K Q|| <= 0.413487, M = m_n/(1 - m_n tau) <= 8.88994, A <= 750; hence A M <= 6667.5 and E <= 0.620703 (margin 0.325).",
       "status": "PROVEN-COMPUTER-ASSISTED",
       "lean": [],
@@ -1673,15 +1673,15 @@
     },
     {
       "id": "C62",
-      "article_ref": "theorem/ANULIOS_EN.pdf, Part I (Corollary)",
+      "article_ref": "ANULIOS_EN.pdf, Part I (Corollary)",
       "statement": "C_inf is contained in {Lambda}: Lambda is the only possible admissible weight, with no growth hypothesis on c. Hence RH <=> Lambda in C_inf <=> C_inf nonempty <=> C_t nonempty for every window t > 0; the first and the last equivalence are unconditional, the middle one rests on Theorem A. With RH, a known result [Alp], C_inf = {Lambda}: the Anulios conjecture of the December paper (C25).",
       "status": "PROVEN-COMPUTER-ASSISTED",
       "lean": [],
       "hypotheses": [],
       "note": "Without RH; same dependence as Theorem A (C60). Theta identity at defect and Hecke's level-one argument, where the completion Lambda_zeta(s) xi'/xi(s) = 2 xi'(s)/(s(s - 1)) sees no zero.",
       "proof": [
-        "theorem/ANULIOS_EN.pdf",
-        "theorem/ANULIOS_FR.pdf"
+        "ANULIOS_EN.pdf",
+        "ANULIOS_FR.pdf"
       ]
     }
   ],
