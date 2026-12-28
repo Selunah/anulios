@@ -1,8 +1,8 @@
 # Un pinceau de Hilbert–Pólya construit à partir des seuls nombres premiers, et pourquoi seuls les premiers le portent
 
-*Théorème. Sans l'hypothèse de Riemann, $\Lambda$ est le seul poids qui garde positive la forme de Weil : aucune autre suite que les nombres premiers ne peut porter cet opérateur.*
+*Théorème. Sans l'hypothèse de Riemann, Λ est le seul poids qui garde positive la forme de Weil : aucune autre suite que les nombres premiers ne peut porter cet opérateur.*
 
-$$\int_{\mathbb R}\Xi(\xi)^2\,\mathcal P_R(\xi)\,d\mu_c(\xi) \;=\; \underbrace{W_\Lambda(Y_R)}_{=\,0} \;+\; 2\sum_{n\ge2}\bigl(\Lambda(n)-c(n)\bigr)\,n^{-1/2}\underbrace{\int_{-\pi/6}^{\pi/6}\operatorname{Re}R(\log n+i\theta)\,p_R(\theta)\,d\theta}_{=\,0\ \text{pour tout}\ n\,\ge\,2}$$
+$$\int_{\mathbb R}\Xi(\xi)^2\,\mathcal P_R(\xi)\,d\mu_c(\xi) \;=\; \underbrace{W_\Lambda(Y_R)}_{=\,0} \;+\; 2\sum_{n\ge2}\bigl(\Lambda(n)-c(n)\bigr)\,n^{-1/2}\underbrace{\int_{-\pi/6}^{\pi/6}\mathrm{Re}\,R(\log n+i\theta)\,p_R(\theta)\,d\theta}_{=\,0\ \text{pour tout}\ n\,\ge\,2}$$
 
 **Statut.** La dernière condition, la positivité de la densité $p_R$, est démontrée avec l'aide de l'ordinateur, par un certificat en arithmétique d'intervalles ([`theorem/certificates/`](theorem/certificates/)).
 

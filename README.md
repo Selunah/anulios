@@ -1,8 +1,8 @@
 # A Hilbert–Pólya pencil built from the primes alone, and why only the primes carry it
 
-*Theorem. Without the Riemann Hypothesis, $\Lambda$ is the only weight that keeps Weil's form positive: no sequence other than the primes can carry this operator.*
+*Theorem. Without the Riemann Hypothesis, Λ is the only weight that keeps Weil's form positive: no sequence other than the primes can carry this operator.*
 
-$$\int_{\mathbb R}\Xi(\xi)^2\,\mathcal P_R(\xi)\,d\mu_c(\xi) \;=\; \underbrace{W_\Lambda(Y_R)}_{=\,0} \;+\; 2\sum_{n\ge2}\bigl(\Lambda(n)-c(n)\bigr)\,n^{-1/2}\underbrace{\int_{-\pi/6}^{\pi/6}\operatorname{Re}R(\log n+i\theta)\,p_R(\theta)\,d\theta}_{=\,0\ \text{for every}\ n\,\ge\,2}$$
+$$\int_{\mathbb R}\Xi(\xi)^2\,\mathcal P_R(\xi)\,d\mu_c(\xi) \;=\; \underbrace{W_\Lambda(Y_R)}_{=\,0} \;+\; 2\sum_{n\ge2}\bigl(\Lambda(n)-c(n)\bigr)\,n^{-1/2}\underbrace{\int_{-\pi/6}^{\pi/6}\mathrm{Re}\,R(\log n+i\theta)\,p_R(\theta)\,d\theta}_{=\,0\ \text{for every}\ n\,\ge\,2}$$
 
 **Status.** The last condition, the positivity of the density $p_R$, is proved with computer assistance by an interval-arithmetic certificate ([`theorem/certificates/`](theorem/certificates/)).
 
