@@ -7,6 +7,7 @@ Repository: https://github.com/Selunah/anulios
 Web showcase: https://selunah.github.io/anulios/
 English PDF: https://selunah.github.io/anulios/ANULIOS_EN.pdf
 French PDF: https://selunah.github.io/anulios/ANULIOS_FR.pdf
+Theorem A+ note (explicit Hilbert–Pólya operator): https://selunah.github.io/anulios/THEOREM_A_PLUS_EN.pdf (French: https://selunah.github.io/anulios/THEOREME_A_PLUS_FR.pdf)
 Licenses: CC BY 4.0 (paper & LaTeX sources), Apache 2.0 (Lean 4 code & Arb interval certificates)
 MSC 2020: 11M26, 11M06, 11F11, 47A10, 65G30, 68V20
 
@@ -138,3 +139,19 @@ Explicit scope boundaries (what is NOT claimed):
 - Prior work by M. Suzuki (arXiv:2606.09096, arXiv:2610.32704) on Weil's quadratic
   form and continuum pencil convergence under RH is discussed in the paper; the
   present work was obtained independently.
+
+================================================================================
+THEOREM A+ (28 December 2026): THE EXPLICIT HILBERT–PÓLYA OPERATOR CARRIED BY THE PRIMES
+================================================================================
+
+Operator: H_t(c) = P_t [ a(D) + 2 |ch><ch| - sum_{2 <= n < e^{2t}} c(n) n^{-1/2} (tau_{log n} + tau_{-log n}) ] P_t on L^2_even(-t, t), with a(xi) = Re psi(1/4 + i*xi/2) - log(pi), ch(x) = cosh(x/2), (tau_s f)(x) = f(x - s); in the space variable <f, a(D) f> = c_0 ||f||^2 + integral_0^infty 2 e^{-x/2}/(1 - e^{-2x}) (||f||^2 - <f, tau_x f>) dx, c_0 = psi(1/4) - log(pi).
+
+Theorem A+ (without RH) [PROVEN-COMPUTER-ASSISTED: C64; Lean: C63, lean/KHS/Note/TheoremAPlus.lean]: if H_t(c) >= 0 for every
+t > 0 (even test functions only, no growth hypothesis on c), then c = Lambda. Same single dependence as Theorem A:
+the certified positivity of the blind density p_R (C61).
+Corollary [C65]: RH <=> H_t(Lambda) >= 0 for every t > 0 <=> on every window some sequence c_t makes H_t(c_t) positive.
+Two-stage form (elementary): H_t(c) >= 0 <=> the core A_t(c) = H_t(c) - 2|ch><ch| is >= 0 on ch-perp and
+inf_{f perp ch} <A_t(c)(ch + f), ch + f> >= -2 ||ch||^4.
+OPEN (the bridge): on every finite window, one sequence c_t, any sequence at all, with H_t(c_t) >= 0, built without RH;
+Theorem A+ then forces c_t -> Lambda, and RH would follow from this side alone.
+Note: THEOREM_A_PLUS_EN.pdf (3 pages), THEOREME_A_PLUS_FR.pdf (4 pages); sources theorem/sources/THEOREM_A_PLUS_EN.tex, THEOREME_A_PLUS_FR.tex.

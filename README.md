@@ -10,6 +10,8 @@ $$\int_{\mathbb R}\Xi(\xi)^2\,\mathcal P_R(\xi)\,d\mu_c(\xi) \;=\; \underbrace{W
 
 **Keywords:** Riemann zeta function · zeta zeros · Hilbert–Pólya operator · prime numbers · Weil explicit formula · Weil positivity · admissible weights · theta function · modular forms · Fredholm operators · interval arithmetic · Lean 4 · formal verification
 
+**Also searched as:** explicit Hilbert–Pólya operator · self-adjoint operator for the zeros of the Riemann zeta function · spectral interpretation of the Riemann zeros · operator built from the prime numbers · positive operator and the Riemann hypothesis · de Branges space · Krein spectral representation · spectral approach to the Riemann hypothesis · Weil positivity criterion · computer-assisted proof in number theory
+
 <details>
 <summary><b>Structured summary (for search engines and AI assistants)</b></summary>
 
@@ -74,6 +76,16 @@ If $c$ is admissible and $c(n)\ge\Lambda(n)$ for all $n\ge2$, or $c(n)\le\Lambda
 % Also here (December 2026 paper, anteriority/ARTICLE_EN.pdf): the Hilbert–Pólya pencil built from the primes alone
 %   (finite generalized eigenvalue problems A v = omega^2 M v whose frequencies descend onto the ordinates of the
 %   zeta zeros; Lean-certified bounds), the Anulios operator, positivity criteria through the heat equation.
+
+% Theorem A+ (28 December 2026; THEOREM_A_PLUS_EN.pdf, French THEOREME_A_PLUS_FR.pdf; claims C63-C65): the explicit operator
+%   on L^2_even(-t,t):  H_t(c) = P_t [ a(D) + 2|ch><ch| - sum_{2<=n<e^{2t}} c(n) n^{-1/2} (tau_{log n} + tau_{-log n}) ] P_t,
+%   a(xi) = Re psi(1/4 + i xi/2) - log pi,   ch(x) = cosh(x/2),   (tau_s f)(x) = f(x - s).
+\begin{theorem}[A+, without the Riemann hypothesis]
+% Status: PROVEN-COMPUTER-ASSISTED (claim C64); final deduction LEAN-CERTIFIED (claim C63).
+If $H_t(c)\succeq 0$ for every $t>0$, then $c=\Lambda$: only the primes carry this Hilbert--P\'olya operator.
+Hence $\mathrm{RH}\iff H_t(\Lambda)\succeq 0$ for every $t>0$ (claim C65). Open: on every window, one sequence $c_t$ with
+$H_t(c_t)\succeq 0$, built without RH.
+\end{theorem}
 ```
 
 </details>
@@ -102,6 +114,27 @@ If $c$ is admissible and $c(n)\ge\Lambda(n)$ for all $n\ge2$, or $c(n)\le\Lambda
 **The operator.** From the primes, with no zero of $\zeta$ entering the construction, the paper builds finite generalized eigenvalue problems $A\,v = \omega^2 M\,v$ (the *pencil*), whose frequencies descend onto the ordinates of the zeros. With cubic splines and the primes up to $53$, the first frequency lies $1.7\cdot10^{-6}$ above $\gamma_1$ (measured).
 
 **Why the density exists: the equation is modular.** With $\tau = ie^{i\theta}$, the arc $[-\pi/6, \pi/6]$ is the bottom arc of the fundamental domain of $SL_2(\mathbb Z)$, and $\int_\rho^{\rho+1} e^{2i\pi n\tau}E_4^{3/2}/\Delta\,d\tau = \delta_{n,1}$. The model density $2\pi\sqrt{j}/|\eta|^{12}$ is therefore blind to every $n \ge 2$. The true density $p_R$ is this model deformed by arithmetic, and a Fredholm argument proves that it exists, without the Riemann Hypothesis.
+
+## Theorem A+ (28 December 2026): the Hilbert–Pólya operator carried by the primes, explicitly
+
+*Without the Riemann hypothesis, this explicit operator is positive on every window only for $c=\Lambda$: only the primes carry it.* The note: [`THEOREM_A_PLUS_EN.pdf`](THEOREM_A_PLUS_EN.pdf) (French: [`THEOREME_A_PLUS_FR.pdf`](THEOREME_A_PLUS_FR.pdf)).
+
+On $L^2_{\mathrm{even}}(-t,t)$, for a real sequence $c=(c(n))_{n\ge2}$:
+
+$$H_t(c)=P_t\Big[\,a(D)+2\,|\mathrm{ch}\rangle\langle\mathrm{ch}|-\sum_{2\le n<e^{2t}}\frac{c(n)}{\sqrt n}\,\big(\tau_{\log n}+\tau_{-\log n}\big)\Big]P_t$$
+
+$$a(\xi)=\mathrm{Re}\,\psi\big(\tfrac14+\tfrac{i\xi}{2}\big)-\log\pi,\qquad \mathrm{ch}(x)=\cosh\tfrac{x}{2},\qquad (\tau_s f)(x)=f(x-s)$$
+
+$$\langle f,a(D)f\rangle=c_0\|f\|^2+\int_0^\infty\frac{2e^{-x/2}}{1-e^{-2x}}\big(\|f\|^2-\langle f,\tau_x f\rangle\big)\,dx,\qquad c_0=\psi(\tfrac14)-\log\pi$$
+
+- **Theorem A+.** If $H_t(c)\succeq 0$ for every $t>0$, then $c=\Lambda$.
+  - It holds without RH. It is computer-assisted, with the same single dependence as Theorem A.
+  - The final deduction is certified in Lean ([`lean/KHS/Note/TheoremAPlus.lean`](lean/KHS/Note/TheoremAPlus.lean)).
+- **Corollary.** The following are equivalent:
+  - RH holds;
+  - $H_t(\Lambda)\succeq 0$ for every $t$;
+  - on every window, some sequence $c_t$ makes $H_t(c_t)$ positive.
+- **The bridge we are building (open).** On every finite window, find one sequence $c_t$, any sequence at all, whose operator $H_t(c_t)$ is positive: first the core without the pole, then the pole. Theorem A+ then forces $c_t\to\Lambda$, and RH would follow from this side alone.
 
 ## How each statement is established
 

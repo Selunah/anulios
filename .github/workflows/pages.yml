@@ -7,6 +7,8 @@ on:
       - "docs/**"
       - "ANULIOS_EN.pdf"
       - "ANULIOS_FR.pdf"
+      - "THEOREM_A_PLUS_EN.pdf"
+      - "THEOREME_A_PLUS_FR.pdf"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -34,6 +36,8 @@ jobs:
           cp -r docs/. _site/
           cp ANULIOS_EN.pdf _site/ANULIOS_EN.pdf
           cp ANULIOS_FR.pdf _site/ANULIOS_FR.pdf
+          cp THEOREM_A_PLUS_EN.pdf _site/THEOREM_A_PLUS_EN.pdf
+          cp THEOREME_A_PLUS_FR.pdf _site/THEOREME_A_PLUS_FR.pdf
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

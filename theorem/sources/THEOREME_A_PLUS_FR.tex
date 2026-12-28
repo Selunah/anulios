@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{xcolor}
+\usepackage[hidelinks,pdfauthor={Selunah},pdfcreator={},pdfproducer={},pdftitle={Théorème A+ : l'opérateur de Hilbert-Pólya porté par les nombres premiers est le seul},pdfkeywords={opérateur de Hilbert-Pólya, hypothèse de Riemann, fonction zêta de Riemann, nombres premiers, opérateur auto-adjoint explicite, espace de de Branges, opérateur positif, fonction de von Mangoldt, Lean 4}]{hyperref}
+\usepackage{microtype}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\newtheorem{theorem}{Théorème}
+\newtheorem{corollary}{Corollaire}
+\newtheorem{lemma}{Lemme}
+\theoremstyle{definition}
+\newtheorem{definition}{Définition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remarque}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\RH}{\mathrm{RH}}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\ch}{\mathrm{ch}}
+\newcommand{\h}{\mathfrak h}
+
+\title{\vspace*{-12mm}\textbf{Théorème A+ : l'opérateur de Hilbert--Pólya\\ porté par les nombres premiers est le seul}\\[4pt]
+{\normalsize\itshape Sans l'hypothèse de Riemann, l'opérateur explicite $H_t(c)$ ci-dessous n'est positif sur chaque fenêtre que pour $c=\Lambda$ : seuls les nombres premiers le portent.}}
+\author{Selunah}
+\date{28 décembre 2026}
+
+\begin{document}
+\maketitle
+
+\begin{tcolorbox}[colback=gray!4,colframe=gray!60,boxrule=0.5pt,arc=2pt,title={\small L'opérateur, explicitement},coltitle=black,colbacktitle=gray!15]
+Sur $\mathcal H_t=L^2_{\mathrm{pair}}(-t,t)$, pour une suite réelle $c=(c(n))_{n\ge2}$ :
+\[
+H_t(c)\;=\;P_t\Bigl[\;a(D)\;+\;2\,|\ch\rangle\langle\ch|\;-\!\!\sum_{2\le n<e^{2t}}\frac{c(n)}{\sqrt n}\,\bigl(\tau_{\log n}+\tau_{-\log n}\bigr)\Bigr]P_t ,
+\]
+\[
+a(\xi)=\Re\psi\!\left(\tfrac14+\tfrac{i\xi}2\right)-\log\pi,\qquad \ch(x)=\cosh\tfrac x2,\qquad (\tau_sf)(x)=f(x-s),
+\]
+où $P_t$ est la projection orthogonale sur $\mathcal H_t$, $\psi=\Gamma'/\Gamma$, et $a(D)$ le multiplicateur de Fourier de symbole $a$. Dans la variable d'espace,
+\[
+\langle f,a(D)f\rangle=c_0\|f\|^2+\int_0^\infty\frac{2e^{-x/2}}{1-e^{-2x}}\Bigl(\|f\|^2-\langle f,\tau_xf\rangle\Bigr)dx,\qquad c_0=\psi(\tfrac14)-\log\pi .
+\]
+\end{tcolorbox}
+
+\noindent\textbf{En une phrase.} Parmi tous les opérateurs $H_t(c)$, construits avec une suite réelle quelconque $c$ à la place des nombres premiers, le seul qui soit positif sur chaque fenêtre est $H_t(\Lambda)$, construit avec la fonction de von Mangoldt. Cela vaut sans l'hypothèse de Riemann (RH), avec l'unique donnée numérique du Théorème~A de [ANU] : la positivité certifiée d'une densité $p_R$. L'opérateur positif $H_t(\Lambda)$ est la structure de Hilbert sur laquelle est construit le pinceau de Hilbert--Pólya de [ANU], dont les fréquences descendent sur les zéros de $\zeta$.
+
+\medskip
+\noindent\textbf{Statut de chaque énoncé.}
+\begin{itemize}[nosep]
+\item Théorème~\ref{thm:Aplus} et Corollaire~\ref{cor:Aplus} : démontrés, assistés par ordinateur, avec la même dépendance que le Théorème~A (le certificat d'intervalles de $p_R>0$). La déduction finale est certifiée en Lean~4 (\texttt{lean/KHS/Note/TheoremAPlus.lean}).
+\item Lemme~\ref{lem:twostage} : élémentaire, démontré.
+\item La construction du §\,\ref{sec:bridge} : ouverte.
+\end{itemize}
+
+\section{L'opérateur}
+Pour $f\in C_c^\infty(-t,t)$ paire, on note $\h_c(f)=\langle f,H_t(c)f\rangle$ ; cette quantité ne dépend pas de la fenêtre qui contient le support de $f$. Seuls un nombre fini de $n$ interviennent, puisque $\langle f,\tau_{\pm\log n}f\rangle=0$ dès que $\log n\ge2t$. Le pôle apporte $2\langle f,\ch\rangle^2\ge0$ ; la partie archimédienne $a(D)$ croît comme $\log|\xi|$ ; les nombres premiers n'entrent que par les translations de $\pm\log n$, avec les poids $c(n)n^{-1/2}$. On note $\Xi(\xi)=\xi(\tfrac12+i\xi)$, $\Phi$ le noyau pair de Jacobi ($\widehat\Phi=\Xi$), $R=\Phi*\Phi$, et $p_R>0$ la densité de [ANU] sur $[-\pi/6,\pi/6]$, normalisée par $\int p_R=1$ et aveugle à tous les entiers : $\int_{-\pi/6}^{\pi/6}\Re R(\log n+i\theta)\,p_R(\theta)\,d\theta=0$ pour $n\ge2$. Son modèle est la densité modulaire $2\pi\sqrt j/|\eta|^{12}$ sur l'arc du bas du domaine fondamental de $SL_2(\mathbb Z)$ ; sa positivité est certifiée en arithmétique d'intervalles.
+
+\begin{definition}
+$\cC_t^+$ est l'ensemble des suites réelles $c$ telles que $H_t(c)\succeq0$, et $\cC_\infty^+=\bigcap_{t>0}\cC_t^+$. Aucune condition n'est imposée sur les fonctions impaires, sur la croissance de $c$, ni sur RH.
+\end{definition}
+
+\begin{theorem}[Théorème A+, sans RH]\label{thm:Aplus}
+Si $H_t(c)\succeq0$ pour tout $t>0$, alors $c=\Lambda$. Autrement dit, $\cC_\infty^+\subset\{\Lambda\}$.
+\end{theorem}
+
+\begin{corollary}[sans RH]\label{cor:Aplus}
+$\RH\iff H_t(\Lambda)\succeq0$ pour tout $t\iff\cC_\infty^+\neq\emptyset\iff\cC_t^+\neq\emptyset$ pour tout $t>0$.
+\end{corollary}
+
+\section{Démonstration}
+\textbf{Étape 1 (les poids sont tempérés).} Soient $c\in\cC_\infty^+$, $n\ge2$, $L=\tfrac12\log n$, et $g\in C_c^\infty((-\delta,\delta))$ réelle, avec $\delta$ sous le seuil d'isolement de la proposition de tempérance de [ANU]. Les deux fonctions
+\begin{align*}
+f_+&=g(\cdot-L)+g(\cdot+L) &&(g\ \text{paire}),\\
+f_+(y)&=g(y-L)+g(-y-L)=g(y-L)-g(y+L) &&(g\ \text{impaire})
+\end{align*}
+sont paires. Dans $\h_c(f_+)\ge0$, la translation de $\pm\log n$ entre avec le coefficient $\pm\|g\|_2^2$ : la $g$ paire borne $c(n)$ d'un côté, la $g$ impaire de l'autre. Tous les autres termes sont bornés indépendamment de $c$. D'où $|c(n)|\le\sqrt n\,(\log n+C_0)$ pour tout $n\ge2$, avec $C_0$ absolue.
+
+\medskip
+\noindent\textbf{Étape 2 (représentation spectrale de $\h_c$).} Pour $f$ paire, $\h_c(f)=2\iint_{x,y\ge0}f(x)f(y)\,[T_c(x-y)+T_c(x+y)]\,dx\,dy$, où $T_c$ est le noyau pair de l'opérateur de l'encadré. Le noyau $T_c(x-y)+T_c(x+y)$ est donc de type positif sur $[0,\infty)$. Par le théorème de Krein sur les noyaux de type positif par rapport à $-d^2/dx^2$ avec condition de Neumann en $0$ (voir [Ber], pour les distributions de croissance exponentielle), il existe des mesures positives $\mu_c^{\mathrm{osc}}$ sur $[0,\infty)$ et $\mu_c^{\mathrm{hyp}}$ sur $(0,\infty)$ telles que
+\[
+\h_c(f)=\int_0^\infty|\hat f(\xi)|^2\,d\mu_c^{\mathrm{osc}}(\xi)+\int_{(0,\infty)}|\hat f(i\kappa)|^2\,d\mu_c^{\mathrm{hyp}}(\kappa)\qquad(f\ \text{paire}).
+\]
+\emph{La partie hyperbolique vit sur $(0,1]$.} Prenons $g\ge0$ paire, d'intégrale $1$, portée par $(-\delta,\delta)$ : alors $\hat g(i\kappa)=\int g\cosh(\kappa x)\,dx\ge1$, et $f_+=g(\cdot-L)+g(\cdot+L)$ vérifie $\hat f_+(i\kappa)=2\cosh(L\kappa)\hat g(i\kappa)$. Par l'étape 1, $\h_c(f_+)=O(L\,e^{2L})$ : il y a $O(e^{2L})$ translations de $\log n\approx2L$, chacune de poids $O(L)$, et le pôle ne donne que $O(e^{L})$. Comme $\cosh^2(L\kappa)\sim\frac14e^{2\kappa L}$, on a $\mu_c^{\mathrm{hyp}}\big((1,\infty)\big)=0$.
+
+\medskip
+\noindent\textbf{Étape 3 (le témoin décalé pair).} Pour $|\theta|\le\pi/6$, posons $u_\theta(x)=\Re\Phi(x+i\theta/2)$, réelle, paire, à décroissance doublement exponentielle. Alors $\hat u_\theta(z)=\cosh(\theta z/2)\,\xi(\tfrac12+iz)$, donc
+\[
+|\hat u_\theta(\xi)|^2=\tfrac12\bigl(\cosh\theta\xi+1\bigr)\Xi(\xi)^2,\qquad
+\hat u_\theta(i\kappa)^2=\tfrac12\bigl(\cos\theta\kappa+1\bigr)\xi(\tfrac12-\kappa)^2,
+\]
+et $u_\theta*u_\theta=\tfrac12\Re R(\cdot+i\theta)+\tfrac12R$ (inversion de Fourier, licite car $|\theta|<\pi/4$). L'étape 2 s'étend de $C_c^\infty$ à $u_\theta$ et à $\Phi$ par l'argument de troncature employé pour les témoins décalés du Théorème~A. Pour $c=\Lambda$, la formule explicite de la théorie des nombres (Weil [Wei]), employée ici seulement comme outil, écrit $\h_\Lambda(f)$ comme une somme sur les zéros non triviaux $\rho$ de $\zeta$. Chacun de ces $\rho$, sur la droite critique ou non, annule $\hat u_\theta$ et $\hat\Phi$ par le facteur $\xi(\rho)=0$. Donc $\h_\Lambda(u_\theta)=\h_\Lambda(\Phi)=0$ sans RH, et il ne reste que les translations :
+\[
+\h_c(u_\theta)=2\sum_{n\ge2}\frac{\Lambda(n)-c(n)}{\sqrt n}\Bigl(\tfrac12\Re R(\log n+i\theta)+\tfrac12R(\log n)\Bigr),\qquad
+\h_c(\Phi)=2\sum_{n\ge2}\frac{\Lambda(n)-c(n)}{\sqrt n}R(\log n).
+\]
+
+\noindent\textbf{Étape 4 (moyenne contre $p_R$).} La cécité de $p_R$ tue le premier terme pour tout $n$, et $\int p_R=1$ donne $2\int\h_c(u_\theta)\,p_R(\theta)\,d\theta=\h_c(\Phi)$. Côté spectral (Tonelli), avec $\cP_R(\xi)=\int\cosh(\theta\xi)\,p_R\,d\theta$ et $\cP_R^{\mathrm{hyp}}(\kappa)=\int\cos(\theta\kappa)\,p_R\,d\theta$, les termes constants se compensent exactement, et
+\[
+\int_0^\infty\Xi(\xi)^2\,\cP_R(\xi)\,d\mu_c^{\mathrm{osc}}(\xi)+\int_0^1\xi(\tfrac12-\kappa)^2\,\cP_R^{\mathrm{hyp}}(\kappa)\,d\mu_c^{\mathrm{hyp}}(\kappa)=2\!\int\!\h_c(u_\theta)\,p_R(\theta)\,d\theta-\h_c(\Phi)=0 .
+\]
+Comme $p_R\ge0$ et $\int p_R=1$ :
+\begin{itemize}[nosep]
+\item $\cP_R(\xi)\ge1$ pour tout $\xi$ ;
+\item $\cP_R^{\mathrm{hyp}}(\kappa)\ge\cos(\pi/6)=\sqrt3/2$ sur $(0,1]$, le seul domaine qui compte d'après l'étape 2 ;
+\item $\xi(\tfrac12-\kappa)>0$, puisque $\xi$ n'a aucun zéro réel.
+\end{itemize}
+Donc $\mu_c^{\mathrm{hyp}}=0$, et $\mu_c^{\mathrm{osc}}$ vit sur $\{\Xi=0\}$.
+
+\medskip
+\noindent\textbf{Étape 5 (conclusion).} Avec $\mu_c^{\mathrm{hyp}}=0$, le noyau $T_c=\int_0^\infty\cos(\xi x)\,d\mu_c^{\mathrm{osc}}$ est de type positif sur toutes les fonctions, paires et impaires. Sa mesure vit sur les zéros réels de $\Xi$. Par le Corollaire de [ANU], $c=\Lambda$. Pour le Corollaire~\ref{cor:Aplus}, RH donne la positivité pour $c=\Lambda$, et la positivité pour $c=\Lambda$ donne RH par l'étape 5 et le critère de positivité classique. La dernière équivalence découle de l'étape 1 et d'une extraction diagonale, comme dans [ANU]. \qed
+
+\section{Le pont que nous construisons}\label{sec:bridge}
+Retirons le pôle : $A_t(c)=H_t(c)-2\,|\ch\rangle\langle\ch|$, le \emph{cœur} de l'opérateur.
+
+\begin{lemma}[forme à deux étages, élémentaire]\label{lem:twostage}
+$H_t(c)\succeq0$ si et seulement si $A_t(c)\big|_{\ch^\perp}\succeq0$ et \[\inf_{f\perp\ch}\langle A_t(c)(\ch+f),\,\ch+f\rangle\ge-2\|\ch\|^4.\]
+\end{lemma}
+\noindent\emph{Démonstration.} On écrit un élément quelconque sous la forme $\alpha\,\ch+f$ avec $f\perp\ch$. Le cas $\alpha=0$ donne la première condition, et $\alpha=1$ la seconde, puisque $\langle\ch,\ch+f\rangle=\|\ch\|^2$. \qed
+
+\begin{remark}
+Quand $A_t(c)$ est inversible avec exactement une valeur propre négative, la seconde condition s'écrit $\langle\ch,A_t(c)^{-1}\ch\rangle\le-\tfrac12$. Ce n'est pas le cas en général : si $A_t(c)\succeq0$, alors $H_t(c)\succeq0$ alors que $\langle\ch,A_t(c)^{-1}\ch\rangle>0$.
+\end{remark}
+
+D'après le Corollaire~\ref{cor:Aplus}, une preuve de RH de notre côté, indépendante de [Alp], se ramène à une seule construction : \textbf{sur chaque fenêtre finie, une suite $c_t$, n'importe laquelle, dont l'opérateur $H_t(c_t)$ satisfait les deux étages.} Le Théorème~A+ force alors $c_t$ à converger vers $\Lambda$. Avec RH, résultat connu [Alp], $H_t(\Lambda)$ lui-même les satisfait sur chaque fenêtre. Mesuré à 50 chiffres pour $t\le1{,}15$ :
+\begin{itemize}[nosep]
+\item le cœur de $H_t(\Lambda)$ est de $10^4$ à $3\times10^5$ fois plus positif que l'opérateur entier ;
+\item toute la tension se loge dans le seul scalaire du second étage.
+\end{itemize}
+Statut de la construction : \textbf{ouverte}.
+
+\section*{Reproductibilité et références}
+Lean~4 : \texttt{lean/KHS/Note/TheoremAPlus.lean}, la déduction finale sous hypothèses nommées, dont aucune n'utilise RH. Lancer \texttt{python verify.py} ; les axiomes sont \texttt{propext}, \texttt{Classical.choice} et \texttt{Quot.sound}. Le Lean ne certifie ni la représentation spectrale de l'étape~2, ni le décompte des zéros de l'étape~3, ni la positivité de $p_R$, qui est le certificat d'intervalles de \texttt{theorem/certificates/}.
+
+\smallskip
+\noindent[ANU] Selunah, \emph{Un pinceau de Hilbert--Pólya construit à partir des seuls nombres premiers, et pourquoi seuls les premiers le portent}, 27 décembre 2026, \url{https://github.com/Selunah/anulios}.
+\noindent[Alp] L.~Alpöge, démonstration de l'hypothèse de Riemann, avec une formalisation Lean 4, 20 novembre 2026.
+\noindent[Ber] Yu.~M.~Berezanskii, \emph{Expansions in Eigenfunctions of Selfadjoint Operators}, Transl. Math. Monographs 17, American Mathematical Society, 1968.
+\noindent[Wei] A.~Weil, Sur les « formules explicites » de la théorie des nombres premiers, \emph{Comm. Sém. Math. Univ. Lund}, tome supplémentaire (1952), 252--265.
+
+\end{document}

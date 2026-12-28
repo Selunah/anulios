@@ -8,7 +8,8 @@ This repository is released under two licences.
   below.
 
 * The TEXT and the FIGURES -- README.md, LISEZ-MOI.md, AGENTS.md, CLAIMS.md,
-  claims.json, CITATION.cff, ANULIOS_EN.pdf, ANULIOS_FR.pdf, and everything
+  claims.json, CITATION.cff, ANULIOS_EN.pdf, ANULIOS_FR.pdf,
+  THEOREM_A_PLUS_EN.pdf, THEOREME_A_PLUS_FR.pdf, and everything
   under theorem/sources/, proofs/ and anteriority/ (the December paper, its
   figures and the note of 26 December) -- are under the Creative Commons
   Attribution 4.0 International licence (CC BY 4.0).

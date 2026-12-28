@@ -15,6 +15,8 @@
   Under tau = i*exp(i*theta), [-pi/6, pi/6] is the bottom arc of the fundamental domain of SL_2(Z). The modular density p_mod(theta) = 2*pi*sqrt(j(tau))/|eta(tau)|^12 annihilates every integer n >= 2. The true witness density p_R is a Fredholm index +1 deformation of p_mod.
 - **Arb Interval-Arithmetic Certificate** [PROVEN-COMPUTER-ASSISTED: C61]:
   Certifies p_R(theta) > 0 on [-pi/6, pi/6] using 32 even Legendre modes: E = ||s||_inf + A*M*||s||_2 <= 0.620703 < 0.946043 <= inf(p~/p_mod), certified margin 0.325340.
+- **Theorem A+ — the explicit Hilbert–Pólya operator carried by the primes (without the Riemann Hypothesis)** [PROVEN-COMPUTER-ASSISTED: C64, C65; final deduction LEAN-CERTIFIED: C63; 28 December 2026]:
+  The explicit self-adjoint operator H_t(c) = P_t [ a(D) + 2 |ch><ch| - sum_{2 <= n < e^{2t}} c(n) n^{-1/2} (tau_{log n} + tau_{-log n}) ] P_t on L^2_even(-t, t), with a(xi) = Re psi(1/4 + i*xi/2) - log(pi), ch(x) = cosh(x/2), (tau_s f)(x) = f(x - s); in the space variable <f, a(D) f> = c_0 ||f||^2 + integral_0^infty 2 e^{-x/2}/(1 - e^{-2x}) (||f||^2 - <f, tau_x f>) dx, c_0 = psi(1/4) - log(pi) is positive on every window t > 0 only for c = Lambda: only the primes carry it. Hence RH <=> H_t(Lambda) >= 0 for every t. Open bridge: on every window, one sequence c_t with H_t(c_t) >= 0, built without RH.
 - **Hilbert–Pólya Pencil** [December 2026 foundation, LEAN-CERTIFIED under named hypotheses]:
   Finite generalized eigenvalue problems A*v = omega^2*M*v built from primes alone whose frequencies descend onto the ordinates of the zeta zeros (measured: 1.7e-6 above gamma_1 with cubic splines and primes <= 53).
 
@@ -26,6 +28,8 @@
 - [Full Machine-Readable Dossier](https://selunah.github.io/anulios/llms-full.txt): Complete structured summary of theorems, claims, Lean modules, and Arb certificate bounds
 - [Paper (English PDF)](https://selunah.github.io/anulios/ANULIOS_EN.pdf): Full 42-page paper
 - [Paper (French PDF)](https://selunah.github.io/anulios/ANULIOS_FR.pdf): Texte complet (43 pages)
+- [Theorem A+ note (English PDF)](https://selunah.github.io/anulios/THEOREM_A_PLUS_EN.pdf): the explicit Hilbert–Pólya operator H_t(c), 3 pages
+- [Theorem A+ note (French PDF)](https://selunah.github.io/anulios/THEOREME_A_PLUS_FR.pdf): l'opérateur de Hilbert–Pólya explicite H_t(c), 4 pages
 - [GitHub Repository](https://github.com/Selunah/anulios): Lean 4 sources, LaTeX sources, Arb certificate scripts, and verify.py
 - [Claims Index (Markdown)](https://github.com/Selunah/anulios/blob/main/CLAIMS.md): Line-by-line status table of all claims
 - [Claims Index (JSON)](https://github.com/Selunah/anulios/blob/main/claims.json): Machine-readable registry checked by verify.py

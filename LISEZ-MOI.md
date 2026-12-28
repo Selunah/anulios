@@ -10,6 +10,8 @@ $$\int_{\mathbb R}\Xi(\xi)^2\,\mathcal P_R(\xi)\,d\mu_c(\xi) \;=\; \underbrace{W
 
 **Mots-clés :** fonction zêta de Riemann · zéros de zêta · opérateur de Hilbert–Pólya · nombres premiers · formule explicite de Weil · positivité de Weil · poids admissibles · fonction thêta · formes modulaires · opérateurs de Fredholm · arithmétique d'intervalles · Lean 4 · vérification formelle
 
+**Recherché aussi comme :** opérateur de Hilbert–Pólya explicite · opérateur auto-adjoint des zéros de la fonction zêta · interprétation spectrale des zéros de Riemann · opérateur construit à partir des nombres premiers · opérateur positif et hypothèse de Riemann · espace de de Branges · représentation spectrale de Krein · approche spectrale de l'hypothèse de Riemann · critère de positivité de Weil · preuve assistée par ordinateur
+
 ---
 
 ## Ce que dit l'identité
@@ -34,6 +36,27 @@ $$\int_{\mathbb R}\Xi(\xi)^2\,\mathcal P_R(\xi)\,d\mu_c(\xi) \;=\; \underbrace{W
 **L'opérateur.** Avec les nombres premiers, sans qu'aucun zéro de $\zeta$ n'entre dans la construction, le texte bâtit des problèmes aux valeurs propres généralisés de taille finie, $A\,v = \omega^2 M\,v$ (le *pinceau*), dont les fréquences descendent sur les ordonnées des zéros. Avec des splines cubiques et les premiers jusqu'à $53$, la première fréquence est à $1{,}7\cdot10^{-6}$ au-dessus de $\gamma_1$ (mesuré).
 
 **Pourquoi la densité existe : l'équation est modulaire.** Avec $\tau = ie^{i\theta}$, l'arc $[-\pi/6, \pi/6]$ est l'arc du bas du domaine fondamental de $SL_2(\mathbb Z)$, et $\int_\rho^{\rho+1} e^{2i\pi n\tau}E_4^{3/2}/\Delta\,d\tau = \delta_{n,1}$. La densité modèle $2\pi\sqrt{j}/|\eta|^{12}$ est donc aveugle à tous les $n \ge 2$. La vraie densité $p_R$ est ce modèle, déformé par l'arithmétique, et un argument de Fredholm démontre qu'elle existe, sans hypothèse de Riemann.
+
+## Théorème A+ (28 décembre 2026) : l'opérateur de Hilbert–Pólya porté par les nombres premiers, explicitement
+
+*Sans l'hypothèse de Riemann, cet opérateur explicite n'est positif sur chaque fenêtre que pour $c=\Lambda$ : seuls les nombres premiers le portent.* La note : [`THEOREME_A_PLUS_FR.pdf`](THEOREME_A_PLUS_FR.pdf) (anglais : [`THEOREM_A_PLUS_EN.pdf`](THEOREM_A_PLUS_EN.pdf)).
+
+Sur $L^2_{\mathrm{pair}}(-t,t)$, pour une suite réelle $c=(c(n))_{n\ge2}$ :
+
+$$H_t(c)=P_t\Big[\,a(D)+2\,|\mathrm{ch}\rangle\langle\mathrm{ch}|-\sum_{2\le n<e^{2t}}\frac{c(n)}{\sqrt n}\,\big(\tau_{\log n}+\tau_{-\log n}\big)\Big]P_t$$
+
+$$a(\xi)=\mathrm{Re}\,\psi\big(\tfrac14+\tfrac{i\xi}{2}\big)-\log\pi,\qquad \mathrm{ch}(x)=\cosh\tfrac{x}{2},\qquad (\tau_s f)(x)=f(x-s)$$
+
+$$\langle f,a(D)f\rangle=c_0\|f\|^2+\int_0^\infty\frac{2e^{-x/2}}{1-e^{-2x}}\big(\|f\|^2-\langle f,\tau_x f\rangle\big)\,dx,\qquad c_0=\psi(\tfrac14)-\log\pi$$
+
+- **Théorème A+.** Si $H_t(c)\succeq 0$ pour tout $t>0$, alors $c=\Lambda$.
+  - Il vaut sans RH. Il est assisté par ordinateur, avec la même unique dépendance que le Théorème A.
+  - La déduction finale est certifiée en Lean ([`lean/KHS/Note/TheoremAPlus.lean`](lean/KHS/Note/TheoremAPlus.lean)).
+- **Corollaire.** Les trois énoncés suivants sont équivalents :
+  - RH est vraie ;
+  - $H_t(\Lambda)\succeq 0$ pour tout $t$ ;
+  - sur chaque fenêtre, il existe une suite $c_t$ qui rend $H_t(c_t)$ positif.
+- **Le pont que nous construisons (ouvert).** Sur chaque fenêtre finie, trouver une suite $c_t$, n'importe laquelle, dont l'opérateur $H_t(c_t)$ est positif : d'abord le cœur sans le pôle, puis le pôle. Le Théorème A+ force alors $c_t\to\Lambda$, et RH s'ensuivrait de ce côté seul.
 
 ## Comment chaque énoncé est établi
 

@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{xcolor}
+\usepackage[hidelinks,pdfauthor={Selunah},pdfcreator={},pdfproducer={},pdftitle={Theorem A+: the Hilbert-Polya operator carried by the primes is the only one},pdfkeywords={Hilbert-Polya operator, Riemann hypothesis, Riemann zeta function, prime numbers, explicit self-adjoint operator, de Branges space, positive operator, von Mangoldt function, Lean 4}]{hyperref}
+\usepackage{microtype}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\RH}{\mathrm{RH}}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\ch}{\mathrm{ch}}
+\newcommand{\h}{\mathfrak h}
+
+\title{\vspace*{-12mm}\textbf{Theorem A+: the Hilbert--P\'olya operator\\ carried by the primes is the only one}\\[4pt]
+{\normalsize\itshape Without the Riemann hypothesis, the explicit operator $H_t(c)$ below is positive on every window only for $c=\Lambda$: only the primes carry it.}}
+\author{Selunah}
+\date{28 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{tcolorbox}[colback=gray!4,colframe=gray!60,boxrule=0.5pt,arc=2pt,title={\small The operator, explicitly},coltitle=black,colbacktitle=gray!15]
+On $\mathcal H_t=L^2_{\mathrm{even}}(-t,t)$, for a real sequence $c=(c(n))_{n\ge2}$:
+\[
+H_t(c)\;=\;P_t\Bigl[\;a(D)\;+\;2\,|\ch\rangle\langle\ch|\;-\!\!\sum_{2\le n<e^{2t}}\frac{c(n)}{\sqrt n}\,\bigl(\tau_{\log n}+\tau_{-\log n}\bigr)\Bigr]P_t ,
+\]
+\[
+a(\xi)=\Re\psi\!\left(\tfrac14+\tfrac{i\xi}2\right)-\log\pi,\qquad \ch(x)=\cosh\tfrac x2,\qquad (\tau_sf)(x)=f(x-s),
+\]
+with $P_t$ the orthogonal projection onto $\mathcal H_t$, $\psi=\Gamma'/\Gamma$, and $a(D)$ the Fourier multiplier of symbol $a$. In the space variable,
+\[
+\langle f,a(D)f\rangle=c_0\|f\|^2+\int_0^\infty\frac{2e^{-x/2}}{1-e^{-2x}}\Bigl(\|f\|^2-\langle f,\tau_xf\rangle\Bigr)dx,\qquad c_0=\psi(\tfrac14)-\log\pi .
+\]
+\end{tcolorbox}
+
+\noindent\textbf{In one sentence.} Among all the operators $H_t(c)$, built from an arbitrary real sequence $c$ in place of the primes, the only one that is positive on every window is $H_t(\Lambda)$, built from the von Mangoldt function. This holds without the Riemann hypothesis (RH), with the single numerical input of Theorem~A of [ANU], the certified positivity of a density $p_R$. The positive operator $H_t(\Lambda)$ is the Hilbert structure on which the Hilbert--P\'olya pencil of [ANU] is built, and whose frequencies descend onto the zeros of $\zeta$.
+
+\medskip
+\noindent\textbf{Status of each statement.}
+\begin{itemize}[nosep]
+\item Theorem~\ref{thm:Aplus} and Corollary~\ref{cor:Aplus}: proved, computer-assisted, with the same dependence as Theorem~A (the interval certificate of $p_R>0$). The final deduction is certified in Lean~4 (\texttt{lean/KHS/Note/TheoremAPlus.lean}).
+\item Lemma~\ref{lem:twostage}: elementary, proved.
+\item The construction of \S\ref{sec:bridge}: open.
+\end{itemize}
+
+\section{The operator}
+For even $f\in C_c^\infty(-t,t)$ write $\h_c(f)=\langle f,H_t(c)f\rangle$; it does not depend on the window containing the support of $f$. Only finitely many $n$ enter, since $\langle f,\tau_{\pm\log n}f\rangle=0$ as soon as $\log n\ge2t$. The pole contributes $2\langle f,\ch\rangle^2\ge0$; the archimedean part $a(D)$ grows like $\log|\xi|$; the primes enter only through the translations by $\pm\log n$, with the weights $c(n)n^{-1/2}$. We write $\Xi(\xi)=\xi(\tfrac12+i\xi)$, $\Phi$ for the even Jacobi kernel ($\widehat\Phi=\Xi$), $R=\Phi*\Phi$, and $p_R>0$ for the density on $[-\pi/6,\pi/6]$ of [ANU], normalised by $\int p_R=1$ and blind to every integer: $\int_{-\pi/6}^{\pi/6}\Re R(\log n+i\theta)\,p_R(\theta)\,d\theta=0$ for $n\ge2$. Its model is the modular density $2\pi\sqrt j/|\eta|^{12}$ on the bottom arc of the fundamental domain of $SL_2(\mathbb Z)$; its positivity is certified by interval arithmetic.
+
+\begin{definition}
+$\cC_t^+$ is the set of real sequences $c$ such that $H_t(c)\succeq0$, and $\cC_\infty^+=\bigcap_{t>0}\cC_t^+$. No condition is put on odd functions, on the growth of $c$, or on RH.
+\end{definition}
+
+\begin{theorem}[Theorem A+, without RH]\label{thm:Aplus}
+If $H_t(c)\succeq0$ for every $t>0$, then $c=\Lambda$. In other words, $\cC_\infty^+\subset\{\Lambda\}$.
+\end{theorem}
+
+\begin{corollary}[without RH]\label{cor:Aplus}
+$\RH\iff H_t(\Lambda)\succeq0$ for every $t\iff\cC_\infty^+\neq\emptyset\iff\cC_t^+\neq\emptyset$ for every $t>0$.
+\end{corollary}
+
+\section{Proof}
+\textbf{Step 1 (the weights are tempered).} Let $c\in\cC_\infty^+$, $n\ge2$, $L=\tfrac12\log n$, and $g\in C_c^\infty((-\delta,\delta))$ real, with $\delta$ below the isolation threshold of the temperance proposition of [ANU]. Both functions
+\begin{align*}
+f_+&=g(\cdot-L)+g(\cdot+L) &&(g\ \text{even}),\\
+f_+(y)&=g(y-L)+g(-y-L)=g(y-L)-g(y+L) &&(g\ \text{odd})
+\end{align*}
+are even. In $\h_c(f_+)\ge0$ the translation by $\pm\log n$ enters with the coefficient $\pm\|g\|_2^2$: the even $g$ bounds $c(n)$ from one side, the odd $g$ from the other. All other terms are bounded independently of $c$. Hence $|c(n)|\le\sqrt n\,(\log n+C_0)$ for every $n\ge2$, with an absolute $C_0$.
+
+\medskip
+\noindent\textbf{Step 2 (spectral representation of $\h_c$).} For even $f$, $\h_c(f)=2\iint_{x,y\ge0}f(x)f(y)\,[T_c(x-y)+T_c(x+y)]\,dx\,dy$, where $T_c$ is the even kernel of the operator in the box. So the kernel $T_c(x-y)+T_c(x+y)$ is positive definite on $[0,\infty)$. By Krein's theorem on kernels that are positive definite with respect to $-d^2/dx^2$ with the Neumann condition at $0$ (see [Ber], for distributions of exponential growth), there are positive measures $\mu_c^{\mathrm{osc}}$ on $[0,\infty)$ and $\mu_c^{\mathrm{hyp}}$ on $(0,\infty)$ with
+\[
+\h_c(f)=\int_0^\infty|\hat f(\xi)|^2\,d\mu_c^{\mathrm{osc}}(\xi)+\int_{(0,\infty)}|\hat f(i\kappa)|^2\,d\mu_c^{\mathrm{hyp}}(\kappa)\qquad(f\ \text{even}).
+\]
+\emph{The hyperbolic part lives on $(0,1]$.} Take $g\ge0$ even, of integral $1$, supported in $(-\delta,\delta)$: then $\hat g(i\kappa)=\int g\cosh(\kappa x)\,dx\ge1$, and $f_+=g(\cdot-L)+g(\cdot+L)$ has $\hat f_+(i\kappa)=2\cosh(L\kappa)\hat g(i\kappa)$. By Step 1, $\h_c(f_+)=O(L\,e^{2L})$: there are $O(e^{2L})$ translations by $\log n\approx2L$, each of weight $O(L)$, and the pole only gives $O(e^{L})$. Since $\cosh^2(L\kappa)\sim\frac14e^{2\kappa L}$, $\mu_c^{\mathrm{hyp}}\big((1,\infty)\big)=0$.
+
+\medskip
+\noindent\textbf{Step 3 (the even shifted witness).} For $|\theta|\le\pi/6$ put $u_\theta(x)=\Re\Phi(x+i\theta/2)$, real, even, of doubly exponential decay. Then $\hat u_\theta(z)=\cosh(\theta z/2)\,\xi(\tfrac12+iz)$, so
+\[
+|\hat u_\theta(\xi)|^2=\tfrac12\bigl(\cosh\theta\xi+1\bigr)\Xi(\xi)^2,\qquad
+\hat u_\theta(i\kappa)^2=\tfrac12\bigl(\cos\theta\kappa+1\bigr)\xi(\tfrac12-\kappa)^2,
+\]
+and $u_\theta*u_\theta=\tfrac12\Re R(\cdot+i\theta)+\tfrac12R$ (Fourier inversion, valid since $|\theta|<\pi/4$). Step 2 extends from $C_c^\infty$ to $u_\theta$ and $\Phi$ by the truncation argument used for the shifted witnesses of Theorem~A. For $c=\Lambda$, the explicit formula of number theory (Weil [Wei]), used here only as a tool, writes $\h_\Lambda(f)$ as a sum over the nontrivial zeros $\rho$ of $\zeta$. Every such $\rho$, on the critical line or not, kills $\hat u_\theta$ and $\hat\Phi$ through the factor $\xi(\rho)=0$. Hence $\h_\Lambda(u_\theta)=\h_\Lambda(\Phi)=0$ without RH, and only the translations remain:
+\[
+\h_c(u_\theta)=2\sum_{n\ge2}\frac{\Lambda(n)-c(n)}{\sqrt n}\Bigl(\tfrac12\Re R(\log n+i\theta)+\tfrac12R(\log n)\Bigr),\qquad
+\h_c(\Phi)=2\sum_{n\ge2}\frac{\Lambda(n)-c(n)}{\sqrt n}R(\log n).
+\]
+
+\noindent\textbf{Step 4 (averaging against $p_R$).} The blindness of $p_R$ kills the first term for every $n$, and $\int p_R=1$ gives $2\int\h_c(u_\theta)\,p_R(\theta)\,d\theta=\h_c(\Phi)$. On the spectral side (Tonelli), with $\cP_R(\xi)=\int\cosh(\theta\xi)\,p_R\,d\theta$ and $\cP_R^{\mathrm{hyp}}(\kappa)=\int\cos(\theta\kappa)\,p_R\,d\theta$, the constant terms cancel exactly, and
+\[
+\int_0^\infty\Xi(\xi)^2\,\cP_R(\xi)\,d\mu_c^{\mathrm{osc}}(\xi)+\int_0^1\xi(\tfrac12-\kappa)^2\,\cP_R^{\mathrm{hyp}}(\kappa)\,d\mu_c^{\mathrm{hyp}}(\kappa)=2\!\int\!\h_c(u_\theta)\,p_R(\theta)\,d\theta-\h_c(\Phi)=0 .
+\]
+Since $p_R\ge0$ and $\int p_R=1$:
+\begin{itemize}[nosep]
+\item $\cP_R(\xi)\ge1$ for every $\xi$;
+\item $\cP_R^{\mathrm{hyp}}(\kappa)\ge\cos(\pi/6)=\sqrt3/2$ on $(0,1]$, the only range that matters by Step 2;
+\item $\xi(\tfrac12-\kappa)>0$, since $\xi$ has no real zero.
+\end{itemize}
+Hence $\mu_c^{\mathrm{hyp}}=0$, and $\mu_c^{\mathrm{osc}}$ lives on $\{\Xi=0\}$.
+
+\medskip
+\noindent\textbf{Step 5 (conclusion).} With $\mu_c^{\mathrm{hyp}}=0$, the kernel $T_c=\int_0^\infty\cos(\xi x)\,d\mu_c^{\mathrm{osc}}$ is of positive type on all functions, even and odd. Its measure lives on the real zeros of $\Xi$. By the Corollary of [ANU], $c=\Lambda$. For Corollary~\ref{cor:Aplus}, RH gives the positivity for $c=\Lambda$, and the positivity for $c=\Lambda$ gives RH by Step 5 and the classical positivity criterion. The last equivalence follows from Step 1 and a diagonal extraction, as in [ANU]. \qed
+
+\section{The bridge we are building}\label{sec:bridge}
+Remove the pole: $A_t(c)=H_t(c)-2\,|\ch\rangle\langle\ch|$, the \emph{core} of the operator.
+
+\begin{lemma}[two-stage form, elementary]\label{lem:twostage}
+$H_t(c)\succeq0$ if and only if $A_t(c)\big|_{\ch^\perp}\succeq0$ and \[\inf_{f\perp\ch}\langle A_t(c)(\ch+f),\,\ch+f\rangle\ge-2\|\ch\|^4.\]
+\end{lemma}
+\noindent\emph{Proof.} Write a general element as $\alpha\,\ch+f$ with $f\perp\ch$. The case $\alpha=0$ gives the first condition, and $\alpha=1$ gives the second, since $\langle\ch,\ch+f\rangle=\|\ch\|^2$. \qed
+
+\begin{remark}
+When $A_t(c)$ is invertible with exactly one negative eigenvalue, the second condition reads $\langle\ch,A_t(c)^{-1}\ch\rangle\le-\tfrac12$. In general it does not: if $A_t(c)\succeq0$, then $H_t(c)\succeq0$ while $\langle\ch,A_t(c)^{-1}\ch\rangle>0$.
+\end{remark}
+
+By Corollary~\ref{cor:Aplus}, a proof of RH from our side, independent of [Alp], amounts to one construction: \textbf{on every finite window, one sequence $c_t$, any sequence at all, whose operator $H_t(c_t)$ satisfies the two stages.} Theorem~A+ then forces $c_t$ to converge to $\Lambda$. With RH, a known result [Alp], $H_t(\Lambda)$ itself satisfies them on every window. Measured at 50 digits for $t\le1.15$:
+\begin{itemize}[nosep]
+\item the core of $H_t(\Lambda)$ is $10^4$ to $3\times10^5$ times more positive than the full operator;
+\item the whole tension sits in the single scalar of the second stage.
+\end{itemize}
+Status of the construction: \textbf{open}.
+
+\section*{Reproducibility and references}
+Lean~4: \texttt{lean/KHS/Note/TheoremAPlus.lean}, the final deduction under named hypotheses, none of which uses RH. Run \texttt{python verify.py}; the axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Lean does not certify the spectral representation of Step~2, the zero count of Step~3, or the positivity of $p_R$, which is the interval certificate in \texttt{theorem/certificates/}.
+
+\smallskip
+\noindent[ANU] Selunah, \emph{A Hilbert--P\'olya pencil built from the primes alone, and why only the primes carry it}, 27 December 2026, \url{https://github.com/Selunah/anulios}.
+\noindent[Alp] L.~Alp\"oge, proof of the Riemann hypothesis, with a Lean 4 formalization, 20 November 2026.
+\noindent[Ber] Yu.~M.~Berezanskii, \emph{Expansions in Eigenfunctions of Selfadjoint Operators}, Transl. Math. Monographs 17, American Mathematical Society, 1968.
+\noindent[Wei] A.~Weil, Sur les ``formules explicites'' de la th\'eorie des nombres premiers, \emph{Comm. S\'em. Math. Univ. Lund}, tome suppl\'ementaire (1952), 252--265.
+
+\end{document}

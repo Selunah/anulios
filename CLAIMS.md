@@ -70,6 +70,9 @@ Lean paths are relative to `lean/`. Expected `#print axioms` output for every `L
 | C60 | ANULIOS_EN.pdf, Part I (Theorem A) | `PROVEN-COMPUTER-ASSISTED` | — | — |
 | C61 | ANULIOS_EN.pdf, Part I, Sec. I.6 (positivity of the blind density p_R) | `PROVEN-COMPUTER-ASSISTED` | — | — |
 | C62 | ANULIOS_EN.pdf, Part I (Corollary) | `PROVEN-COMPUTER-ASSISTED` | — | — |
+| C63 | THEOREM_A_PLUS_EN.pdf (final deduction of Theorem A+) | `LEAN-CERTIFIED` | `theoremAPlus_main`, `theoremAPlus_osc_support`, `one_le_PnuOsc`, `cos_r_le_PnuHyp`, `even_subtraction_identity` | `hPRposPlus`, `hEvenWitnessRaw`, `hHypSupport`, `hXiHypPos` |
+| C64 | THEOREM_A_PLUS_EN.pdf (Theorem A+) | `PROVEN-COMPUTER-ASSISTED` | — | — |
+| C65 | THEOREM_A_PLUS_EN.pdf (Corollary of Theorem A+) | `PROVEN-COMPUTER-ASSISTED` | — | — |
 
 ## Explicit hypotheses
 
@@ -272,6 +275,64 @@ SHA-256: `12a0f9ecc52ba5958f44292e85e7117944a719aaf5fc6f8ccd28dd4756e3c1c7`
 
 ```lean
 def HypMajorantSummable (C₂ : ℝ) (φ : ℕ → ℝ) : Prop := Summable (majorant C₂ φ)
+```
+
+### `hPRposPlus` (`KHS.Note.TheoremAPlus.HypPRpos`)
+
+Same as hPRpos (Theorem A): nu is a probability carried by [0, r], 0 <= r < pi/2, blind to every integer n >= 2; its existence is the positivity of p_R (C61). Explicit hypothesis, never an axiom; it does not use RH.
+
+File: `KHS/Note/TheoremAPlus.lean`  
+SHA-256: `2ccdd655cd760e907e16513918c345701a4d37c5608781c55f7c438702f68bc1`
+
+```lean
+def HypPRpos (R : ℂ → ℂ) (ν : Measure ℝ) (r : ℝ) : Prop :=
+  IsProbabilityMeasure ν ∧ ν (Set.Icc 0 r)ᶜ = 0 ∧ 0 ≤ r ∧ r < π / 2 ∧
+    ∀ n : ℕ, 2 ≤ n → phi R ν n = 0
+```
+
+### `hEvenWitnessRaw` (`KHS.Note.TheoremAPlus.HypEvenWitnessRaw`)
+
+The even witness identity: averaging the operator H_t(c) on the even shifted witness u_theta = Re Phi(. + i theta/2) against nu, minus one half of its value on Phi, in the spectral (Krein) representation of the even cone, with integrability and summability. Proved on paper without RH (THEOREM_A_PLUS_EN.pdf, Steps 2 and 3); not formalized. Explicit hypothesis, never an axiom.
+
+File: `KHS/Note/TheoremAPlus.lean`  
+SHA-256: `2ccdd655cd760e907e16513918c345701a4d37c5608781c55f7c438702f68bc1`
+
+```lean
+def HypEvenWitnessRaw (μ_osc μ_hyp : Measure ℝ) (Ξ Ξ_hyp P_osc P_hyp : ℝ → ℝ)
+    (c φ : ℕ → ℝ) : Prop :=
+  Integrable (fun ξ => Ξ ξ ^ 2 * P_osc ξ) μ_osc ∧
+  Integrable (fun ξ => Ξ ξ ^ 2) μ_osc ∧
+  Integrable (fun κ => Ξ_hyp κ ^ 2 * P_hyp κ) μ_hyp ∧
+  Integrable (fun κ => Ξ_hyp κ ^ 2) μ_hyp ∧
+  Summable (witnessTerm c φ) ∧
+  (∫ ξ, Ξ ξ ^ 2 * ((P_osc ξ + 1) / 2) ∂μ_osc) +
+    (∫ κ, Ξ_hyp κ ^ 2 * ((P_hyp κ + 1) / 2) ∂μ_hyp) =
+    (1 / 2) * ((∫ ξ, Ξ ξ ^ 2 ∂μ_osc) + (∫ κ, Ξ_hyp κ ^ 2 ∂μ_hyp)) +
+    (1 / 2) * ∑' n, witnessTerm c φ n
+```
+
+### `hHypSupport` (`KHS.Note.TheoremAPlus.HypHypSupport`)
+
+The hyperbolic Krein measure of the even cone is carried by [0, 1]. Proved on paper from the temperance of the weights (THEOREM_A_PLUS_EN.pdf, Steps 1 and 2). Explicit hypothesis, never an axiom.
+
+File: `KHS/Note/TheoremAPlus.lean`  
+SHA-256: `2ccdd655cd760e907e16513918c345701a4d37c5608781c55f7c438702f68bc1`
+
+```lean
+def HypHypSupport (μ_hyp : Measure ℝ) : Prop :=
+  μ_hyp (Set.Icc (0 : ℝ) 1)ᶜ = 0
+```
+
+### `hXiHypPos` (`KHS.Note.TheoremAPlus.HypXiHypPos`)
+
+xi(1/2 - kappa) != 0 for kappa in [0, 1]: the completed zeta function xi has no real zero (classical). Explicit hypothesis, never an axiom.
+
+File: `KHS/Note/TheoremAPlus.lean`  
+SHA-256: `2ccdd655cd760e907e16513918c345701a4d37c5608781c55f7c438702f68bc1`
+
+```lean
+def HypXiHypPos (Ξ_hyp : ℝ → ℝ) : Prop :=
+  ∀ κ ∈ Set.Icc (0 : ℝ) 1, Ξ_hyp κ ≠ 0
 ```
 
 ## Lean-certified results
@@ -1509,6 +1570,71 @@ Expected: `'KHS.Note.TheoremA.theoremA_ae' depends on axioms: [propext, Classica
 
 Note: No hypothesis uses RH. theoremA_ae and theoremA_support use hPRpos and hWitness; theoremA_quantitative uses hWitness, hTemp and hMajSum. The witness identity and the existence of nu are proved on paper and by the certificate (C60, C61), not in Lean.
 
+### C63 — THEOREM_A_PLUS_EN.pdf (final deduction of Theorem A+)
+
+**Statement.** Under hPRposPlus, hEvenWitnessRaw, hHypSupport and hXiHypPos: the hyperbolic Krein measure of the even cone vanishes identically, and the oscillatory measure lives on the real zeros of Xi (every xi with Xi(xi) != 0 has an open neighbourhood of measure 0). Also P_nu >= 1 and 0 < cos r <= P_nu^hyp(kappa) on [0, 1].
+
+**Hypotheses:** `hPRposPlus`, `hEvenWitnessRaw`, `hHypSupport`, `hXiHypPos`.
+
+Declaration `KHS.Note.TheoremAPlus.theoremAPlus_main`, file `KHS/Note/TheoremAPlus.lean`  
+SHA-256 `2ccdd655cd760e907e16513918c345701a4d37c5608781c55f7c438702f68bc1`
+
+```lean
+theorem theoremAPlus_main (μ_osc μ_hyp : Measure ℝ) (Ξ Ξ_hyp : ℝ → ℝ)
+    (R : ℂ → ℂ) (ν : Measure ℝ) (r : ℝ) (c : ℕ → ℝ)
+    (hPR : HypPRpos R ν r)
+    (hW : HypEvenWitnessRaw μ_osc μ_hyp Ξ Ξ_hyp (PnuOsc ν) (PnuHyp ν) c (phi R ν))
+    (hHypSupp : HypHypSupport μ_hyp)
+    (hHypNz : HypXiHypPos Ξ_hyp) :
+    μ_hyp Set.univ = 0 ∧ μ_osc {ξ | Ξ ξ ≠ 0} = 0
+```
+
+Declaration `KHS.Note.TheoremAPlus.theoremAPlus_osc_support`, file `KHS/Note/TheoremAPlus.lean`  
+SHA-256 `2ccdd655cd760e907e16513918c345701a4d37c5608781c55f7c438702f68bc1`
+
+```lean
+theorem theoremAPlus_osc_support (μ_osc μ_hyp : Measure ℝ) (Ξ Ξ_hyp : ℝ → ℝ)
+    (hΞc : Continuous Ξ) (R : ℂ → ℂ) (ν : Measure ℝ) (r : ℝ) (c : ℕ → ℝ)
+    (hPR : HypPRpos R ν r)
+    (hW : HypEvenWitnessRaw μ_osc μ_hyp Ξ Ξ_hyp (PnuOsc ν) (PnuHyp ν) c (phi R ν))
+    (hHypSupp : HypHypSupport μ_hyp)
+    (hHypNz : HypXiHypPos Ξ_hyp) :
+    ∀ ξ, Ξ ξ ≠ 0 → ∃ U : Set ℝ, IsOpen U ∧ ξ ∈ U ∧ μ_osc U = 0
+```
+
+Declaration `KHS.Note.TheoremAPlus.one_le_PnuOsc`, file `KHS/Note/TheoremAPlus.lean`  
+SHA-256 `2ccdd655cd760e907e16513918c345701a4d37c5608781c55f7c438702f68bc1`
+
+```lean
+theorem one_le_PnuOsc (ν : Measure ℝ) [IsProbabilityMeasure ν] (r : ℝ)
+    (hsupp : ν (Set.Icc 0 r)ᶜ = 0) (ξ : ℝ) :
+    Integrable (fun θ => Real.cosh (θ * ξ)) ν ∧ 1 ≤ PnuOsc ν ξ
+```
+
+Declaration `KHS.Note.TheoremAPlus.cos_r_le_PnuHyp`, file `KHS/Note/TheoremAPlus.lean`  
+SHA-256 `2ccdd655cd760e907e16513918c345701a4d37c5608781c55f7c438702f68bc1`
+
+```lean
+theorem cos_r_le_PnuHyp (ν : Measure ℝ) [IsProbabilityMeasure ν] (r : ℝ)
+    (hsupp : ν (Set.Icc 0 r)ᶜ = 0) (hr0 : 0 ≤ r) (hr : r < π / 2)
+    {κ : ℝ} (hκ : κ ∈ Set.Icc (0 : ℝ) 1) :
+    Integrable (fun θ => Real.cos (θ * κ)) ν ∧ 0 < Real.cos r ∧ Real.cos r ≤ PnuHyp ν κ
+```
+
+Declaration `KHS.Note.TheoremAPlus.even_subtraction_identity`, file `KHS/Note/TheoremAPlus.lean`  
+SHA-256 `2ccdd655cd760e907e16513918c345701a4d37c5608781c55f7c438702f68bc1`
+
+```lean
+theorem even_subtraction_identity (μ_osc μ_hyp : Measure ℝ) (Ξ Ξ_hyp P_osc P_hyp : ℝ → ℝ)
+    (c φ : ℕ → ℝ) (hW : HypEvenWitnessRaw μ_osc μ_hyp Ξ Ξ_hyp P_osc P_hyp c φ) :
+    (∫ ξ, Ξ ξ ^ 2 * P_osc ξ ∂μ_osc) + (∫ κ, Ξ_hyp κ ^ 2 * P_hyp κ ∂μ_hyp) =
+      ∑' n, witnessTerm c φ n
+```
+
+Expected: `'KHS.Note.TheoremAPlus.theoremAPlus_main' depends on axioms: [propext, Classical.choice, Quot.sound]`
+
+Note: No hypothesis uses RH. The spectral representation, the explicit-formula evaluation and the existence of nu are proved on paper and by the certificate (C64, C61), not in Lean.
+
 ## Other results
 
 Each line names the file where its proof, certificate script or statement is to be read.
@@ -1538,6 +1664,8 @@ Each line names the file where its proof, certificate script or statement is to 
 | C60 | ANULIOS_EN.pdf, Part I (Theorem A) | `PROVEN-COMPUTER-ASSISTED` | For every admissible weight c (Weil's quadratic form with c in place of Lambda is nonnegative), the measure mu_c lives on the real zeros of Xi: supp mu_c is contained in {Xi = 0}. Without RH. | `ANULIOS_EN.pdf`<br>`ANULIOS_FR.pdf` | Proof on paper (Part I); its one numerical input is the positivity of p_R (C61). The final deduction is LEAN-CERTIFIED (C59). |
 | C61 | ANULIOS_EN.pdf, Part I, Sec. I.6 (positivity of the blind density p_R) | `PROVEN-COMPUTER-ASSISTED` | The blind density p_R on the arc [-pi/6, pi/6], the Fredholm deformation of the modular density p_mod = 2 pi sqrt(j)/|eta|^12, is positive. Certified condition: inf p~/p_mod >= 0.946043 > E = ||s||_inf + A M ||s||_2, with ||s||_inf <= C_S ||psi_res||_Y, ||s||_2 <= C_S2 ||psi_res||_Y, ||psi_res||_Y <= 5.29e-7, C_S <= 171.95, C_S2 <= 175.96; on 32 even Legendre modes, m_n <= 1.901237, ||Q K Pi|| <= 0.031129, ||K Q|| <= 0.382358, tau = ||Q K Pi|| + ||K Q|| <= 0.413487, M = m_n/(1 - m_n tau) <= 8.88994, A <= 750; hence A M <= 6667.5 and E <= 0.620703 (margin 0.325). | `theorem/certificates/core/README.md`<br>`theorem/certificates/operator_tail/README.md` | Interval (ball) arithmetic with Arb. Core of the density: theorem/certificates/core/; tail of the operator: theorem/certificates/operator_tail/. Each folder reruns on its own (see its README). |
 | C62 | ANULIOS_EN.pdf, Part I (Corollary) | `PROVEN-COMPUTER-ASSISTED` | C_inf is contained in {Lambda}: Lambda is the only possible admissible weight, with no growth hypothesis on c. Hence RH <=> Lambda in C_inf <=> C_inf nonempty <=> C_t nonempty for every window t > 0; the first and the last equivalence are unconditional, the middle one rests on Theorem A. With RH, a known result [Alp], C_inf = {Lambda}: the Anulios conjecture of the December paper (C25). | `ANULIOS_EN.pdf`<br>`ANULIOS_FR.pdf` | Without RH; same dependence as Theorem A (C60). Theta identity at defect and Hecke's level-one argument, where the completion Lambda_zeta(s) xi'/xi(s) = 2 xi'(s)/(s(s - 1)) sees no zero. |
+| C64 | THEOREM_A_PLUS_EN.pdf (Theorem A+) | `PROVEN-COMPUTER-ASSISTED` | The explicit operator H_t(c) = P_t[a(D) + 2|ch><ch| - sum_{2<=n<e^{2t}} c(n) n^{-1/2} (tau_{log n} + tau_{-log n})]P_t on L^2_even(-t, t), with a(xi) = Re psi(1/4 + i xi/2) - log pi, ch(x) = cosh(x/2) and tau_s the translation by s, is positive on every window t > 0 only for c = Lambda: only the primes carry it. Without RH. | `THEOREM_A_PLUS_EN.pdf`<br>`THEOREME_A_PLUS_FR.pdf` | Same dependence as Theorem A (C60): the positivity of p_R (C61). Even test functions only: no odd function, no growth hypothesis. The final deduction is LEAN-CERTIFIED (C63). |
+| C65 | THEOREM_A_PLUS_EN.pdf (Corollary of Theorem A+) | `PROVEN-COMPUTER-ASSISTED` | RH <=> H_t(Lambda) is positive for every t > 0 <=> some sequence c makes H_t(c) positive for every t <=> for every t > 0 some sequence c_t makes H_t(c_t) positive. A construction, on every window, of one sequence c_t whose operator is positive (two-stage form: core without the pole, then the pole) would give RH from this side; that construction is OPEN. | `THEOREM_A_PLUS_EN.pdf`<br>`THEOREME_A_PLUS_FR.pdf` | Same dependence as Theorem A+ (C64). |
 
 ## What is not claimed as proved
 
