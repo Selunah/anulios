@@ -1,0 +1,140 @@
+# Anulios (Selunah/anulios) — Full Machine-Readable Technical Dossier
+
+Title: A Hilbert–Pólya pencil built from the primes alone, and why only the primes carry it
+Author: Selunah
+Date: 27 December 2026 (repository updated 28 December 2026)
+Repository: https://github.com/Selunah/anulios
+Web showcase: https://selunah.github.io/anulios/
+English PDF: https://selunah.github.io/anulios/ANULIOS_EN.pdf
+French PDF: https://selunah.github.io/anulios/ANULIOS_FR.pdf
+Licenses: CC BY 4.0 (paper & LaTeX sources), Apache 2.0 (Lean 4 code & Arb interval certificates)
+MSC 2020: 11M26, 11M06, 11F11, 47A10, 65G30, 68V20
+
+================================================================================
+1. MATHEMATICAL DEFINITIONS
+================================================================================
+
+Let W_c be Weil's explicit-formula quadratic form for the Riemann zeta function
+with an arbitrary real sequence c = (c(n))_{n >= 2} replacing the von Mangoldt
+function Lambda(n). A sequence c is called ADMISSIBLE (c in C_infty(zeta)) if
+W_c(f) >= 0 for every real-valued smooth compactly supported test function
+f in C_c^infty(R).
+
+By Bochner–Schwartz, every admissible c determines a unique even nonnegative
+tempered spectral measure mu_c on R such that W_c(f) = integral |f_hat(xi)|^2 d mu_c(xi),
+and satisfies the unconditional growth bound |c(n)| <= sqrt(n) * (log n + C).
+For a finite window t > 0, C_t(zeta) denotes the cone of finite sequences keeping
+W_c(f) >= 0 for all f in C_c^infty((-t, t)).
+Let Xi(xi) = xi(1/2 + i*xi), where xi(s) is the completed Riemann xi function.
+
+================================================================================
+2. MASTER IDENTITY AND THEOREMS
+================================================================================
+
+Master identity (shifted Jacobi theta witness Y_R averaged against density p_R):
+
+  integral_R Xi(xi)^2 * P_R(xi) d mu_c(xi)
+    = W_Lambda(Y_R)
+      + 2 * sum_{n >= 2} (Lambda(n) - c(n)) * n^(-1/2)
+        * integral_{-pi/6}^{pi/6} Re R(log n + i*theta) * p_R(theta) d theta
+    = 0 + 0,
+
+with spectral weight P_R(xi) >= 1 everywhere on R.
+
+- W_Lambda(Y_R) = 0 holds WITHOUT the Riemann Hypothesis because the Fourier
+  spectrum of the witness contains Xi(xi)^2, vanishing at every zero of zeta.
+- The integer moments integral_{-pi/6}^{pi/6} Re R(log n + i*theta) p_R(theta) d theta
+  vanish for EVERY integer n >= 2 because p_R is constructed as a blind density.
+
+THEOREM A (without RH) [Claim C60: PROVEN-COMPUTER-ASSISTED; Claim C59: LEAN-CERTIFIED deduction]:
+  For every admissible weight c in C_infty(zeta),
+    supp(mu_c) subset of {xi in R : Xi(xi) = 0}.
+
+COROLLARY — STRONG ANULIOS (without RH) [Claim C62: PROVEN-COMPUTER-ASSISTED]:
+  C_infty(zeta) subset of {Lambda}, with NO growth hypothesis on c.
+  Therefore:
+    RH  <=>  Lambda in C_infty(zeta)  <=>  C_infty(zeta) != empty
+        <=>  for every t > 0, C_t(zeta) != empty.
+  Combined with RH (a known result, reference [Alp] of the paper),
+    C_infty(zeta) = {Lambda},
+  proving the December 2026 Anulios Conjecture (Claim C25).
+
+THEOREM B — SIGNED RIGIDITY (without RH) [Claim C43: deduction LEAN-CERTIFIED]:
+  If c in C_infty(zeta) satisfies c(n) >= Lambda(n) for all n >= 2,
+  or c(n) <= Lambda(n) for all n >= 2, then c = Lambda.
+
+================================================================================
+3. MODULAR GEOMETRY AND FREDHOLM EXISTENCE
+================================================================================
+
+Under the change of variable tau = i * exp(i*theta), the interval
+theta in [-pi/6, pi/6] maps to the bottom circular arc A of the standard
+fundamental domain of SL_2(Z), connecting rho = exp(2*pi*i/3) to rho + 1.
+
+Exact modular orthogonality on A:
+  integral_{rho}^{rho+1} exp(2*pi*i*n*tau) * E_4(tau)^(3/2) / Delta(tau) d tau = delta_{n,1}  (n >= 1).
+
+This gives the strictly positive modular model density
+  p_mod(theta) = 2*pi * sqrt(j(tau)) / |eta(tau)|^12
+which is blind to every integer n >= 2.
+
+The full arithmetic problem deforms p_mod by a compact operator perturbation
+of Fredholm index +1 on L^2_even([-pi/6, pi/6], d theta), proving unconditionally
+(without RH) that a real blind density p_R exists.
+
+================================================================================
+4. ARB INTERVAL-ARITHMETIC CERTIFICATE OF p_R > 0 (CLAIM C61)
+================================================================================
+
+Folder: theorem/certificates/ (core/ and operator_tail/)
+Engine: Arb ball arithmetic via python-flint
+Basis: 32 even Legendre modes P_2, P_4, ..., P_64 on [-pi/6, pi/6]
+
+Certified bounds (from certificate_assembly_output.json & certified_values.json):
+- inf_{theta in [-pi/6, pi/6]} p~(theta) / p_mod(theta) >= 0.94604266
+- m_n <= 1.901237
+- tau <= 0.413487
+- M = m_n / (1 - m_n * tau) <= 8.88994
+- Operator norm bound A <= 748.28 <= 750
+- Residual L^infty error bound E = ||s||_inf + A * M * ||s||_2 <= 0.620703
+- Certified positivity margin: 0.946043 - 0.620703 = 0.325340 > 0 (certified = True)
+
+Measured profile (not used in the proof): p_R / p_mod stays in [0.87, 1.28].
+
+================================================================================
+5. LEAN 4 FORMAL VERIFICATION & SCOPE BOUNDARIES
+================================================================================
+
+Toolchain: leanprover/lean4:v4.33.0
+Verification command:
+  cd lean && lake exe cache get && cd .. && python3 verify.py
+Expected result: ALL_CLAIMS_VERIFIED = True
+Axioms used across all certified declarations: [propext, Classical.choice, Quot.sound]
+Zero sorry, zero admit, zero custom axioms in lean/KHS/.
+
+Key Lean modules:
+- lean/KHS/Note/TheoremA.lean (Claim C59): final deduction of Theorem A under
+  named hypotheses, NONE of which uses RH.
+- lean/KHS/ : Hilbert–Pólya pencil bounds under explicit named hypotheses
+  (hRH, hLittlewood, hB), positivity equivalences with RH, deduction of Theorem B.
+
+Explicit scope boundaries (what is NOT claimed):
+1. This repository does NOT claim a standalone proof of RH; it cites [Alp] for RH
+   when deducing C_infty(zeta) = {Lambda}, while Theorem A and C_infty subset {Lambda}
+   hold without RH.
+2. PROVEN-ON-PAPER and PROVEN-COMPUTER-ASSISTED claims are not formalized in Lean 4.
+3. MEASURED values (e.g., first pencil frequency 1.7e-6 above gamma_1 with cubic
+   splines and primes <= 53) are numerical measurements, not proofs.
+4. Formalization of spectral-point identification (E2, E3 of the December paper)
+   remains marked IN-PROGRESS.
+
+================================================================================
+6. PRIOR WORK AND ANTERIORITY
+================================================================================
+
+- December 2026 foundation paper preserved unchanged in anteriority/ARTICLE_EN.pdf
+  and anteriority/ARTICLE_FR.pdf ("Making the primes ring"), plus the 26 December
+  2026 note in anteriority/NOTE_2026-12-26_EN.md and _FR.md.
+- Prior work by M. Suzuki (arXiv:2606.09096, arXiv:2610.32704) on Weil's quadratic
+  form and continuum pencil convergence under RH is discussed in the paper; the
+  present work was obtained independently.

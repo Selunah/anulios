@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anulios — A Hilbert–Pólya pencil built from the primes alone, and why only the primes carry it</title>
+  <meta name="description" content="Theorem A (without RH): for every admissible weight c in Weil's explicit formula, the spectral measure mu_c lives on the real zeros of Xi, so the von Mangoldt function Lambda is the only possible admissible weight. Modular SL_2(Z) density, Arb interval-arithmetic certificate, and Lean 4 formal verification.">
+  <meta name="keywords" content="Riemann zeta function, Hilbert-Polya operator, Weil explicit formula, Weil positivity, von Mangoldt function, admissible weights, Anulios theorem, modular forms, SL2(Z), Fredholm operators, interval arithmetic, Arb, Lean 4, Mathlib, formal verification">
+  <meta name="author" content="Selunah">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://selunah.github.io/anulios/">
+  <link rel="alternate" hreflang="en" href="https://selunah.github.io/anulios/">
+  <link rel="alternate" hreflang="fr" href="https://selunah.github.io/anulios/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://selunah.github.io/anulios/">
+
+  <!-- Google Scholar / Highwire Press metadata -->
+  <meta name="citation_title" content="A Hilbert–Pólya pencil built from the primes alone, and why only the primes carry it">
+  <meta name="citation_author" content="Selunah">
+  <meta name="citation_publication_date" content="2026/12/27">
+  <meta name="citation_online_date" content="2026/12/28">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://selunah.github.io/anulios/ANULIOS_EN.pdf">
+  <meta name="citation_abstract_html_url" content="https://selunah.github.io/anulios/">
+  <meta name="citation_keywords" content="Riemann zeta function; Hilbert-Pólya conjecture; Weil explicit formula; von Mangoldt function; modular forms; Fredholm operators; interval arithmetic; Lean 4">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Anulios — A Hilbert–Pólya pencil built from the primes alone, and why only the primes carry it">
+  <meta property="og:description" content="Without RH, Λ is the only weight that keeps Weil's quadratic form positive (C_∞ ⊂ {Λ}). Modular density on SL_2(Z), Arb interval certificate (margin 0.325), and Lean 4 formal verification.">
+  <meta property="og:url" content="https://selunah.github.io/anulios/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Anulios — Hilbert–Pólya pencil &amp; uniqueness of Λ in Weil's explicit formula">
+  <meta name="twitter:description" content="Theorem A without RH, modular density 2π√j/|η|^12 on the bottom arc of SL_2(Z), Arb certificate, and Lean 4 verification.">
+
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ScholarlyArticle",
+        "@id": "https://selunah.github.io/anulios/#paper",
+        "headline": "A Hilbert–Pólya pencil built from the primes alone, and why only the primes carry it",
+        "alternativeHeadline": "Anulios Theorem: uniqueness of the von Mangoldt weight in Weil's explicit formula without the Riemann Hypothesis",
+        "author": {
+          "@type": "Person",
+          "name": "Selunah",
+          "url": "https://github.com/Selunah"
+        },
+        "datePublished": "2026-12-27",
+        "dateModified": "2026-12-28",
+        "inLanguage": "en",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "url": "https://selunah.github.io/anulios/",
+        "encoding": {
+          "@type": "MediaObject",
+          "encodingFormat": "application/pdf",
+          "contentUrl": "https://selunah.github.io/anulios/ANULIOS_EN.pdf"
+        },
+        "about": [
+          "Riemann zeta function",
+          "Hilbert-Pólya conjecture",
+          "Weil explicit formula",
+          "von Mangoldt function",
+          "Modular forms for SL2(Z)",
+          "Fredholm operators",
+          "Interval arithmetic",
+          "Lean 4 formal verification"
+        ],
+        "keywords": "MSC 2020: 11M26, 11M06, 11F11, 47A10, 65G30, 68V20; Riemann zeta function; Hilbert-Pólya operator; Weil positivity; admissible weights; Anulios; Lean 4; Arb",
+        "abstract": "For every admissible weight c (a real sequence keeping Weil's quadratic form of the explicit formula nonnegative when replacing the von Mangoldt function), the spectral measure mu_c lives on the real zeros of Xi, without the Riemann Hypothesis (Theorem A). Consequently Lambda is the only possible admissible weight (C_infinity subset of {Lambda}) and RH is equivalent to the existence of an admissible weight on every finite window. The proof uses a theta witness shifted into the complex plane and averaged by a density p_R blind to every integer n >= 2, modeled by the modular density 2*pi*sqrt(j)/|eta|^12 on the bottom arc of the fundamental domain of SL_2(Z). Positivity of p_R is certified by Arb interval arithmetic (E <= 0.620703 < 0.946043, margin 0.325), and the final deduction is formally certified in Lean 4."
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://github.com/Selunah/anulios",
+        "name": "Selunah/anulios",
+        "codeRepository": "https://github.com/Selunah/anulios",
+        "programmingLanguage": ["Lean 4", "Python"],
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "author": {
+          "@type": "Person",
+          "name": "Selunah"
+        },
+        "description": "Lean 4 formalization, Arb interval-arithmetic certificates, paper sources, and reproducible verification script (verify.py) for the Anulios Hilbert-Pólya pencil and Theorem A."
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">ANULIOS · Selunah</a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="active" href="./">Overview</a>
+        <a href="faq.html">FAQ</a>
+        <a href="fr/">Français</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/Selunah/anulios">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Analytic Number Theory · Modular Forms · Lean 4 &amp; Arb Verification</p>
+      <h1>A Hilbert–Pólya pencil built from the primes alone, and why only the primes carry it</h1>
+      <p class="subtitle">
+        <strong>Theorem (without the Riemann Hypothesis).</strong> The von Mangoldt function $\Lambda$ is the only weight that keeps Weil's quadratic form nonnegative: no sequence other than the primes can carry this operator.
+      </p>
+      <div class="meta-row">
+        <span><strong>Author:</strong> Selunah</span>
+        <span><strong>Date:</strong> 27 December 2026</span>
+        <span><strong>MSC 2020:</strong> 11M26, 11M06, 11F11, 47A10, 65G30, 68V20</span>
+        <span class="pill green">Lean 4 · 0 sorry</span>
+        <span class="pill amber">Arb Certificate · margin 0.325</span>
+      </div>
+
+      <div class="eq-box" role="region" aria-label="Master identity of Theorem A">
+        $$\int_{\mathbb R}\Xi(\xi)^2\,\mathcal P_R(\xi)\,d\mu_c(\xi) \;=\; \underbrace{W_\Lambda(Y_R)}_{=\,0} \;+\; 2\sum_{n\ge2}\bigl(\Lambda(n)-c(n)\bigr)\,n^{-1/2}\underbrace{\int_{-\pi/6}^{\pi/6}\mathrm{Re}\,R(\log n+i\theta)\,p_R(\theta)\,d\theta}_{=\,0\ \text{for every}\ n\,\ge\,2}$$
+        <p class="eq-caption">
+          Master identity behind Theorem A: on the left, the spectral measure $\mu_c$ weighted by $\Xi(\xi)^2 \mathcal P_R(\xi)$ with $\mathcal P_R \ge 1$; on the right, both terms vanish unconditionally without the Riemann Hypothesis.
+        </p>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn primary" href="ANULIOS_EN.pdf">Download Paper (EN PDF, 42 p.)</a>
+        <a class="btn" href="ANULIOS_FR.pdf">Version française (FR PDF, 43 p.)</a>
+        <a class="btn" href="https://github.com/Selunah/anulios">Source Code &amp; Proofs on GitHub</a>
+        <a class="btn" href="faq.html">Technical FAQ</a>
+        <a class="btn" href="llms.txt">AI / LLM Summary (llms.txt)</a>
+      </div>
+    </section>
+
+    <section class="card" id="results">
+      <h2>Main Results (Exact Status)</h2>
+      <div class="theorem-box">
+        <p><strong>Theorem A (without the Riemann Hypothesis)</strong> — <em>Claim C60 (PROVEN-COMPUTER-ASSISTED); final deduction Claim C59 (LEAN-CERTIFIED).</em><br>
+        For every admissible weight $c \in \mathcal C_\infty(\zeta)$ (a real sequence keeping Weil's quadratic form $W_c(f) \ge 0$ for all real $f \in C_c^\infty(\mathbb R)$), its Bochner–Schwartz spectral measure $\mu_c$ is supported on the real zeros of $\Xi$:
+        $$\operatorname{supp}\mu_c \subset \{\xi \in \mathbb R : \Xi(\xi) = 0\}.$$</p>
+      </div>
+      <div class="theorem-box">
+        <p><strong>Corollary — Strong Anulios (without the Riemann Hypothesis)</strong> — <em>Claim C62 (PROVEN-COMPUTER-ASSISTED).</em><br>
+        $\Lambda$ is the unique possible admissible weight, with no growth hypothesis on $c$:
+        $$\mathcal C_\infty(\zeta) \subset \{\Lambda\}, \qquad \mathrm{RH} \iff \Lambda \in \mathcal C_\infty(\zeta) \iff \mathcal C_\infty(\zeta) \neq \emptyset \iff \forall\, t > 0,\ \mathcal C_t(\zeta) \neq \emptyset.$$
+        Combined with RH (a known result, reference <code>[Alp]</code> of the paper), $\mathcal C_\infty(\zeta) = \{\Lambda\}$: this proves the December 2026 <strong>Anulios Conjecture</strong> (Claim C25).</p>
+      </div>
+      <div class="theorem-box">
+        <p><strong>Theorem B — Signed Rigidity (without the Riemann Hypothesis)</strong> — <em>Claim C43 (deduction LEAN-CERTIFIED).</em><br>
+        If $c$ is admissible and $c(n) \ge \Lambda(n)$ for all $n \ge 2$, or $c(n) \le \Lambda(n)$ for all $n \ge 2$, then $c = \Lambda$.</p>
+      </div>
+      <p>
+        <strong>The Hilbert–Pólya Pencil (December 2026 paper, preserved in <code>anteriority/</code>):</strong>
+        From the primes alone, with no zero of $\zeta$ entering the construction, finite generalized eigenvalue problems $A v = \omega^2 M v$ produce eigenfrequencies descending onto the ordinates $\gamma_k$ of the zeta zeros. With cubic splines and primes up to $53$, the first frequency lies $1.7 \times 10^{-6}$ above $\gamma_1$ (<em>MEASURED</em>).
+      </p>
+    </section>
+
+    <section class="card" id="modular">
+      <h2>Why the Blind Density Exists: Modular Geometry of $\mathrm{SL}_2(\mathbb Z)$</h2>
+      <p>
+        Setting $\tau = i e^{i\theta}$, the interval $\theta \in [-\pi/6, \pi/6]$ parameterizes the bottom circular arc $\mathcal A$ of the fundamental domain of $\mathrm{SL}_2(\mathbb Z)$, running from $\rho = e^{2\pi i/3}$ to $\rho + 1 = e^{\pi i/3}$. On this arc, the modular identity
+      </p>
+      <div class="eq-box">
+        $$\int_{\rho}^{\rho+1} e^{2\pi i n \tau}\,\frac{E_4(\tau)^{3/2}}{\Delta(\tau)}\,d\tau \;=\; \delta_{n,1} \qquad (n \ge 1)$$
+      </div>
+      <p>
+        yields an explicit positive model density $p_{\mathrm{mod}}(\theta) = 2\pi\sqrt{j(\tau)}/|\eta(\tau)|^{12}$ that is strictly blind to every integer $n \ge 2$. The arithmetic witness deforms this modular model via a compact perturbation of Fredholm index $+1$ on $L^2_{\mathrm{even}}([-\pi/6, \pi/6], d\theta)$, proving unconditionally (without RH) that a real blind density $p_R$ exists.
+      </p>
+      <p>
+        The single computer-assisted step (<strong>Claim C61</strong>) certifies $p_R(\theta) > 0$ on $[-\pi/6, \pi/6]$ in rigorous <code>Arb</code> ball arithmetic on 32 even Legendre modes ($P_2, \dots, P_{64}$):
+      </p>
+      <ul>
+        <li>$\inf_{\theta} \tilde p(\theta) / p_{\mathrm{mod}}(\theta) \ge 0.946043$,</li>
+        <li>Rigorous $L^\infty$ defect bound $E = \|s\|_\infty + A M \|s\|_2 \le 0.620703$ (with $m_n \le 1.901237$, $\tau \le 0.413487$, $M \le 8.88994$, $A \le 750$),</li>
+        <li><strong>Certified positivity margin: $0.325340 > 0$</strong> (<code>certified = True</code>).</li>
+      </ul>
+    </section>
+
+    <section class="card" id="status">
+      <h2>Transparency Table: How Every Claim Is Established</h2>
+      <p>Every statement in the repository carries an explicit status in <a href="https://github.com/Selunah/anulios/blob/main/CLAIMS.md"><code>CLAIMS.md</code></a> and <a href="https://github.com/Selunah/anulios/blob/main/claims.json"><code>claims.json</code></a>. Measured numbers are never presented as proofs.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Status</th>
+            <th>Location</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Hilbert–Pólya pencil &amp; Anulios bounds (under named <code>hRH</code>), positivity equivalences, deduction of Theorem B, final deduction of Theorem A (no RH)</td>
+            <td><span class="pill green">LEAN-CERTIFIED</span></td>
+            <td><code>lean/KHS/</code> &amp; <code>lean/KHS/Note/TheoremA.lean</code> (axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>)</td>
+          </tr>
+          <tr>
+            <td>Shifted theta witnesses, modular $\mathrm{SL}_2(\mathbb Z)$ model, Fredholm index $+1$ existence of $p_R$, Theorem B, Theorem A up to $p_R &gt; 0$, Corollary $\mathcal C_\infty \subset \{\Lambda\}$</td>
+            <td><span class="pill">PROVEN-ON-PAPER</span></td>
+            <td><code>ANULIOS_EN.pdf</code>, <code>theorem/sources/</code>, <code>proofs/</code></td>
+          </tr>
+          <tr>
+            <td>Positivity of $p_R$ on $[-\pi/6, \pi/6]$ (Claim C61); dominated direction of Theorem B; finite positivity regions without RH</td>
+            <td><span class="pill amber">PROVEN-COMPUTER-ASSISTED</span></td>
+            <td><code>theorem/certificates/core/</code> &amp; <code>theorem/certificates/operator_tail/</code> (Arb / <code>python-flint</code>)</td>
+          </tr>
+          <tr>
+            <td>Eigenvalue accuracy ($1.7\times 10^{-6}$ above $\gamma_1$ with primes $\le 53$), profile $p_R/p_{\mathrm{mod}} \in [0.87, 1.28]$</td>
+            <td><span class="pill">MEASURED</span></td>
+            <td><code>numerics/</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="verify">
+      <h2>Independent Verification (One Command)</h2>
+      <p>No statement marked <code>LEAN-CERTIFIED</code> asks anyone to take the author's word for it. With <code>elan</code> (Lean 4.33.0 pinned in <code>lean/lean-toolchain</code>) and Python 3:</p>
+      <pre><code>git clone https://github.com/Selunah/anulios.git
+cd anulios/lean
+lake exe cache get
+cd ..
+python3 verify.py</code></pre>
+      <p>
+        <code>verify.py</code> rebuilds the Lean project, scans <code>lean/KHS/</code> for any <code>sorry</code>, <code>admit</code>, or custom <code>axiom</code>, runs <code>#print axioms</code> on every certified declaration, checks verbatim statement matching and SHA-256 hashes in <code>claims.json</code>, and ends with <code>ALL_CLAIMS_VERIFIED = True</code>.
+      </p>
+      <p>
+        To independently reproduce the <code>Arb</code> interval-arithmetic certificate for $p_R > 0$, follow the step-by-step instructions in
+        <a href="https://github.com/Selunah/anulios/tree/main/theorem/certificates/core"><code>theorem/certificates/core/</code></a> and
+        <a href="https://github.com/Selunah/anulios/tree/main/theorem/certificates/operator_tail"><code>theorem/certificates/operator_tail/</code></a>.
+      </p>
+    </section>
+
+    <section class="card" id="cite">
+      <h2>How to Cite &amp; Machine-Readable Resources</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h3>For Researchers</h3>
+          <p>Use <a href="https://github.com/Selunah/anulios/blob/main/CITATION.cff"><code>CITATION.cff</code></a> (GitHub "Cite this repository" button) or BibTeX:</p>
+          <pre><code>@misc{selunah2026anulios,
+  author = {Selunah},
+  title  = {A Hilbert--P\'olya pencil built from the primes alone, and why only the primes carry it},
+  year   = {2026},
+  month  = dec,
+  url    = {https://github.com/Selunah/anulios}
+}</code></pre>
+        </div>
+        <div class="mini-card">
+          <h3>For AI Assistants &amp; Indexers</h3>
+          <ul>
+            <li><a href="llms.txt"><code>llms.txt</code></a> — concise AI-readable index</li>
+            <li><a href="llms-full.txt"><code>llms-full.txt</code></a> — full structured technical dossier</li>
+            <li><a href="https://github.com/Selunah/anulios/blob/main/AGENTS.md"><code>AGENTS.md</code></a> — repository verification guide</li>
+            <li><a href="https://github.com/Selunah/anulios/blob/main/claims.json"><code>claims.json</code></a> — machine-readable claim registry</li>
+            <li><a href="faq.html">Technical FAQ</a> — exact answers &amp; scope boundaries</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div><strong>Selunah</strong> · Paper &amp; sources: CC BY 4.0 · Code &amp; certificates: Apache 2.0</div>
+      <div><a href="fr/">Version française</a> · <a href="faq.html">FAQ</a> · <a href="https://github.com/Selunah/anulios">GitHub</a></div>
+    </footer>
+  </main>
+</body>
+</html>

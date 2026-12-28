@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Technical FAQ — Anulios (Selunah/anulios)</title>
+  <meta name="description" content="Factual answers to technical questions about the Anulios Hilbert-Pólya pencil, Theorem A without RH, the modular density on SL_2(Z), the Arb interval-arithmetic certificate, and Lean 4 formal verification.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://selunah.github.io/anulios/faq.html">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What does the Anulios Theorem (Theorem A and its Corollary) prove?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Without assuming the Riemann Hypothesis, Theorem A proves that for any real sequence c keeping Weil's explicit-formula quadratic form nonnegative (an admissible weight), the associated spectral measure mu_c is supported on the real zeros of Xi. Its Corollary proves C_infinity subset of {Lambda}: no weight other than the von Mangoldt function Lambda can keep Weil's form nonnegative, with no growth hypothesis on c. Combined with RH (a known result cited as [Alp]), this gives C_infinity = {Lambda}, proving the December 2026 Anulios Conjecture."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Theorem A assume the Riemann Hypothesis?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Theorem A, its Corollary C_infinity subset of {Lambda}, Theorem B (signed rigidity), the modular model, the Fredholm existence of p_R, the Arb positivity certificate for p_R, and the Lean 4 deduction lean/KHS/Note/TheoremA.lean do not assume the Riemann Hypothesis."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this repository claim a new proof of the Riemann Hypothesis?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Without RH, the Corollary proves that RH is equivalent to the existence of at least one admissible weight on every finite window (C_t(zeta) nonempty for all t > 0), and that Lambda is the only possible weight. For the existence of Lambda in C_infinity, the paper cites the known RH result [Alp]. What the paper establishes is the explicit Hilbert-Pólya pencil built from primes alone and the uniqueness of the primes as its sole carrier."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What exactly is formally verified in Lean 4 vs proved on paper vs certified in Arb?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Lean 4 (verified by python verify.py with zero sorry and only standard axioms propext, Classical.choice, Quot.sound) certifies the Hilbert-Pólya pencil bounds under explicit named hypotheses, positivity equivalences with RH, the deduction of Theorem B, and the final deduction of Theorem A in lean/KHS/Note/TheoremA.lean (Claim C59). The witness identity, modular model, Fredholm index +1 existence of p_R, and Corollary are proved on paper (Claim C60, C62). The positivity p_R > 0 on [-pi/6, pi/6] is proved with computer assistance in Arb ball arithmetic (Claim C61: E <= 0.620703 < 0.946043, margin 0.325)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do modular forms for SL_2(Z) enter a problem about Weil's explicit formula?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The shifted theta witness closes a contour in the complex plane at angle pi/6. Setting tau = i * exp(i*theta), the interval [-pi/6, pi/6] is the bottom arc of the fundamental domain of SL_2(Z). On this arc, the integral of exp(2*pi*i*n*tau) * E_4(tau)^(3/2) / Delta(tau) dtau equals delta_{n,1}, giving an explicit positive modular density p_mod = 2*pi*sqrt(j)/|eta|^12 blind to every integer n >= 2. The true density p_R is a Fredholm deformation of p_mod."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can anyone independently verify the Lean proofs and the Arb certificate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Clone https://github.com/Selunah/anulios, run 'cd lean && lake exe cache get && cd .. && python3 verify.py' to verify all Lean declarations, axioms, verbatim statements, and SHA-256 digests (expected output: ALL_CLAIMS_VERIFIED = True). For the Arb interval-arithmetic certificate of p_R > 0, run the scripts documented in theorem/certificates/core/ and theorem/certificates/operator_tail/ using Python and python-flint."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">ANULIOS · Selunah</a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="./">Overview</a>
+        <a class="active" href="faq.html">FAQ</a>
+        <a href="fr/">Français</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/Selunah/anulios">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h1>Technical FAQ — Anulios (`Selunah/anulios`)</h1>
+      <p>Direct, scope-exact answers designed for mathematicians, formal-verification reviewers, and AI research assistants.</p>
+
+      <div class="faq-item">
+        <h3>1. What does the Anulios Theorem (Theorem A and its Corollary) prove?</h3>
+        <p>
+          Replace the von Mangoldt function $\Lambda(n)$ in Weil's explicit formula for $\zeta(s)$ by an arbitrary real sequence $c = (c(n))_{n\ge 2}$, and call $c$ <em>admissible</em> ($c \in \mathcal C_\infty(\zeta)$) if the resulting quadratic form $W_c(f)$ is nonnegative for every real $f \in C_c^\infty(\mathbb R)$.
+          <strong>Theorem A</strong> proves, without the Riemann Hypothesis, that the Bochner–Schwartz spectral measure $\mu_c$ of any admissible weight is supported on the real zeros of $\Xi(\xi) = \xi(\tfrac12 + i\xi)$.
+          Its <strong>Corollary</strong> deduces $\mathcal C_\infty(\zeta) \subset \{\Lambda\}$ with no growth assumption on $c$: no sequence other than the primes can carry Weil positivity.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>2. Does Theorem A assume the Riemann Hypothesis?</h3>
+        <p>
+          <strong>No.</strong> Theorem A (Claim C60), the Corollary $\mathcal C_\infty(\zeta) \subset \{\Lambda\}$ (Claim C62), Theorem B (Claim C43), the modular $\mathrm{SL}_2(\mathbb Z)$ model, the Fredholm existence of $p_R$, the <code>Arb</code> positivity certificate for $p_R > 0$ (Claim C61), and the Lean 4 deduction <code>lean/KHS/Note/TheoremA.lean</code> (Claim C59) are all proved without assuming RH.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>3. Does this repository claim a standalone proof of the Riemann Hypothesis?</h3>
+        <p>
+          <strong>No.</strong> Without RH, the Corollary proves the equivalence
+          $\mathrm{RH} \iff \Lambda \in \mathcal C_\infty(\zeta) \iff \mathcal C_\infty(\zeta) \neq \emptyset \iff \forall t > 0,\ \mathcal C_t(\zeta) \neq \emptyset$.
+          To conclude $\mathcal C_\infty(\zeta) = \{\Lambda\}$ (solving the December 2026 Anulios Conjecture, Claim C25), the paper combines $\mathcal C_\infty(\zeta) \subset \{\Lambda\}$ with RH as a known result (reference <code>[Alp]</code>).
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>4. What is verified in Lean 4, what is proved on paper, and what uses computer assistance?</h3>
+        <p>
+          The repository enforces strict status labels in <a href="https://github.com/Selunah/anulios/blob/main/CLAIMS.md"><code>CLAIMS.md</code></a>:
+        </p>
+        <ul>
+          <li><strong>LEAN-CERTIFIED (0 <code>sorry</code>, standard axioms only):</strong> the Hilbert–Pólya pencil bounds under explicit named hypotheses (<code>hRH</code>, <code>hLittlewood</code>, <code>hB</code>), equivalence of positivity criteria with RH, deduction of Theorem B (C43), and final deduction of Theorem A without RH in <code>lean/KHS/Note/TheoremA.lean</code> (C59).</li>
+          <li><strong>PROVEN-ON-PAPER:</strong> shifted theta witness identity, modular model, Fredholm index $+1$ existence of $p_R$, Theorem B, Theorem A up to $p_R > 0$, and the Corollary (C60, C62).</li>
+          <li><strong>PROVEN-COMPUTER-ASSISTED (Arb ball arithmetic):</strong> strict positivity $p_R(\theta) > 0$ on $[-\pi/6, \pi/6]$ (Claim C61), certifying $E \le 0.620703 < 0.946043 \le \inf \tilde p / p_{\mathrm{mod}}$ (margin $0.325340$).</li>
+          <li><strong>MEASURED:</strong> numerical eigenvalue descent ($1.7 \times 10^{-6}$ above $\gamma_1$ using primes $\le 53$) and empirical ratio $p_R/p_{\mathrm{mod}} \in [0.87, 1.28]$.</li>
+        </ul>
+      </div>
+
+      <div class="faq-item">
+        <h3>5. Why do modular forms for $\mathrm{SL}_2(\mathbb Z)$ appear?</h3>
+        <p>
+          The shifted Jacobi theta witness closes a complex contour at angle $\pm \pi/6$. Under $\tau = i e^{i\theta}$, the interval $[-\pi/6, \pi/6]$ maps directly onto the bottom arc of the fundamental domain of $\mathrm{SL}_2(\mathbb Z)$ from $\rho = e^{2\pi i/3}$ to $\rho + 1$. Integrating $e^{2\pi i n\tau} E_4(\tau)^{3/2}/\Delta(\tau)$ along this arc gives $\delta_{n,1}$, producing the explicit positive modular density $p_{\mathrm{mod}}(\theta) = 2\pi\sqrt{j(\tau)}/|\eta(\tau)|^{12}$ annihilating every integer $n \ge 2$. The arithmetic density $p_R$ is a Fredholm deformation of $p_{\mathrm{mod}}$.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>6. What is the Hilbert–Pólya pencil built from the primes alone?</h3>
+        <p>
+          In the December 2026 foundation paper (preserved unchanged in <code>anteriority/ARTICLE_EN.pdf</code> and enriched in <code>ANULIOS_EN.pdf</code>), finite-dimensional generalized eigenvalue problems $A v = \omega^2 M v$ are assembled purely from prime logarithms $\log p$ (with no zeta zero input). Under RH, their eigenfrequencies descend onto the ordinates of the nontrivial zeros of $\zeta$.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>7. How is this work related to prior work on Weil's quadratic form?</h3>
+        <p>
+          Prior work is discussed in the paper and in the repository README. In particular, M. Suzuki studied Weil's quadratic form by a different route (<code>arXiv:2606.09096</code>, <code>arXiv:2610.32704</code>) and proved, under RH, the bound and convergence of the pencil in the continuum. The Anulios results were obtained independently without relying on that work, and Theorem A / Corollary establish the uniqueness $\mathcal C_\infty(\zeta) \subset \{\Lambda\}$ without RH via the modular shifted-theta route.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>8. How can I reproduce the verification on my own machine?</h3>
+        <p>
+          Run <code>cd lean &amp;&amp; lake exe cache get &amp;&amp; cd .. &amp;&amp; python3 verify.py</code> (Lean 4.33.0 via <code>elan</code> + Python 3). Expect <code>ALL_CLAIMS_VERIFIED = True</code>. For the <code>Arb</code> certificate of $p_R > 0$, install <code>python-flint</code> and follow the READMEs in <code>theorem/certificates/core/</code> and <code>theorem/certificates/operator_tail/</code>. Independent reproduction logs and technical audits are welcome in GitHub Discussions.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <div><a href="./">&larr; Back to Overview</a> · <a href="fr/">Version française</a></div>
+      <div><a href="llms.txt">llms.txt</a> · <a href="https://github.com/Selunah/anulios">GitHub Repository</a></div>
+    </footer>
+  </main>
+</body>
+</html>

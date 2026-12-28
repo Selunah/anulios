@@ -1,0 +1,45 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Anulios",
+  "description": "A Hilbert–Pólya pencil built from the primes alone, and why only the primes carry it. Lean 4 formalization, Arb interval-arithmetic certificates for the positivity of the blind modular-deformed density p_R, paper sources, and reproducible verification script (verify.py).",
+  "codeRepository": "https://github.com/Selunah/anulios",
+  "url": "https://selunah.github.io/anulios/",
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-28",
+  "license": [
+    "https://spdx.org/licenses/Apache-2.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "programmingLanguage": [
+    "Lean 4",
+    "Python"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Selunah",
+      "url": "https://github.com/Selunah"
+    }
+  ],
+  "keywords": [
+    "Riemann zeta function",
+    "Hilbert-Pólya conjecture",
+    "Weil explicit formula",
+    "Weil positivity",
+    "von Mangoldt function",
+    "admissible weights",
+    "Anulios",
+    "modular forms",
+    "SL2(Z)",
+    "Fredholm operators",
+    "interval arithmetic",
+    "Arb",
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "MSC 11M26",
+    "MSC 11M06",
+    "MSC 11F11"
+  ]
+}

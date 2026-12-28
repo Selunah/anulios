@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# Explicitly welcome AI search and scholarly crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://selunah.github.io/anulios/sitemap.xml

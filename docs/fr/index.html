@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anulios — Un pinceau de Hilbert–Pólya construit à partir des seuls nombres premiers, et pourquoi seuls les premiers le portent</title>
+  <meta name="description" content="Théorème A (sans hypothèse de Riemann) : pour tout poids admissible c dans la formule explicite de Weil, la mesure spectrale mu_c vit sur les zéros réels de Xi ; la fonction de von Mangoldt Lambda est l'unique poids admissible possible. Densité modulaire SL_2(Z), certificat Arb et vérification Lean 4.">
+  <meta name="keywords" content="fonction zêta de Riemann, opérateur de Hilbert-Pólya, formule explicite de Weil, positivité de Weil, fonction de von Mangoldt, poids admissibles, théorème d'Anulios, formes modulaires, SL2(Z), opérateurs de Fredholm, arithmétique d'intervalles, Arb, Lean 4, vérification formelle">
+  <meta name="author" content="Selunah">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://selunah.github.io/anulios/fr/">
+  <link rel="alternate" hreflang="en" href="https://selunah.github.io/anulios/">
+  <link rel="alternate" hreflang="fr" href="https://selunah.github.io/anulios/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://selunah.github.io/anulios/">
+
+  <!-- Métadonnées Google Scholar / Highwire Press -->
+  <meta name="citation_title" content="Un pinceau de Hilbert–Pólya construit à partir des seuls nombres premiers, et pourquoi seuls les premiers le portent">
+  <meta name="citation_author" content="Selunah">
+  <meta name="citation_publication_date" content="2026/12/27">
+  <meta name="citation_online_date" content="2026/12/28">
+  <meta name="citation_language" content="fr">
+  <meta name="citation_pdf_url" content="https://selunah.github.io/anulios/ANULIOS_FR.pdf">
+  <meta name="citation_abstract_html_url" content="https://selunah.github.io/anulios/fr/">
+
+  <!-- Open Graph / Twitter Card -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Anulios — Un pinceau de Hilbert–Pólya issu des premiers, et unicité de Λ sans RH">
+  <meta property="og:description" content="Sans l'hypothèse de Riemann, Λ est l'unique poids admissible dans la forme de Weil (C_∞ ⊂ {Λ}). Densité modulaire SL_2(Z), certificat Arb et Lean 4.">
+  <meta property="og:url" content="https://selunah.github.io/anulios/fr/">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">ANULIOS · Selunah</a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="../">English</a>
+        <a class="active" href="./">Français</a>
+        <a href="../faq.html">FAQ (EN)</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="https://github.com/Selunah/anulios">Dépôt GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Théorie analytique des nombres · Formes modulaires · Lean 4 &amp; Arb</p>
+      <h1>Un pinceau de Hilbert–Pólya construit à partir des seuls nombres premiers, et pourquoi seuls les premiers le portent</h1>
+      <p class="subtitle">
+        <strong>Théorème (sans l'hypothèse de Riemann).</strong> La fonction de von Mangoldt $\Lambda$ est le seul poids qui garde positive la forme quadratique de Weil : aucune autre suite que les nombres premiers ne peut porter cet opérateur.
+      </p>
+      <div class="meta-row">
+        <span><strong>Auteur :</strong> Selunah</span>
+        <span><strong>Date :</strong> 27 décembre 2026</span>
+        <span><strong>MSC 2020 :</strong> 11M26, 11M06, 11F11, 47A10, 65G30, 68V20</span>
+        <span class="pill green">Lean 4 · 0 sorry</span>
+        <span class="pill amber">Certificat Arb · marge 0,325</span>
+      </div>
+
+      <div class="eq-box">
+        $$\int_{\mathbb R}\Xi(\xi)^2\,\mathcal P_R(\xi)\,d\mu_c(\xi) \;=\; \underbrace{W_\Lambda(Y_R)}_{=\,0} \;+\; 2\sum_{n\ge2}\bigl(\Lambda(n)-c(n)\bigr)\,n^{-1/2}\underbrace{\int_{-\pi/6}^{\pi/6}\mathrm{Re}\,R(\log n+i\theta)\,p_R(\theta)\,d\theta}_{=\,0\ \text{pour tout}\ n\,\ge\,2}$$
+        <p class="eq-caption">
+          Identité maîtresse du Théorème A : à gauche, la mesure spectrale $\mu_c$ pondérée par $\Xi(\xi)^2\mathcal P_R(\xi)$ avec $\mathcal P_R \ge 1$ ; à droite, les deux termes s'annulent inconditionnellement sans hypothèse de Riemann.
+        </p>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn primary" href="../ANULIOS_FR.pdf">Télécharger le texte (PDF FR, 43 p.)</a>
+        <a class="btn" href="../ANULIOS_EN.pdf">English paper (PDF EN, 42 p.)</a>
+        <a class="btn" href="https://github.com/Selunah/anulios">Code source &amp; preuves sur GitHub</a>
+        <a class="btn" href="../faq.html">FAQ technique (EN)</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Résultats principaux</h2>
+      <div class="theorem-box">
+        <p><strong>Théorème A (sans hypothèse de Riemann)</strong> — <em>C60 (démontré avec l'aide de l'ordinateur) ; déduction finale C59 (certifiée Lean 4).</em><br>
+        Pour tout poids admissible $c \in \mathcal C_\infty(\zeta)$, la mesure spectrale $\mu_c$ vit sur les zéros réels de $\Xi$ :
+        $$\operatorname{supp}\mu_c \subset \{\xi \in \mathbb R : \Xi(\xi) = 0\}.$$</p>
+      </div>
+      <div class="theorem-box">
+        <p><strong>Corollaire — Anulios fort (sans hypothèse de Riemann)</strong> — <em>C62 (même dépendance que le Théorème A).</em><br>
+        $\Lambda$ est le seul poids admissible possible, sans hypothèse de croissance sur $c$ :
+        $$\mathcal C_\infty(\zeta) \subset \{\Lambda\}, \qquad \mathrm{RH} \iff \Lambda \in \mathcal C_\infty(\zeta) \iff \mathcal C_\infty(\zeta) \neq \emptyset \iff \forall\, t > 0,\ \mathcal C_t(\zeta) \neq \emptyset.$$
+        Avec l'hypothèse de Riemann (résultat connu, référence <code>[Alp]</code>), on obtient $\mathcal C_\infty(\zeta) = \{\Lambda\}$ : la <strong>Conjecture d'Anulios</strong> de décembre 2026 (C25) est démontrée.</p>
+      </div>
+      <div class="theorem-box">
+        <p><strong>Théorème B — Rigidité signée (sans hypothèse de Riemann)</strong> — <em>C43 (déduction certifiée Lean 4).</em><br>
+        Un poids admissible qui domine $\Lambda$, ou qui est dominé par lui, est nécessairement $\Lambda$.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Origine modulaire &amp; certificat en arithmétique d'intervalles</h2>
+      <p>
+        Avec $\tau = i e^{i\theta}$, l'intervalle $\theta \in [-\pi/6, \pi/6]$ parcourt l'arc inférieur $\mathcal A$ du domaine fondamental de $\mathrm{SL}_2(\mathbb Z)$, de $\rho$ à $\rho + 1$. L'identité modulaire $\int_\rho^{\rho+1} e^{2\pi i n\tau} E_4(\tau)^{3/2}/\Delta(\tau)\,d\tau = \delta_{n,1}$ fournit une densité modèle explicite $p_{\mathrm{mod}}(\theta) = 2\pi\sqrt{j(\tau)}/|\eta(\tau)|^{12}$ aveugle à tout entier $n \ge 2$. La densité réelle $p_R$ en est une déformation de Fredholm d'indice $+1$.
+      </p>
+      <p>
+        L'unique étape assistée par ordinateur (<strong>C61</strong>) certifie $p_R > 0$ sur $[-\pi/6, \pi/6]$ en arithmétique de boules <code>Arb</code> sur 32 modes pairs de Legendre :
+        $E = \|s\|_\infty + AM\|s\|_2 \le 0{,}620703 < 0{,}946043 \le \inf \tilde p/p_{\mathrm{mod}}$, soit une <strong>marge certifiée de $0{,}325340$</strong>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Vérification indépendante</h2>
+      <pre><code>git clone https://github.com/Selunah/anulios.git
+cd anulios/lean
+lake exe cache get
+cd ..
+python3 verify.py</code></pre>
+      <p>
+        Le script reconstruit le projet Lean 4.33.0, vérifie l'absence totale de <code>sorry</code>, <code>admit</code> et d'axiomes non standards (seuls <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> sont utilisés), contrôle les énoncés verbatim et les empreintes SHA-256 de <code>claims.json</code>, et termine par <code>ALL_CLAIMS_VERIFIED = True</code>. Les scripts du certificat <code>Arb</code> sont documentés dans <a href="https://github.com/Selunah/anulios/tree/main/theorem/certificates"><code>theorem/certificates/</code></a>.
+      </p>
+    </section>
+
+    <footer>
+      <div><strong>Selunah</strong> · Texte &amp; sources : CC BY 4.0 · Code &amp; certificats : Apache 2.0</div>
+      <div><a href="../">English version</a> · <a href="../faq.html">FAQ</a> · <a href="https://github.com/Selunah/anulios">GitHub</a></div>
+    </footer>
+  </main>
+</body>
+</html>
