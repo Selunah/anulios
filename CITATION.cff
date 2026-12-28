@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "A Hilbert–Pólya pencil built from the primes alone, and why only the primes carry it"
+authors:
+  - alias: "Selunah"
+date-released: 2026-12-27
+repository-code: "https://github.com/Selunah/anulios"
+url: "https://github.com/Selunah/anulios"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+abstract: >-
+  For every admissible weight c (a real sequence that keeps Weil's quadratic form of the
+  explicit formula nonnegative when it replaces the von Mangoldt function), the measure
+  mu_c lives on the real zeros of Xi, without the Riemann hypothesis (Theorem A). Hence
+  Lambda is the only possible admissible weight, and RH is equivalent to the existence of
+  an admissible weight (Corollary); with RH, a known result, only the primes carry the
+  Anulios operator. The proof rests on a theta witness shifted into the complex plane and
+  averaged by a density blind to every integer n >= 2, whose model is the modular density
+  2 pi sqrt(j)/|eta|^12 on the bottom arc of the fundamental domain of SL_2(Z); its
+  positivity is certified by interval arithmetic, and the final deduction is checked in
+  Lean 4. The repository also contains the December 2026 paper: a Hilbert–Pólya pencil
+  built from the primes alone, whose frequencies descend onto the zeros of zeta.
+keywords:
+  - Riemann zeta function
+  - zeros of the zeta function
+  - Riemann hypothesis
+  - Weil explicit formula
+  - Weil positivity criterion
+  - Hilbert–Pólya conjecture
+  - prime numbers
+  - von Mangoldt function
+  - admissible weights
+  - theta function
+  - modular forms
+  - Fredholm operators
+  - interval arithmetic
+  - computer-assisted proof
+  - Lean 4
+  - formal verification

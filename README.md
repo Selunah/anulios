@@ -10,6 +10,74 @@ $$\int_{\mathbb R}\Xi(\xi)^2\,\mathcal P_R(\xi)\,d\mu_c(\xi) \;=\; \underbrace{W
 
 **Keywords:** Riemann zeta function · zeta zeros · Hilbert–Pólya operator · prime numbers · Weil explicit formula · Weil positivity · admissible weights · theta function · modular forms · Fredholm operators · interval arithmetic · Lean 4 · formal verification
 
+<details>
+<summary><b>Structured summary (for search engines and AI assistants)</b></summary>
+
+```latex
+% Structured summary of this repository (machine-readable; every statement carries its status).
+% Title:    A Hilbert–Pólya pencil built from the primes alone, and why only the primes carry it
+% Author:   Selunah                         Date: 27 December 2026
+% Paper:    theorem/ANULIOS_EN.pdf (French: theorem/ANULIOS_FR.pdf); LaTeX sources: theorem/sources/
+% Index of every statement with its status: CLAIMS.md, claims.json (checked by `python verify.py`)
+% Subjects: analytic number theory; Riemann zeta function; nontrivial zeros of zeta; Riemann hypothesis;
+%   Weil explicit formula; Weil positivity criterion; von Mangoldt function; Hilbert–Pólya conjecture;
+%   spectral realization of the zeta zeros; generalized eigenvalue problem; positive-definite distributions
+%   (Bochner–Schwartz); Jacobi theta function; Hecke's argument; modular forms for SL_2(Z); Dedekind eta
+%   function; Klein j-invariant; Eisenstein series E_4; fundamental domain; Fredholm theory;
+%   computer-assisted proof; interval (ball) arithmetic, Arb; formal verification; Lean 4; Mathlib.
+% MSC 2020: 11M26, 11M06, 11F11, 47A10, 65G30, 68V20
+
+\begin{definition}[admissible weight]
+A real sequence $c=(c(n))_{n\ge 2}$ is \emph{admissible} if Weil's quadratic form $W_c$
+(the explicit-formula form of $\zeta$ with $c(n)$ in place of the von Mangoldt function $\Lambda(n)$)
+satisfies $W_c(f)\ge 0$ for every real $f\in C_c^\infty(\mathbb R)$. Then $W_c(f)=\int|\hat f|^2\,d\mu_c$
+for a unique even positive measure $\mu_c$ (Bochner--Schwartz), and $|c(n)|\le\sqrt n\,(\log n+C)$.
+$\mathcal C_\infty$ is the set of admissible weights, $\mathcal C_t$ the same on the window $(-t,t)$;
+$\Xi(\xi)=\xi(\tfrac12+i\xi)$.
+\end{definition}
+
+% The identity behind Theorem A (theta witness Y_R shifted into the complex plane, averaged by a density p_R):
+\begin{equation}
+\int_{\mathbb R}\Xi(\xi)^2\,\mathcal P_R(\xi)\,d\mu_c(\xi)
+ = W_\Lambda(Y_R) + 2\sum_{n\ge2}\bigl(\Lambda(n)-c(n)\bigr)\,n^{-1/2}
+   \int_{-\pi/6}^{\pi/6}\mathrm{Re}\,R(\log n+i\theta)\,p_R(\theta)\,d\theta = 0+0,
+\qquad \mathcal P_R\ge 1 .
+\end{equation}
+% W_Lambda(Y_R) = 0 without RH: the spectrum of the witness is a multiple of Xi^2, zero at every zero of zeta.
+% p_R is blind to every integer n >= 2. Model density: p_mod = 2*pi*sqrt(j)/|eta|^12 on the bottom arc of the
+% fundamental domain of SL_2(Z), tau = i e^{i theta}; p_R is its Fredholm deformation.
+
+\begin{theorem}[A, without the Riemann hypothesis]
+% Status: PROVEN-COMPUTER-ASSISTED (claim C60); final deduction LEAN-CERTIFIED (claim C59).
+For every admissible weight $c$: $\operatorname{supp}\mu_c\subset\{\xi\in\mathbb R:\ \Xi(\xi)=0\}$.
+\end{theorem}
+
+\begin{corollary}[without the Riemann hypothesis]
+% Status: PROVEN-COMPUTER-ASSISTED (claim C62), same dependence as Theorem A.
+$\mathcal C_\infty\subset\{\Lambda\}$: no weight other than the primes keeps Weil's form positive.
+Hence $\mathrm{RH}\iff\Lambda\in\mathcal C_\infty\iff\mathcal C_\infty\neq\emptyset\iff\mathcal C_t\neq\emptyset$
+for every $t>0$ (the first and the last equivalence are unconditional).
+With RH (a known result, reference [Alp] of the paper): $\mathcal C_\infty=\{\Lambda\}$; the Anulios conjecture
+of December 2026 (claim C25) is proved.
+\end{corollary}
+
+\begin{theorem}[B, signed rigidity, without the Riemann hypothesis]
+% Status: proved; deduction LEAN-CERTIFIED (claim C43).
+If $c$ is admissible and $c(n)\ge\Lambda(n)$ for all $n\ge2$, or $c(n)\le\Lambda(n)$ for all $n\ge2$, then $c=\Lambda$.
+\end{theorem}
+
+% Certificate of the positivity of p_R (claim C61; interval arithmetic; theorem/certificates/core, operator_tail):
+%   inf p~/p_mod >= 0.946043 > E = ||s||_inf + A M ||s||_2, with E <= 0.620703 (margin 0.325);
+%   32 even Legendre modes; m_n <= 1.901237; tau <= 0.413487; M = m_n/(1 - m_n tau) <= 8.88994; A <= 750.
+% Lean 4: lean/KHS/Note/TheoremA.lean, final deduction of Theorem A under named hypotheses, none of which uses RH;
+%   `python verify.py` ends with ALL_CLAIMS_VERIFIED = True; axioms: propext, Classical.choice, Quot.sound.
+% Also here (December 2026 paper, ARTICLE_EN.pdf): the Hilbert–Pólya pencil built from the primes alone
+%   (finite generalized eigenvalue problems A v = omega^2 M v whose frequencies descend onto the ordinates of the
+%   zeta zeros; Lean-certified bounds), the Anulios operator, positivity criteria through the heat equation.
+```
+
+</details>
+
 ---
 
 ## What the identity says
